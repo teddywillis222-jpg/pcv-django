@@ -8878,3 +8878,71 @@ def api_mark_visite_guidee_vue(request):
         return JsonResponse({"status": "success"})
     except Exception as e:
         return JsonResponse({"status": "error", "message": str(e)}, status=400)
+
+
+@login_required
+def prof_formation_suivi(request):
+    """
+    Mini-formation d'onboarding au suivi pédagogique pour les professeurs :
+    4 vidéos YouTube courtes + atelier pratique interactif avec feedback instantané.
+    """
+    try:
+        profile = request.user.profile
+    except Exception:
+        return redirect("home")
+
+    if profile.role != Profile.ROLE_PROF:
+        return redirect("home")
+
+    try:
+        teacher = request.user.teacher_profile
+    except Exception:
+        return redirect("prof_create_profile")
+
+    return render(request, "core/prof_formation_suivi.html", {
+        "teacher": teacher,
+        "prof_nom": f"{teacher.prenom} {teacher.nom}".strip(),
+        "etape_actuelle": teacher.formation_suivi_etape or 1,
+        "terminee": teacher.formation_suivi_terminee,
+    })
+
+
+@login_required
+@require_POST
+def api_prof_formation_suivi_progress(request):
+    """
+    Enregistre la progression de la mini-formation (étape 1 à 5, ou complétion finale).
+    """
+    try:
+        if not hasattr(request.user, 'teacher_profile'):
+            return JsonResponse({"status": "error", "message": "Profil professeur introuvable."}, status=403)
+
+        import json
+        data = json.loads(request.body.decode('utf-8')) if request.body else {}
+        step = int(data.get('step', 1))
+        completed = bool(data.get('completed', False))
+
+        teacher = request.user.teacher_profile
+        update_fields = []
+        if step > (teacher.formation_suivi_etape or 1):
+            teacher.formation_suivi_etape = min(step, 5)
+            update_fields.append('formation_suivi_etape')
+
+        if completed and not teacher.formation_suivi_terminee:
+            teacher.formation_suivi_terminee = True
+            update_fields.append('formation_suivi_terminee')
+            if 'formation_suivi_etape' not in update_fields:
+                teacher.formation_suivi_etape = 5
+                update_fields.append('formation_suivi_etape')
+
+        if update_fields:
+            teacher.save(update_fields=update_fields)
+
+        return JsonResponse({
+            "status": "success",
+            "etape": teacher.formation_suivi_etape,
+            "terminee": teacher.formation_suivi_terminee
+        })
+    except Exception as e:
+        return JsonResponse({"status": "error", "message": str(e)}, status=400)
+

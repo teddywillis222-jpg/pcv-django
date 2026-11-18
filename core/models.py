@@ -1028,6 +1028,16 @@ class TeacherProfile(models.Model):
         help_text="A vu la visite guidée du dashboard"
     )
 
+    formation_suivi_terminee = models.BooleanField(
+        default=False,
+        help_text="Indique si le professeur a terminé la mini-formation sur le suivi pédagogique"
+    )
+
+    formation_suivi_etape = models.PositiveSmallIntegerField(
+        default=1,
+        help_text="Dernière étape atteinte dans la mini-formation (1 à 5)"
+    )
+
     # 2. PrÃ©sentation et mÃ©thodologie
 
     photo_de_profil = models.ImageField(

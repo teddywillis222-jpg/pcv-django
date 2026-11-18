@@ -1,0 +1,1098 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mini-Formation Suivi Pédagogique - Prof Chez Vous</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #16a34a;
+            --primary-hover: #15803d;
+            --primary-light: #f0fdf4;
+            --primary-border: #bbf7d0;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --bg-page: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --accent-blue: #0284c7;
+            --accent-blue-light: #f0f9ff;
+            --accent-amber: #d97706;
+            --accent-amber-light: #fffbeb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            min-height: 100vh;
+            line-height: 1.5;
+            padding-bottom: 4rem;
+        }
+
+        /* Top Bar */
+        .top-nav {
+            position: sticky;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.85rem 1.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 100;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.45rem 0.8rem;
+            border-radius: 10px;
+            background: #f1f5f9;
+            transition: all 0.2s ease;
+        }
+        .btn-back:hover {
+            color: var(--text-dark);
+            background: #e2e8f0;
+        }
+
+        .nav-status {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.35rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.3px;
+        }
+        .badge-active {
+            background: var(--accent-blue-light);
+            color: var(--accent-blue);
+            border: 1px solid #bae6fd;
+        }
+        .badge-done {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid var(--primary-border);
+        }
+
+        /* Container */
+        .main-container {
+            max-width: 900px;
+            margin: 1.5rem auto 0;
+            padding: 0 1rem;
+        }
+
+        /* Header Hero */
+        .hero-banner {
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+            color: white;
+            border-radius: 20px;
+            padding: 1.75rem 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 25px -5px rgba(6, 78, 59, 0.25);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-banner::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 180px;
+            height: 180px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+        }
+        .hero-title {
+            font-size: 1.45rem;
+            font-weight: 900;
+            margin-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+        .hero-subtitle {
+            font-size: 0.95rem;
+            color: #d1fae5;
+            max-width: 650px;
+            line-height: 1.4;
+        }
+
+        /* Stepper Navigation */
+        .stepper-nav {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            background: white;
+            padding: 0.6rem;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .step-tab {
+            background: transparent;
+            border: none;
+            padding: 0.6rem 0.4rem;
+            border-radius: 10px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.25rem;
+        }
+        .step-tab:hover {
+            background: #f8fafc;
+        }
+        .step-tab.active {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+        }
+        .step-tab.completed .step-number {
+            background: var(--primary);
+            color: white;
+        }
+
+        .step-number {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: #e2e8f0;
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        .step-tab.active .step-number {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.2);
+        }
+
+        .step-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
+        }
+        .step-tab.active .step-label {
+            color: var(--primary);
+        }
+
+        /* Content Card */
+        .module-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            padding: 1.75rem;
+            box-shadow: 0 4px 15px -3px rgba(0, 0, 0, 0.04);
+            margin-bottom: 1.5rem;
+        }
+
+        .module-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-bottom: 1.25rem;
+            flex-wrap: wrap;
+        }
+        .module-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 0.35rem;
+        }
+        .module-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+        .module-duration {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: #f1f5f9;
+            color: #475569;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.35rem 0.65rem;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        /* Responsive Video Container (YouTube 16:9) */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Ratio */
+            background: #0f172a;
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Key takeaways block */
+        .takeaways-box {
+            background: #f8fafc;
+            border-left: 4px solid var(--primary);
+            border-radius: 0 12px 12px 0;
+            padding: 1.1rem 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .takeaways-title {
+            font-size: 0.85rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        .takeaways-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+        .takeaways-list li {
+            font-size: 0.9rem;
+            color: #334155;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            line-height: 1.4;
+        }
+        .takeaways-list li span.bullet {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        /* Module Actions */
+        .module-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f1f5f9;
+            flex-wrap: wrap;
+        }
+
+        .btn-prev {
+            background: #f1f5f9;
+            color: #475569;
+            border: none;
+            padding: 0.75rem 1.25rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-prev:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .btn-next {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+            margin-left: auto;
+        }
+        .btn-next:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* ────────────────────────────────────────────── */
+        /* SIMULATION WORKSHOP (STEP 5) STYLES            */
+        /* ────────────────────────────────────────────── */
+        .scenario-box {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border: 1px solid #bae6fd;
+            border-radius: 16px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+        }
+        .scenario-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: #0284c7;
+            color: white;
+            font-size: 0.75rem;
+            font-weight: 800;
+            padding: 0.25rem 0.6rem;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+        .scenario-text {
+            font-size: 0.92rem;
+            color: #0369a1;
+            line-height: 1.5;
+        }
+
+        .sim-form-group {
+            margin-bottom: 1.25rem;
+        }
+        .sim-label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 0.4rem;
+        }
+        .sim-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-bottom: 0.5rem;
+        }
+        .sim-input, .sim-textarea {
+            width: 100%;
+            padding: 0.75rem 0.9rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-dark);
+            transition: border-color 0.2s;
+            background: white;
+        }
+        .sim-input:focus, .sim-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.15);
+        }
+
+        /* Notation Selector */
+        .score-selector-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 0.6rem;
+        }
+        .score-choice {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 0.75rem 0.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: white;
+        }
+        .score-choice:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+        .score-choice.selected {
+            border-color: var(--primary);
+            background: var(--primary-light);
+            box-shadow: 0 2px 8px rgba(22, 163, 74, 0.15);
+        }
+        .score-num {
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 0.2rem;
+        }
+        .score-choice.selected .score-num {
+            color: var(--primary);
+        }
+        .score-text {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            line-height: 1.2;
+        }
+
+        /* Results / Correction Section */
+        .correction-container {
+            display: none;
+            margin-top: 2rem;
+            padding-top: 1.75rem;
+            border-top: 2px dashed #cbd5e1;
+            animation: fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .feedback-banner {
+            border-radius: 14px;
+            padding: 1.25rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .feedback-success {
+            background: var(--primary-light);
+            border: 1px solid var(--primary-border);
+            color: #14532d;
+        }
+        .feedback-warning {
+            background: var(--accent-amber-light);
+            border: 1px solid #fde68a;
+            color: #78350f;
+        }
+
+        .model-comparison-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .comparison-col {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        .col-header {
+            font-size: 0.8rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .btn-finish {
+            background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+            color: white;
+            border: none;
+            padding: 0.9rem 2rem;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        .btn-finish:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(22, 163, 74, 0.4);
+        }
+
+        /* Success Celebration Modal */
+        .celebration-box {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            border: 2px solid var(--primary-border);
+            box-shadow: 0 15px 35px rgba(22, 163, 74, 0.15);
+            display: none;
+            margin-top: 1.5rem;
+        }
+        .celebration-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: bounce 1s infinite alternate;
+        }
+        @keyframes bounce {
+            from { transform: translateY(0); }
+            to { transform: translateY(-8px); }
+        }
+
+        @media (max-width: 640px) {
+            .stepper-nav {
+                grid-template-columns: repeat(5, 1fr);
+                padding: 0.35rem;
+                gap: 0.25rem;
+            }
+            .step-label {
+                display: none;
+            }
+            .hero-title {
+                font-size: 1.25rem;
+            }
+            .score-selector-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .model-comparison-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <header class="top-nav">
+        <a href="{% url 'prof_dashboard' %}" class="btn-back">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+            Retour au Dashboard
+        </a>
+        <div class="nav-status">
+            {% if terminee %}
+                <span class="badge-pill badge-done">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    Formation Validée
+                </span>
+            {% else %}
+                <span class="badge-pill badge-active" id="badge-progress-text">
+                    Étape <span id="current-step-display">{{ etape_actuelle }}</span> sur 5
+                </span>
+            {% endif %}
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <!-- Hero Header -->
+        <div class="hero-banner">
+            <div class="hero-title">
+                🎓 Mini-Formation : L'Espace de Suivi Pédagogique
+            </div>
+            <p class="hero-subtitle">
+                Bonjour {{ prof_nom }}, maîtrisez en 10 minutes chrono les rituels et outils de suivi pour maximiser la satisfaction des familles et la fidélisation de vos élèves.
+            </p>
+        </div>
+
+        <!-- 5-Step Stepper Navigation -->
+        <nav class="stepper-nav" aria-label="Progression de la formation">
+            <button type="button" class="step-tab" data-step="1" onclick="goToStep(1)">
+                <div class="step-number">1</div>
+                <div class="step-label">Vision</div>
+            </button>
+            <button type="button" class="step-tab" data-step="2" onclick="goToStep(2)">
+                <div class="step-number">2</div>
+                <div class="step-label">Rituel</div>
+            </button>
+            <button type="button" class="step-tab" data-step="3" onclick="goToStep(3)">
+                <div class="step-number">3</div>
+                <div class="step-label">Barème 0-3</div>
+            </button>
+            <button type="button" class="step-tab" data-step="4" onclick="goToStep(4)">
+                <div class="step-number">4</div>
+                <div class="step-label">Mots justes</div>
+            </button>
+            <button type="button" class="step-tab" data-step="5" onclick="goToStep(5)">
+                <div class="step-number">5</div>
+                <div class="step-label">Atelier</div>
+            </button>
+        </nav>
+
+        <!-- ────────────────────────────────────────────── -->
+        <!-- MODULE 1 : VISION & ENJEUX FAMILLE             -->
+        <!-- ────────────────────────────────────────────── -->
+        <section class="module-card step-panel" id="panel-step-1" style="display: none;">
+            <div class="module-header">
+                <div>
+                    <span class="module-tag">Module 1 / 4</span>
+                    <h2 class="module-title">Pourquoi le suivi pédagogique est la clé de votre réussite</h2>
+                </div>
+                <span class="module-duration">⏱️ ~2 min</span>
+            </div>
+
+            <!-- YouTube Video Embed -->
+            <div class="video-wrapper">
+                <!-- ID YouTube configurable (actuellement placeholder explicatif) -->
+                <iframe 
+                    id="yt-video-1" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    title="Module 1 - Vision du suivi pédagogique" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="takeaways-box">
+                <div class="takeaways-title">Ce qu'il faut retenir de cette vidéo</div>
+                <ul class="takeaways-list">
+                    <li><span class="bullet">✓</span> Les parents paient pour un résultat tangible : voir la progression séance après séance lève tous les doutes.</li>
+                    <li><span class="bullet">✓</span> Un compte-rendu clair et régulier protège votre crédibilité et évite les contestations d'heures.</li>
+                    <li><span class="bullet">✓</span> Les professeurs réguliers dans leur suivi sont recommandés 3x plus souvent par l'équipe aux nouvelles familles.</li>
+                </ul>
+            </div>
+
+            <div class="module-actions">
+                <button type="button" class="btn-next" onclick="nextStep(2)">
+                    J'ai compris, passer à l'étape 2
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ────────────────────────────────────────────── -->
+        <!-- MODULE 2 : LE RITUEL D'APRÈS-SÉANCE             -->
+        <!-- ────────────────────────────────────────────── -->
+        <section class="module-card step-panel" id="panel-step-2" style="display: none;">
+            <div class="module-header">
+                <div>
+                    <span class="module-tag">Module 2 / 4</span>
+                    <h2 class="module-title">Le rituel d'après-séance en 3 minutes chrono</h2>
+                </div>
+                <span class="module-duration">⏱️ ~2 min 30</span>
+            </div>
+
+            <div class="video-wrapper">
+                <iframe 
+                    id="yt-video-2" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    title="Module 2 - Le rituel après séance" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="takeaways-box">
+                <div class="takeaways-title">Ce qu'il faut retenir de cette vidéo</div>
+                <ul class="takeaways-list">
+                    <li><span class="bullet">✓</span> Remplir le compte-rendu **immédiatement après le cours** ou dans les 2 heures maximum : la mémoire est fraîche.</li>
+                    <li><span class="bullet">✓</span> Vous pouvez le faire directement sur votre smartphone depuis le tableau de bord professeur.</li>
+                    <li><span class="bullet">✓</span> Pas besoin de rédiger un roman : 1 phrase ciblée sur la difficulté + 1 consigne claire pour le travail à domicile suffisent.</li>
+                </ul>
+            </div>
+
+            <div class="module-actions">
+                <button type="button" class="btn-prev" onclick="goToStep(1)">❮ Précédent</button>
+                <button type="button" class="btn-next" onclick="nextStep(3)">
+                    Passer à l'étape 3
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ────────────────────────────────────────────── -->
+        <!-- MODULE 3 : MAÎTRISER LE BARÈME DE 0 À 3         -->
+        <!-- ────────────────────────────────────────────── -->
+        <section class="module-card step-panel" id="panel-step-3" style="display: none;">
+            <div class="module-header">
+                <div>
+                    <span class="module-tag">Module 3 / 4</span>
+                    <h2 class="module-title">La notation objective : Le barème de 0 à 3</h2>
+                </div>
+                <span class="module-duration">⏱️ ~2 min</span>
+            </div>
+
+            <div class="video-wrapper">
+                <iframe 
+                    id="yt-video-3" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    title="Module 3 - Le barème de notation" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="takeaways-box">
+                <div class="takeaways-title">Grille officielle des 4 niveaux de maîtrise</div>
+                <ul class="takeaways-list">
+                    <li><span class="bullet">0</span> <strong>Non assimilé</strong> : L'élève est bloqué, la notion n'est pas comprise, révision intégrale nécessaire.</li>
+                    <li><span class="bullet">1</span> <strong>Fragile / Guidé</strong> : L'élève a compris l'idée générale mais ne peut pas résoudre d'exercice sans assistance pas-à-pas.</li>
+                    <li><span class="bullet">2</span> <strong>En bonne voie</strong> : L'élève réussit la plupart des exercices avec seulement quelques hésitations ou rappels mineurs.</li>
+                    <li><span class="bullet">3</span> <strong>Maîtrisé / Autonome</strong> : L'élève applique la notion sans hésitation et sans aucune aide.</li>
+                </ul>
+            </div>
+
+            <div class="module-actions">
+                <button type="button" class="btn-prev" onclick="goToStep(2)">❮ Précédent</button>
+                <button type="button" class="btn-next" onclick="nextStep(4)">
+                    Passer à l'étape 4
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ────────────────────────────────────────────── -->
+        <!-- MODULE 4 : LES MOTS JUSTES & BIENVEILLANCE     -->
+        <!-- ────────────────────────────────────────────── -->
+        <section class="module-card step-panel" id="panel-step-4" style="display: none;">
+            <div class="module-header">
+                <div>
+                    <span class="module-tag">Module 4 / 4</span>
+                    <h2 class="module-title">Formuler les remarques aux parents avec bienveillance</h2>
+                </div>
+                <span class="module-duration">⏱️ ~2 min</span>
+            </div>
+
+            <div class="video-wrapper">
+                <iframe 
+                    id="yt-video-4" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    title="Module 4 - Communication avec les parents" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <div class="takeaways-box">
+                <div class="takeaways-title">Les 3 règles d'or de rédaction</div>
+                <ul class="takeaways-list">
+                    <li><span class="bullet">✓</span> <strong>Positiver d'abord</strong> : Commencez toujours par un point d'effort ou de réussite avant d'énoncer la difficulté.</li>
+                    <li><span class="bullet">✓</span> <strong>Transformer le problème en solution</strong> : Ne dites pas <em>"Il ne sait pas faire"</em>, dites <em>"Nous allons consolider la méthode lors de la prochaine séance grâce à 2 exercices ciblés"</em>.</li>
+                    <li><span class="bullet">✓</span> <strong>Des devoirs réalistes</strong> : Donnez des consignes précises (ex. : *"Faire les exercices 3 et 4 p. 45"*) plutôt que de vagues injonctions (*"Il doit réviser"*).</li>
+                </ul>
+            </div>
+
+            <div class="module-actions">
+                <button type="button" class="btn-prev" onclick="goToStep(3)">❮ Précédent</button>
+                <button type="button" class="btn-next" onclick="nextStep(5)">
+                    Accéder à l'Atelier Pratique Express ❯
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- ────────────────────────────────────────────── -->
+        <!-- MODULE 5 : L'ATELIER PRATIQUE (SIMULATION)      -->
+        <!-- ────────────────────────────────────────────── -->
+        <section class="module-card step-panel" id="panel-step-5" style="display: none;">
+            <div class="module-header">
+                <div>
+                    <span class="module-tag" style="background: #e0f2fe; color: #0284c7;">Étape Finale</span>
+                    <h2 class="module-title">Atelier Pratique Express : Le cas de Lucas (4ème)</h2>
+                </div>
+                <span class="module-duration">⏱️ ~3 min d'entraînement</span>
+            </div>
+
+            <!-- Scénario d'entraînement -->
+            <div class="scenario-box">
+                <span class="scenario-badge">Cas Réaliste d'Entraînement</span>
+                <p class="scenario-text">
+                    <strong>Situation de la séance :</strong> Vous venez de terminer un cours de Mathématiques avec <em>Lucas</em> (classe de 4ème) sur le <strong>théorème de Pythagore</strong>.<br>
+                    <strong>Observations :</strong> Lucas connaît la formule par cœur et sait la réciter. En revanche, face aux exercices : dès que le triangle rectangle change d'orientation ou de sommets, il hésite sur quelle longueur mettre au carré. Sur 4 exercices d'application, il a eu besoin de votre guidage pour 3 d'entre eux. Sur le dernier, il a réussi avec un simple rappel oral.<br>
+                    <strong>Consigne :</strong> Remplissez le compte-rendu ci-dessous comme si vous veniez de clôturer ce cours.
+                </p>
+            </div>
+
+            <!-- Mini Formulaire de simulation -->
+            <form id="sim-form" onsubmit="event.preventDefault(); submitSimulation();">
+                <div class="sim-form-group">
+                    <label class="sim-label" for="sim-notion">1. Notion abordée</label>
+                    <input type="text" id="sim-notion" class="sim-input" value="Théorème de Pythagore (Calcul de la longueur de l'hypoténuse)" required>
+                </div>
+
+                <div class="sim-form-group">
+                    <label class="sim-label">2. Quel score de maîtrise attribuez-vous à Lucas sur cette notion ?</label>
+                    <div class="sim-hint">Sélectionnez le niveau qui correspond le plus fidèlement aux observations ci-dessus :</div>
+                    
+                    <div class="score-selector-grid">
+                        <div class="score-choice" data-score="0" onclick="selectScore(0)">
+                            <div class="score-num">0</div>
+                            <div class="score-text">Non assimilé</div>
+                        </div>
+                        <div class="score-choice" data-score="1" onclick="selectScore(1)">
+                            <div class="score-num">1</div>
+                            <div class="score-text">Fragile / Guidé</div>
+                        </div>
+                        <div class="score-choice" data-score="2" onclick="selectScore(2)">
+                            <div class="score-num">2</div>
+                            <div class="score-text">En bonne voie</div>
+                        </div>
+                        <div class="score-choice" data-score="3" onclick="selectScore(3)">
+                            <div class="score-num">3</div>
+                            <div class="score-text">Parfaitement maîtrisé</div>
+                        </div>
+                    </div>
+                    <input type="hidden" id="sim-score-input" value="" required>
+                </div>
+
+                <div class="sim-form-group">
+                    <label class="sim-label" for="sim-difficultes">3. Difficultés constatées (destiné aux parents)</label>
+                    <div class="sim-hint">Soyez factuel et bienveillant. Qu'est-ce qui a coincé précisément ?</div>
+                    <textarea id="sim-difficultes" class="sim-textarea" rows="2" placeholder="Ex: Bonne mémorisation du cours mais encore des hésitations pour repérer l'hypoténuse..." required></textarea>
+                </div>
+
+                <div class="sim-form-group">
+                    <label class="sim-label" for="sim-devoirs">4. Travail à faire / Conseils pour la suite</label>
+                    <div class="sim-hint">Quelle recommandation concrète proposez-vous à la famille ?</div>
+                    <textarea id="sim-devoirs" class="sim-textarea" rows="2" placeholder="Ex: 2 exercices d'application directe donnés pour la prochaine séance..." required></textarea>
+                </div>
+
+                <button type="submit" id="btn-submit-sim" class="btn-next" style="width: 100%; justify-content: center; padding: 0.9rem; font-size: 1rem;">
+                    Valider et découvrir la correction du formateur
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+            </form>
+
+            <!-- ────────────────────────────────────────────── -->
+            <!-- CORRECTION & DEBRIEFING INTERACTIF             -->
+            <!-- ────────────────────────────────────────────── -->
+            <div id="correction-block" class="correction-container">
+                <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem; color: var(--text-dark);">
+                    🎯 Analyse & Retour Pédagogique du Formateur
+                </h3>
+
+                <!-- Feedback dynamique selon le score choisi -->
+                <div id="feedback-score-card" class="feedback-banner">
+                    <div id="feedback-icon" style="font-size: 1.75rem; flex-shrink: 0;"></div>
+                    <div>
+                        <strong id="feedback-title" style="display: block; font-size: 1rem; margin-bottom: 0.25rem;"></strong>
+                        <p id="feedback-desc" style="font-size: 0.88rem; line-height: 1.45;"></p>
+                    </div>
+                </div>
+
+                <!-- Comparaison avec le modèle idéal -->
+                <div class="model-comparison-grid">
+                    <div class="comparison-col">
+                        <div class="col-header" style="color: #475569;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                            Votre proposition rédigée
+                        </div>
+                        <div style="font-size: 0.85rem; color: #334155; margin-bottom: 0.5rem;">
+                            <strong>Difficultés :</strong> <span id="user-difficultes-display"></span>
+                        </div>
+                        <div style="font-size: 0.85rem; color: #334155;">
+                            <strong>Devoirs :</strong> <span id="user-devoirs-display"></span>
+                        </div>
+                    </div>
+
+                    <div class="comparison-col" style="background: var(--primary-light); border-color: var(--primary-border);">
+                        <div class="col-header" style="color: var(--primary);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                            Le Compte-rendu Modèle (Idéal)
+                        </div>
+                        <div style="font-size: 0.85rem; color: #14532d; margin-bottom: 0.5rem;">
+                            <strong>Difficultés :</strong> <em>"Le cours est bien appris par cœur. En revanche, l'identification de l'hypoténuse demande encore un guidage dès que la figure tourne."</em>
+                        </div>
+                        <div style="font-size: 0.85rem; color: #14532d;">
+                            <strong>Devoirs :</strong> <em>"2 figures simples à résoudre en autonomie pour la prochaine séance afin d'ancrer le bon réflexe."</em>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 1.75rem;">
+                    <button type="button" class="btn-finish" onclick="completeTraining()">
+                        Valider la formation & Accéder à mon Dashboard
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Boîte de félicitations finale -->
+            <div id="celebration-card" class="celebration-box">
+                <div class="celebration-icon">🎉</div>
+                <h3 style="font-size: 1.35rem; font-weight: 900; color: #14532d; margin-bottom: 0.5rem;">Félicitations, parcours terminé avec succès !</h3>
+                <p style="color: #475569; font-size: 0.95rem; max-width: 500px; margin: 0 auto 1.5rem;">
+                    Vous maîtrisez parfaitement les standards de suivi pédagogique de <strong>Prof Chez Vous</strong>. Votre rigueur et votre bienveillance feront la différence auprès des familles.
+                </p>
+                <a href="{% url 'prof_dashboard' %}" class="btn-finish" style="text-decoration: none;">
+                    Aller à mon tableau de bord ❯
+                </a>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script>
+        const CSRF_TOKEN = '{{ csrf_token }}';
+        let currentStep = {{ etape_actuelle|default:1 }};
+        if (currentStep < 1 || currentStep > 5) currentStep = 1;
+        let isCompleted = {% if terminee %}true{% else %}false{% endif %};
+        let selectedScore = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            goToStep(currentStep, false);
+        });
+
+        function goToStep(stepNumber, saveProgress = true) {
+            currentStep = stepNumber;
+
+            // Mise à jour de l'affichage du stepper
+            document.querySelectorAll('.step-tab').forEach(tab => {
+                const s = parseInt(tab.getAttribute('data-step'));
+                tab.classList.remove('active');
+                if (s === stepNumber) {
+                    tab.classList.add('active');
+                }
+                if (s < stepNumber || isCompleted) {
+                    tab.classList.add('completed');
+                }
+            });
+
+            // Affichage du panel correspondant
+            document.querySelectorAll('.step-panel').forEach(panel => {
+                panel.style.display = 'none';
+            });
+            const targetPanel = document.getElementById(`panel-step-${stepNumber}`);
+            if (targetPanel) {
+                targetPanel.style.display = 'block';
+            }
+
+            // Scroll fluide en haut du panneau
+            window.scrollTo({ top: 100, behavior: 'smooth' });
+
+            const disp = document.getElementById('current-step-display');
+            if (disp) disp.textContent = stepNumber;
+
+            if (saveProgress) {
+                syncProgress(stepNumber, false);
+            }
+        }
+
+        function nextStep(stepNumber) {
+            goToStep(stepNumber, true);
+        }
+
+        function selectScore(score) {
+            selectedScore = score;
+            document.getElementById('sim-score-input').value = score;
+            document.querySelectorAll('.score-choice').forEach(card => {
+                card.classList.remove('selected');
+                if (parseInt(card.getAttribute('data-score')) === score) {
+                    card.classList.add('selected');
+                }
+            });
+        }
+
+        function submitSimulation() {
+            if (selectedScore === null) {
+                alert("Veuillez sélectionner un score de maîtrise entre 0 et 3 pour Lucas.");
+                return;
+            }
+
+            const diff = document.getElementById('sim-difficultes').value.trim();
+            const devoirs = document.getElementById('sim-devoirs').value.trim();
+
+            if (!diff || !devoirs) {
+                alert("Veuillez renseigner les difficultés et les conseils / devoirs.");
+                return;
+            }
+
+            // Affichage des réponses saisies
+            document.getElementById('user-difficultes-display').textContent = diff;
+            document.getElementById('user-devoirs-display').textContent = devoirs;
+
+            // Construction du feedback sur le score
+            const feedbackCard = document.getElementById('feedback-score-card');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackDesc = document.getElementById('feedback-desc');
+
+            feedbackCard.classList.remove('feedback-success', 'feedback-warning');
+
+            if (selectedScore === 1 || selectedScore === 2) {
+                feedbackCard.classList.add('feedback-success');
+                feedbackIcon.textContent = '🌟';
+                feedbackTitle.textContent = selectedScore === 1 
+                    ? "Excellent diagnostic ! Score de 1 (Fragile / Guidé)" 
+                    : "Très bon diagnostic ! Score de 2 (En bonne voie)";
+                feedbackDesc.textContent = "Lucas a compris la règle théorique mais nécessite encore un guidage sur les figures pivotées. Ce score informe le parent avec une justesse irréprochable sans dramatiser ni embellir la réalité.";
+            } else if (selectedScore === 3) {
+                feedbackCard.classList.add('feedback-warning');
+                feedbackIcon.textContent = '⚠️';
+                feedbackTitle.textContent = "Score de 3 : Un peu trop généreux";
+                feedbackDesc.textContent = "Lucas a encore besoin d'aide sur 3 exercices sur 4 dès que la figure change d'orientation. Un score de 3 indique une autonomie parfaite, ce qui pourrait masquer aux parents les révisions indispensables.";
+            } else { // 0
+                feedbackCard.classList.add('feedback-warning');
+                feedbackIcon.textContent = '💡';
+                feedbackTitle.textContent = "Score de 0 : Un peu sévère";
+                feedbackDesc.textContent = "Lucas connaît sa formule par cœur et a réussi le dernier exercice avec un simple rappel. Un score de 1 ou 2 valorise ses acquis de départ tout en pointant l'effort d'application requis.";
+            }
+
+            // Révéler le bloc de correction et faire défiler
+            const correctionBlock = document.getElementById('correction-block');
+            correctionBlock.style.display = 'block';
+            correctionBlock.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+            // Enregistrer la progression
+            syncProgress(5, false);
+        }
+
+        async function completeTraining() {
+            const btn = document.querySelector('.btn-finish');
+            if (btn) btn.disabled = true;
+
+            await syncProgress(5, true);
+
+            // Masquer le formulaire & la correction pour afficher la célébration
+            document.getElementById('sim-form').style.display = 'none';
+            document.getElementById('correction-block').style.display = 'none';
+            const celeb = document.getElementById('celebration-card');
+            celeb.style.display = 'block';
+            celeb.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        async function syncProgress(step, completed) {
+            try {
+                const response = await fetch("{% url 'api_prof_formation_suivi_progress' %}", {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': CSRF_TOKEN,
+                    },
+                    body: JSON.stringify({ step: step, completed: completed })
+                });
+                const data = await response.json();
+                if (data.terminee) {
+                    isCompleted = true;
+                }
+            } catch (err) {
+                console.error("Erreur de synchronisation:", err);
+            }
+        }
+    </script>
+</body>
+</html>
