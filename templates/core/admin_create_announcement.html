@@ -249,7 +249,7 @@
             </h1>
             <p class="admin-subtitle">Interface d'administration personnalisée pour la communication globale.</p>
         </div>
-        <a href="/admin/core/professorannouncement/" class="back-link">
+        <a href="{% url 'admin:core_professorannouncement_changelist' %}" class="back-link">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
             Retour
         </a>
@@ -334,7 +334,7 @@
                     </div>
 
                     <div style="display: flex; justify-content: flex-end; gap: 1rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #f1f5f9;">
-                        <a href="/admin/core/professorannouncement/" class="btn-cancel">Annuler</a>
+                        <a href="{% url 'admin:core_professorannouncement_changelist' %}" class="btn-cancel">Annuler</a>
                         <button type="submit" class="btn-submit">
                             <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
                             Publier l'Annonce

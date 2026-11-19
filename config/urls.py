@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+import os
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import include, path
@@ -29,8 +30,11 @@ sitemaps = {
     'seo_directories': SeoDirectorySitemap,
 }
 
+# URL d'administration sécurisée (modifiable également via variable d'environnement DJANGO_ADMIN_URL)
+ADMIN_URL_PATH = os.environ.get("DJANGO_ADMIN_URL", "pcv-espace-direction/").strip("/") + "/"
+
 urlpatterns = [
-    path("admin/", admin.site.urls),
+    path(ADMIN_URL_PATH, admin.site.urls),
     path('sitemap.xml', sitemap, {'sitemaps': sitemaps}, name='django.contrib.sitemaps.views.sitemap'),
     path('robots.txt', TemplateView.as_view(template_name="robots.txt", content_type="text/plain")),
     path("healthz/", core_views.health_check, name="health_check"),

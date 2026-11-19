@@ -70,11 +70,10 @@ ALLOWED_HOSTS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-
     'https://profchezvousapp.com',
-
     'https://www.profchezvousapp.com',
-
+    'https://pcv.onrender.com',
+    'https://*.onrender.com',
 ]
 
 # Ensure request.scheme is 'https' when behind Render proxy
