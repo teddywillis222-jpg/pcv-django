@@ -875,8 +875,9 @@ def recherche(request):
             sort_args.append('-is_expert_classe')
 
         sort_args.extend([
-            '-user__last_login',
+            '-formation_suivi_terminee',
             '-score_fiabilite',
+            '-user__last_login',
             '-moyenne_avis',
             '-profil_complet',
         ])
@@ -2323,18 +2324,19 @@ def parent_dashboard(request):
     score_annotation = (
         Case(When(valid_q_matieres, then=Value(100)), default=Value(0), output_field=IntegerField()) +
         Case(When(valid_q_classe_expert, then=Value(15)), When(valid_q_classe_enseignee, then=Value(5)), default=Value(0), output_field=IntegerField()) +
-        Case(When(valid_q_quartier, then=Value(2)), default=Value(0), output_field=IntegerField())
+        Case(When(valid_q_quartier, then=Value(2)), default=Value(0), output_field=IntegerField()) +
+        Case(When(formation_suivi_terminee=True, then=Value(20)), default=Value(0), output_field=IntegerField())
     )
 
     # Appliquer l'annotation et trier par score décroissant
 
-    # puis badge suivi rigoureux comme critère secondaire
+    # puis badge formation suivi et complétion comme critères secondaires
 
     recommandations_annotees = recommandations.annotate(
 
         match_score=score_annotation
 
-    ).filter(match_score__gt=0).order_by("-match_score", "-profil_complet", "-est_certifie", "?")[:8]
+    ).filter(match_score__gt=0).order_by("-match_score", "-formation_suivi_terminee", "-profil_complet", "?")[:8]
 
     
 
@@ -2633,7 +2635,8 @@ def apprenant_dashboard(request):
     score_annotation = (
         Case(When(q_matieres, then=Value(3)), default=Value(0), output_field=IntegerField()) +
         Case(When(q_classe_expert, then=Value(5)), When(q_classe_enseignee, then=Value(2)), default=Value(0), output_field=IntegerField()) +
-        Case(When(q_quartier, then=Value(1)), default=Value(0), output_field=IntegerField())
+        Case(When(q_quartier, then=Value(1)), default=Value(0), output_field=IntegerField()) +
+        Case(When(formation_suivi_terminee=True, then=Value(2)), default=Value(0), output_field=IntegerField())
     )
 
     # Appliquer le score et limiter aux 8 meilleurs résultats
@@ -2642,7 +2645,7 @@ def apprenant_dashboard(request):
 
         reco_score=score_annotation
 
-    ).filter(reco_score__gt=0).order_by("-reco_score", "-profil_complet", "-est_certifie", "?")[:8]
+    ).filter(reco_score__gt=0).order_by("-reco_score", "-formation_suivi_terminee", "-profil_complet", "?")[:8]
 
     
 
@@ -3151,9 +3154,9 @@ def seo_directory_page(request, subject_slug, city_slug):
 
     
 
-    # Tri : certifié d'abord, puis meilleure note, puis récent
+    # Tri : badge formation suivi d'abord, puis score fiabilité, puis meilleure note, puis récent
 
-    teachers_qs = teachers_qs.order_by('-est_certifie', '-moyenne_avis', '-id')
+    teachers_qs = teachers_qs.order_by('-formation_suivi_terminee', '-score_fiabilite', '-moyenne_avis', '-id')
 
     
 

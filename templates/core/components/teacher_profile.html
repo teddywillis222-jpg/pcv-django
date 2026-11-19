@@ -95,6 +95,63 @@
 
     <!-- ===== Boutons d'action ===== -->
     <div style="margin-bottom: 1.25rem;">
+        {% if teacher.formation_suivi_terminee or user == teacher.user %}
+        <!-- Section Distinctions PCV -->
+        <div class="pcv-distinctions-container" style="background: white; border-radius: 16px; border: 1px solid #e2e8f0; padding: 1rem 1.15rem; margin-bottom: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.03);">
+            <div style="font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #475569; margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.45rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                Distinctions PCV
+            </div>
+
+            {% if teacher.formation_suivi_terminee %}
+            <!-- Badge Actif : Formé au suivi pédagogique -->
+            <div class="pcv-badge-card" style="display: flex; align-items: center; gap: 0.85rem; background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); border: 1.5px solid #bbf7d0; border-radius: 14px; padding: 0.85rem 1rem;">
+                <!-- Sceau Médaillon Vectoriel PCV (Fait maison) -->
+                <div style="flex-shrink: 0; width: 44px; height: 44px; position: relative; display: flex; align-items: center; justify-content: center;">
+                    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="24" cy="24" r="22" fill="#047857" stroke="#10b981" stroke-width="2"/>
+                        <circle cx="24" cy="24" r="18" fill="#065f46" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 2"/>
+                        <!-- Toque académique stylisée PCV -->
+                        <path d="M24 13L35 18.5L24 24L13 18.5L24 13Z" fill="#f8fafc"/>
+                        <path d="M17 21V27C17 29.5 20.134 31.5 24 31.5C27.866 31.5 31 29.5 31 27V21" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/>
+                        <!-- Coche d'excellence Or -->
+                        <circle cx="34" cy="34" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+                        <path d="M31.5 34L33.2 35.7L36.8 32.2" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <!-- Textes -->
+                <div style="flex: 1;">
+                    <div style="font-size: 0.95rem; font-weight: 800; color: #065f46; line-height: 1.25; margin-bottom: 0.2rem;">
+                        Formé au suivi pédagogique
+                    </div>
+                    <p style="font-size: 0.78rem; color: #475569; line-height: 1.35; margin: 0;">
+                        A validé le module officiel Prof Chez Vous sur la rédaction des bilans et le suivi régulier des élèves.
+                    </p>
+                </div>
+            </div>
+
+            {% elif user == teacher.user %}
+            <!-- Placeholder Engageant pour le professeur propriétaire uniquement -->
+            <div style="display: flex; align-items: center; gap: 0.85rem; background: #fafafa; border: 1.5px dashed #cbd5e1; border-radius: 14px; padding: 0.85rem 1rem;">
+                <div style="flex-shrink: 0; width: 44px; height: 44px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center; color: #94a3b8;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                </div>
+                <div style="flex: 1;">
+                    <div style="font-size: 0.88rem; font-weight: 800; color: #334155; margin-bottom: 0.15rem;">
+                        Décrochez votre premier badge
+                    </div>
+                    <p style="font-size: 0.76rem; color: #64748b; line-height: 1.35; margin: 0 0 0.5rem 0;">
+                        Suivez la mini-formation de 10 min pour afficher le badge <strong>« Formé au suivi pédagogique »</strong> et remonter en tête des résultats de recherche.
+                    </p>
+                    <a href="{% url 'prof_formation_suivi' %}" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.76rem; font-weight: 800; color: #047857; text-decoration: none; background: #ecfdf5; border: 1px solid #a7f3d0; padding: 0.3rem 0.65rem; border-radius: 8px;">
+                        Démarrer la formation (10 min) ❯
+                    </a>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+        {% endif %}
+
         {% if can_schedule_trial or not user.is_authenticated %}
         <!-- Charte d'essai reassurance banner: shown only on teacher profile / side panel -->
         <div class="charte-banner" role="note" aria-label="Charte d'essai">
