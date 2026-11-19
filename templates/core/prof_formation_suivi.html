@@ -698,22 +698,146 @@
         }
 
         @media (max-width: 768px) {
+            .container {
+                padding: 0 0.45rem;
+                margin-top: 0.75rem;
+            }
+            .hero-banner {
+                padding: 1.15rem 0.85rem;
+                margin-bottom: 0.85rem;
+                border-radius: 14px;
+            }
             .stepper-nav {
                 grid-template-columns: repeat(5, 1fr);
-                padding: 0.35rem;
-                gap: 0.25rem;
+                padding: 0.3rem;
+                gap: 0.2rem;
+                margin-bottom: 0.85rem;
             }
             .step-label {
                 display: none;
             }
             .hero-title {
-                font-size: 1.25rem;
+                font-size: 1.15rem;
+            }
+
+            /* Module Card & Espace de Simulation */
+            .module-card {
+                padding: 1.15rem 0.75rem;
+                border-radius: 16px;
+            }
+            #panel-step-5 {
+                padding: 1.15rem 0.45rem;
+            }
+
+            /* Scénario */
+            .scenario-box {
+                padding: 0.95rem 0.65rem;
+                border-radius: 12px;
+                margin-bottom: 0.85rem;
+            }
+            .scenario-text {
+                font-size: 0.88rem;
+                line-height: 1.5;
+            }
+            .scenario-list {
+                margin: 0.4rem 0 0.45rem 1rem;
+                padding: 0;
+                font-size: 0.86rem;
+                line-height: 1.45;
+            }
+
+            /* Formulaire Réel élargi au maximum */
+            .real-form-card {
+                padding: 0.95rem 0.55rem;
+                border-radius: 12px;
+                margin-bottom: 0.85rem;
+            }
+            .warning-box {
+                padding: 0.65rem 0.55rem;
+                font-size: 0.82rem;
+                gap: 0.45rem;
+                margin-bottom: 0.85rem;
+                border-radius: 10px;
+            }
+            .form-group {
+                margin-bottom: 0.9rem;
+            }
+            .form-label {
+                font-size: 0.85rem;
+                margin-bottom: 0.3rem;
+            }
+            .form-control {
+                padding: 0.65rem 0.65rem;
+                font-size: 0.88rem;
+                border-radius: 10px;
+            }
+
+            /* Ligne de notion optimisée pour mobile */
+            .notion-row {
+                gap: 5px;
+                margin-bottom: 0.5rem;
+            }
+            .notion-row .notion-name {
+                height: 42px;
+                font-size: 0.86rem;
+                padding: 0.5rem 0.55rem;
+            }
+            .notion-row .notion-score {
+                flex: 0 0 82px;
+                width: 82px;
+                min-width: 82px;
+                height: 42px;
+                font-size: 0.84rem;
+                padding: 0.4rem 0.2rem;
+            }
+            .notion-row .btn-remove-notion {
+                flex: 0 0 34px;
+                width: 34px;
+                min-width: 34px;
+                height: 42px;
+                border-radius: 8px;
+            }
+            .btn-add-notion {
+                padding: 0.6rem;
+                font-size: 0.86rem;
+            }
+
+            /* Choix difficultés côte-à-côte */
+            .radio-choices-group {
+                gap: 0.5rem;
+            }
+            .radio-card-label {
+                padding: 0.65rem 0.4rem !important;
+                font-size: 0.84rem;
+                gap: 0.4rem;
+                border-radius: 10px;
+            }
+
+            /* Résultats & Comparatif */
+            .correction-container {
+                margin-top: 1.25rem;
+                padding-top: 1.25rem;
+            }
+            .feedback-banner {
+                padding: 0.9rem 0.75rem;
+                gap: 0.65rem;
+                border-radius: 12px;
+                margin-bottom: 1.25rem;
             }
             .model-comparison-grid {
                 grid-template-columns: 1fr;
+                gap: 0.85rem;
+                margin-bottom: 1.25rem;
             }
-            .radio-choices-group {
-                flex-direction: column;
+            .comparison-col {
+                padding: 0.95rem 0.75rem;
+                border-radius: 12px;
+            }
+
+            /* Célébration */
+            .celebration-box {
+                padding: 1.5rem 0.75rem;
+                border-radius: 16px;
             }
         }
     </style>
@@ -993,7 +1117,7 @@
                         <label class="form-label">Notions abordées <span style="color: #ef4444;">*</span> (Noter sur 3)</label>
                         <div id="sim-notions-container">
                             <div class="notion-row">
-                                <input type="text" class="form-control notion-name" placeholder="Nom de la 1ère notion (ex: Les types de phrases)" required>
+                                <input type="text" class="form-control notion-name" placeholder="Nom de la notion (ex: Les types de phrases)" required>
                                 <select class="form-control notion-score" required>
                                     <option value="" disabled selected>Note /3</option>
                                     <option value="0">0</option>
@@ -1001,17 +1125,6 @@
                                     <option value="2">2</option>
                                     <option value="3">3</option>
                                 </select>
-                            </div>
-                            <div class="notion-row">
-                                <input type="text" class="form-control notion-name" placeholder="Nom de la 2ème notion (ex: Les groupes verbaux)" required>
-                                <select class="form-control notion-score" required>
-                                    <option value="" disabled selected>Note /3</option>
-                                    <option value="0">0</option>
-                                    <option value="1">1</option>
-                                    <option value="2">2</option>
-                                    <option value="3">3</option>
-                                </select>
-                                <button type="button" class="btn-remove-notion" onclick="this.parentElement.remove()" title="Supprimer cette notion">✕</button>
                             </div>
                         </div>
                         <button type="button" class="btn-add-notion" onclick="addNotionRow()">
@@ -1428,7 +1541,13 @@
             if (lastSubmittedData.hasDiff) {
                 scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">✅ <strong>Excellente posture sur les difficultés :</strong> En signalant sa précipitation et son manque d'analyse préalable, vous donnez aux parents une vision constructive et rassurante de vos axes de travail.</div>`;
             } else {
-                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">💡 <strong>Conseil PCV :</strong> Pour ce cas, cocher « Oui » aux difficultés était vivement recommandé. Mentionner qu'Aïcha va trop vite permet aux parents de comprendre la source de ses erreurs.</div>`;
+                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">💡 <strong>Conseil PCV sur les difficultés :</strong> Pour ce cas, cocher « Oui » aux difficultés était vivement recommandé. Mentionner qu'Aïcha va trop vite permet aux parents de comprendre la source de ses erreurs.</div>`;
+            }
+
+            if (lastSubmittedData.notions.length === 1) {
+                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">💡 <strong>Conseil PCV sur les notions :</strong> Dans cette séance, deux notions distinctes étaient abordées (les types de phrases et les groupes verbaux). N'hésitez pas à cliquer sur <em>« + Ajouter une notion »</em> lors de vos vrais bilans pour évaluer chaque notion séparément, surtout quand les niveaux de maîtrise diffèrent (1/3 sur les phrases vs 3/3 sur les verbes).</div>`;
+            } else {
+                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">🌟 <strong>Bravo pour le découpage des notions :</strong> Avoir distingué les notions permet aux parents d'avoir une vision précise des acquis de leur enfant.</div>`;
             }
 
             if (isAccurate) {
