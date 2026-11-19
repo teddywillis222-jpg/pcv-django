@@ -5679,28 +5679,35 @@ def admin_api_accueil(request):
 
 
 def admin_api_professeurs(request):
-
     """Retourne le HTML partiel pour la liste des professeurs selon le filtre"""
+    from django.db.models import Count, Q, Sum
 
     statut = request.GET.get('statut', ValidationStatus.EN_ATTENTE)
 
-    # Optimisation N+1 (Évite les crashs si beaucoup de profils)
-    professeurs = TeacherProfile.objects.filter(
-        statut_de_validation=statut
-    ).select_related('user').prefetch_related(
-        'quartiers_couverts', 'diplomes'
-    ).order_by('-user__date_joined')
+    base_qs = TeacherProfile.objects.select_related('user').prefetch_related(
+        'quartiers_couverts', 'diplomes', 'controles_regularite', 'controles_regularite__engagement'
+    ).annotate(
+        nb_manquements=Count('controles_regularite', filter=Q(controles_regularite__statut='MANQUEMENT')),
+        nb_respectes=Count('controles_regularite', filter=Q(controles_regularite__statut='RESPECTE')),
+        total_bilans_manquants=Sum('controles_regularite__bilans_manquants', filter=Q(controles_regularite__statut='MANQUEMENT')),
+        points_regularite=Sum('controles_regularite__points_impactes'),
+    )
+
+    if statut == 'IRREGULIERS':
+        professeurs = base_qs.filter(
+            statut_de_validation=ValidationStatus.VALIDE,
+            nb_manquements__gt=0,
+        ).order_by('-nb_manquements', '-total_bilans_manquants', '-user__date_joined')
+    else:
+        professeurs = base_qs.filter(
+            statut_de_validation=statut
+        ).order_by('-user__date_joined')
 
     context = {
-
         'professeurs': professeurs,
-
         'statut_actif': statut,
-
         'ValidationStatus': ValidationStatus
-
     }
-
     return render(request, "core/admin_dashboard/partials/professeurs.html", context)
 
 
@@ -6409,7 +6416,12 @@ def api_ajouter_seance(request, engagement_id):
 
         engagement.save()
 
-        
+        try:
+            import threading
+            from .utils_emails import send_bilan_seance_email
+            threading.Thread(target=send_bilan_seance_email, args=(seance.id,), daemon=True).start()
+        except Exception:
+            pass
 
         return JsonResponse({"success": True, "message": "Séance ajoutée avec succès."})
 
@@ -6418,6 +6430,46 @@ def api_ajouter_seance(request, engagement_id):
     except Exception as e:
 
         return JsonResponse({"error": str(e)}, status=400)
+
+
+@login_required
+def detail_bilan_seance(request, seance_id):
+    """
+    Page dédiée de consultation d'un bilan de séance (notamment depuis le lien email parent).
+    Reprend toutes les informations du support de suivi pédagogique.
+    """
+    from django.http import Http404
+    from .models import Seance
+
+    seance = get_object_or_404(
+        Seance.objects.select_related(
+            "engagement",
+            "engagement__professeur",
+            "engagement__parent_apprenant",
+        ).prefetch_related("notions", "engagement__enfants_concernes"),
+        id=seance_id,
+    )
+    engagement = seance.engagement
+
+    is_prof = hasattr(request.user, "teacher_profile") and engagement.professeur == request.user.teacher_profile
+    is_parent_apprenant = engagement.parent_apprenant == request.user
+    is_admin = request.user.is_superuser or request.user.is_staff
+
+    if not (is_prof or is_parent_apprenant or is_admin):
+        raise Http404("Accès non autorisé à ce bilan de séance.")
+
+    notions = list(seance.notions.all())
+    enfant = engagement.enfants_concernes.first()
+    eleve_nom = enfant.prenom if enfant else (engagement.parent_apprenant.first_name or "l'élève")
+
+    return render(request, "core/detail_bilan_seance.html", {
+        "seance": seance,
+        "engagement": engagement,
+        "notions": notions,
+        "eleve_nom": eleve_nom,
+        "is_prof": is_prof,
+        "is_parent_apprenant": is_parent_apprenant,
+    })
 
 
 
@@ -8859,6 +8911,31 @@ def api_cron_check_essais(request):
         # Exécute la commande que nous avons créée précédemment
         call_command('check_essais')
         return JsonResponse({'success': True, 'message': 'Cron check_essais exécuté avec succès.'})
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=500)
+
+
+def api_cron_verifier_regularite(request):
+    """
+    Point d'entrée pour le service de Cron externe (cron-job.org).
+    Exécute la vérification hebdomadaire de régularité des bilans.
+    """
+    from io import StringIO
+    from django.conf import settings
+    from django.core.management import call_command
+
+    EXPECTED_TOKEN = getattr(settings, 'CRON_SECRET_TOKEN', 'eCxnh2J54foTuWMoeQtRU7BURLa8B7vs4u1q_OkO5uw')
+    token = request.GET.get('token')
+    if token != EXPECTED_TOKEN:
+        return JsonResponse({'error': 'Unauthorized'}, status=403)
+
+    try:
+        out = StringIO()
+        call_command('verifier_regularite_bilans', stdout=out)
+        return JsonResponse({
+            'success': True,
+            'message': out.getvalue().strip() or 'Contrôle de régularité exécuté avec succès.'
+        })
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)}, status=500)
 

@@ -767,3 +767,172 @@ Le bon professeur. Au bon moment."""
     except Exception as e:
         logger.error("Échec d'envoi de l'email d'essai réalisé à %s : %s", dest_email, e, exc_info=True)
         return False
+
+
+def send_bilan_seance_email(seance_id):
+    """
+    Email envoyé automatiquement au parent ou apprenant lorsqu'un professeur
+    enregistre un nouveau bilan de séance dans l'espace de suivi pédagogique.
+    """
+    import logging
+    from django.conf import settings
+    from django.core.mail import send_mail
+    from django.urls import reverse
+    from .models import Seance
+
+    logger = logging.getLogger(__name__)
+    try:
+        seance = Seance.objects.select_related(
+            "engagement",
+            "engagement__professeur",
+            "engagement__parent_apprenant",
+        ).prefetch_related("engagement__enfants_concernes").get(id=seance_id)
+    except Seance.DoesNotExist:
+        logger.warning("send_bilan_seance_email: Séance #%s introuvable.", seance_id)
+        return False
+
+    engagement = seance.engagement
+    parent_user = engagement.parent_apprenant
+    if not parent_user or not parent_user.email:
+        logger.warning("Aucun email pour le parent/apprenant de l'engagement #%s.", engagement.id)
+        return False
+
+    dest_email = parent_user.email
+    prof_name = f"{engagement.professeur.prenom} {engagement.professeur.nom}".strip() or "Votre professeur"
+    prenom_destinataire = parent_user.first_name or "Cher(e) utilisateur"
+    date_str = format_date_fr(seance.date_seance)
+    taux = int(round(float(seance.taux_maitrise_seance or 0)))
+    bilan_url = get_full_url(reverse("detail_bilan_seance", args=[seance.id]))
+
+    is_parent = hasattr(parent_user, "parent")
+
+    if is_parent:
+        prenom_enfant = "votre enfant"
+        if engagement.enfants_concernes.exists():
+            prenom_enfant = engagement.enfants_concernes.first().prenom
+
+        sujet = f"Nouveau bilan de séance pour {prenom_enfant} ({engagement.matiere}) 📝"
+        message = f"""Bonjour {prenom_destinataire},
+
+{prof_name} vient de publier le bilan pédagogique de la séance du {date_str} avec {prenom_enfant} ({engagement.matiere}).
+
+📊 Taux de maîtrise observé sur les notions de la séance : {taux}%
+
+Vous pouvez dès maintenant consulter le détail complet (objectifs, notions abordées, difficultés éventuelles et tâches à domicile) et valider ce bilan en un clic :
+
+👉 Consulter et valider le bilan de la séance :
+{bilan_url}
+
+Votre validation confirme votre suivi et encourage votre professeur dans son accompagnement régulier.
+
+Cordialement,
+L’équipe Prof Chez Vous"""
+    else:
+        sujet = f"Votre nouveau bilan de séance ({engagement.matiere}) 📝"
+        message = f"""Bonjour {prenom_destinataire},
+
+{prof_name} vient de publier votre bilan pédagogique pour la séance du {date_str} ({engagement.matiere}).
+
+📊 Taux de maîtrise observé sur les notions de la séance : {taux}%
+
+Vous pouvez dès maintenant consulter le détail complet (objectifs, notions abordées, points à consolider et exercices à faire) et valider cette séance :
+
+👉 Consulter et valider mon bilan de séance :
+{bilan_url}
+
+Bonne progression !
+
+Cordialement,
+L’équipe Prof Chez Vous"""
+
+    try:
+        send_mail(
+            subject=sujet,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[dest_email],
+            fail_silently=False,
+        )
+        logger.info("Email de bilan de séance #%s envoyé avec succès à %s.", seance.id, dest_email)
+        return True
+    except Exception as e:
+        logger.error("Échec d'envoi de l'email de bilan de séance #%s à %s : %s", seance.id, dest_email, e, exc_info=True)
+        return False
+
+
+def send_regularite_manquement_email(controle_id):
+    """
+    Email de rappel/sanction envoyé au professeur lorsqu'une semaine échue
+    présente des bilans de séance manquants par rapport au contrat hebdomadaire.
+    """
+    import logging
+    from django.conf import settings
+    from django.core.mail import send_mail
+    from django.urls import reverse
+    from .models import ControleRegulariteSemaine
+
+    logger = logging.getLogger(__name__)
+    try:
+        controle = ControleRegulariteSemaine.objects.select_related(
+            "engagement",
+            "engagement__parent_apprenant",
+            "professeur",
+            "professeur__user",
+        ).prefetch_related("engagement__enfants_concernes").get(id=controle_id)
+    except ControleRegulariteSemaine.DoesNotExist:
+        logger.warning("send_regularite_manquement_email: Contrôle #%s introuvable.", controle_id)
+        return False
+
+    prof = controle.professeur
+    dest_email = prof.email or (prof.user.email if prof.user else "")
+    if not dest_email:
+        logger.warning("Aucun email pour le professeur #%s.", prof.id)
+        return False
+
+    engagement = controle.engagement
+    enfant = engagement.enfants_concernes.first()
+    eleve_nom = enfant.prenom if enfant else (engagement.parent_apprenant.first_name or "votre élève")
+    prof_prenom = prof.prenom or "Professeur"
+    suivi_url = get_full_url(reverse("suivi_engagement", args=[engagement.id]))
+
+    d_debut = controle.date_debut_semaine.strftime("%d/%m/%Y")
+    d_fin = controle.date_fin_semaine.strftime("%d/%m/%Y")
+    malus = abs(controle.points_impactes)
+
+    sujet = f"⚠️ Bilan(s) manquant(s) : suivi pédagogique ({engagement.matiere} - {eleve_nom})"
+    message = f"""Bonjour {prof_prenom},
+
+Lors du contrôle hebdomadaire de régularité de votre accompagnement avec {eleve_nom} ({engagement.matiere}), nous avons constaté un écart par rapport au rythme convenu avec la famille :
+
+📅 Période contrôlée : Semaine {controle.numero_semaine} (du {d_debut} au {d_fin})
+📝 Bilans attendus : {controle.bilans_attendus} séance(s)
+✅ Bilans enregistrés : {controle.bilans_realises} séance(s)
+⚠️ Bilan(s) manquant(s) : {controle.bilans_manquants}
+
+📉 Impact sur votre Score de Fiabilité : -{malus} points ont été déduits de votre score (actuellement {prof.score_fiabilite} pts), ce qui affecte votre classement dans les résultats de recherche.
+
+Sur Prof Chez Vous, la régularité des comptes-rendus est essentielle pour rassurer les familles. Si ces séances ont bien eu lieu, merci de saisir les bilans correspondants sans tarder dans votre espace de suivi :
+
+👉 Accéder à l'espace de suivi de {eleve_nom} :
+{suivi_url}
+
+*(Si un cours a été annulé ou reporté exceptionnellement par la famille, veillez à maintenir le suivi à jour dès la reprise.)*
+
+Cordialement,
+L’équipe Prof Chez Vous"""
+
+    try:
+        send_mail(
+            subject=sujet,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[dest_email],
+            fail_silently=False,
+        )
+        controle.email_envoye = True
+        controle.save(update_fields=["email_envoye"])
+        logger.info("Email de manquement régularité #%s envoyé avec succès à %s.", controle.id, dest_email)
+        return True
+    except Exception as e:
+        logger.error("Échec d'envoi email manquement régularité #%s : %s", controle.id, e, exc_info=True)
+        return False

@@ -3091,6 +3091,7 @@ class OperationScoreFiabilite(models.Model):
         ('REACTIVITE', 'Réactivité'),
         ('ENGAGEMENT_TERMINE', 'Engagement terminé'),
         ('AVIS', 'Avis familial'),
+        ('REGULARITE', 'Régularité des bilans'),
         ('CORRECTION', 'Correction manuelle'),
     ]
 
@@ -3120,3 +3121,49 @@ class OperationScoreFiabilite(models.Model):
 
     def __str__(self):
         return f"{self.professeur.user.get_full_name()} | {self.type_operation} | {self.points} pts"
+
+
+class ControleRegulariteSemaine(models.Model):
+    """
+    Trace chaque contrôle hebdomadaire (tranches de 7 jours depuis date_debut)
+    de la régularité de production des bilans de séance d'un professeur.
+    """
+    STATUT_RESPECTE = "RESPECTE"
+    STATUT_MANQUEMENT = "MANQUEMENT"
+    STATUT_CHOICES = [
+        (STATUT_RESPECTE, "Respecté"),
+        (STATUT_MANQUEMENT, "Manquement"),
+    ]
+
+    engagement = models.ForeignKey(
+        Engagement,
+        on_delete=models.CASCADE,
+        related_name="controles_regularite",
+    )
+    professeur = models.ForeignKey(
+        TeacherProfile,
+        on_delete=models.CASCADE,
+        related_name="controles_regularite",
+    )
+    numero_semaine = models.PositiveIntegerField()
+    date_debut_semaine = models.DateField()
+    date_fin_semaine = models.DateField()
+    bilans_attendus = models.PositiveSmallIntegerField()
+    bilans_realises = models.PositiveSmallIntegerField()
+    bilans_manquants = models.PositiveSmallIntegerField(default=0)
+    statut = models.CharField(max_length=20, choices=STATUT_CHOICES)
+    points_impactes = models.IntegerField(default=0)
+    email_envoye = models.BooleanField(default=False)
+    date_controle = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=["engagement", "numero_semaine"],
+                name="unique_controle_regularite_semaine",
+            )
+        ]
+        ordering = ["-date_controle", "-numero_semaine"]
+
+    def __str__(self):
+        return f"Eng #{self.engagement_id} S{self.numero_semaine} ({self.statut}: {self.bilans_realises}/{self.bilans_attendus})"

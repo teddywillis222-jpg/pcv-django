@@ -152,6 +152,7 @@ urlpatterns = [
     # Suivi Pédagogique
     path("engagement/<int:engagement_id>/suivi/", core_views.suivi_engagement, name="suivi_engagement"),
     path("engagement/<int:engagement_id>/seances/", core_views.toutes_seances, name="toutes_seances"),
+    path("seance/<int:seance_id>/bilan/", core_views.detail_bilan_seance, name="detail_bilan_seance"),
     path("api/engagement/<int:engagement_id>/ajouter-seance/", core_views.api_ajouter_seance, name="api_ajouter_seance"),
     path("api/seance/<int:seance_id>/valider/", core_views.api_valider_seance, name="api_valider_seance"),
 
@@ -195,6 +196,7 @@ urlpatterns = [
 
     # Cron externe (cron-job.org)
     path("api/cron/check-essais/", core_views.api_cron_check_essais, name="api_cron_check_essais"),
+    path("api/cron/verifier-regularite/", core_views.api_cron_verifier_regularite, name="api_cron_verifier_regularite"),
 ]
 
 from django.conf import settings

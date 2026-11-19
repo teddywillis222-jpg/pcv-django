@@ -1,0 +1,409 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Bilan du {{ seance.date_seance|date:"d/m/Y" }} - {{ engagement.matiere }}{% endblock %}
+
+{% block content %}
+<style>
+    .bilan-page-container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 3.5rem;
+        font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    .bilan-topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-retour-suivi {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 0.95rem;
+        border-radius: 12px;
+        background: #f1f5f9;
+        color: #334155;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+        transition: background 0.2s;
+    }
+    .btn-retour-suivi:hover {
+        background: #e2e8f0;
+        color: #0f172a;
+    }
+
+    .bilan-card {
+        background: #ffffff;
+        border-radius: 22px;
+        border: 1px solid #e2e8f0;
+        padding: 1.75rem 1.5rem;
+        box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.08);
+    }
+
+    .bilan-header {
+        border-bottom: 1px solid #f1f5f9;
+        padding-bottom: 1.25rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .bilan-meta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        background: #f0fdf4;
+        color: #166534;
+        border: 1px solid #bbf7d0;
+        padding: 0.3rem 0.75rem;
+        border-radius: 9999px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        margin-bottom: 0.65rem;
+    }
+
+    .bilan-title {
+        margin: 0;
+        font-size: 1.55rem;
+        font-weight: 900;
+        color: #0f172a;
+        letter-spacing: -0.5px;
+    }
+
+    .bilan-subtitle {
+        margin: 0.35rem 0 0;
+        font-size: 0.9rem;
+        color: #64748b;
+        font-weight: 600;
+    }
+
+    .taux-card {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f0fdf4;
+        padding: 1.5rem;
+        border-radius: 20px;
+        margin-bottom: 1rem;
+        border: 1px solid #dcfce7;
+    }
+
+    .taux-value {
+        font-size: 2.5rem;
+        font-weight: 900;
+        color: var(--primary, #16a34a);
+        line-height: 1;
+    }
+
+    .taux-label {
+        margin-left: 1rem;
+        font-size: 0.95rem;
+        font-weight: 800;
+        color: #166534;
+        line-height: 1.3;
+    }
+
+    .taux-hint {
+        font-size: 0.85rem;
+        color: #64748b;
+        text-align: center;
+        margin: -0.25rem 0 1.75rem;
+        padding: 0 0.75rem;
+        line-height: 1.45;
+    }
+
+    .bilan-section {
+        margin-bottom: 1.4rem;
+    }
+
+    .bilan-section-label {
+        display: block;
+        font-size: 0.88rem;
+        font-weight: 900;
+        color: #1e293b;
+        margin-bottom: 0.55rem;
+    }
+
+    .detail-box {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 1rem 1.15rem;
+        font-size: 0.93rem;
+        color: #334155;
+        line-height: 1.55;
+    }
+
+    .detail-box-diff {
+        background: #fef2f2;
+        border-color: #fecaca;
+        color: #991b1b;
+    }
+
+    .notions-list {
+        display: grid;
+        gap: 0.55rem;
+    }
+
+    .notion-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.75rem;
+        background: #f8fafc;
+        padding: 0.85rem 1rem;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+    }
+
+    .notion-item-name {
+        font-size: 0.92rem;
+        font-weight: 700;
+        color: #1e293b;
+    }
+
+    .notion-item-score {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        flex-shrink: 0;
+    }
+
+    .score-badge {
+        font-weight: 800;
+        font-size: 0.9rem;
+        padding: 0.25rem 0.6rem;
+        border-radius: 8px;
+        background: #dcfce7;
+        color: #166534;
+    }
+    .score-badge.score-0 { background: #fee2e2; color: #991b1b; }
+    .score-badge.score-1 { background: #fef3c7; color: #92400e; }
+    .score-badge.score-2 { background: #ffedd5; color: #9a3412; }
+    .score-badge.score-3 { background: #dcfce7; color: #166534; }
+
+    .validation-zone {
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .btn-valider-bilan {
+        width: 100%;
+        padding: 1rem 1.25rem;
+        border-radius: 14px;
+        border: none;
+        background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1rem;
+        cursor: pointer;
+        box-shadow: 0 6px 18px rgba(22, 163, 74, 0.25);
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .btn-valider-bilan:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 22px rgba(22, 163, 74, 0.32);
+    }
+    .btn-valider-bilan:disabled {
+        opacity: 0.7;
+        cursor: wait;
+    }
+
+    .validee-banner {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background: #f0fdf4;
+        border: 1.5px solid #86efac;
+        color: #166534;
+        padding: 0.95rem 1.25rem;
+        border-radius: 14px;
+        font-weight: 800;
+        font-size: 0.98rem;
+    }
+
+    .bilan-footer-link {
+        text-align: center;
+        margin-top: 1.25rem;
+    }
+    .bilan-footer-link a {
+        color: #0284c7;
+        font-weight: 700;
+        font-size: 0.88rem;
+        text-decoration: none;
+    }
+    .bilan-footer-link a:hover {
+        text-decoration: underline;
+    }
+
+    @media (max-width: 576px) {
+        .bilan-page-container {
+            padding: 1rem 0.55rem 2.5rem;
+        }
+        .bilan-card {
+            padding: 1.25rem 0.95rem;
+            border-radius: 16px;
+        }
+        .bilan-title {
+            font-size: 1.3rem;
+        }
+        .taux-card {
+            padding: 1.15rem 0.9rem;
+        }
+        .taux-value {
+            font-size: 2.1rem;
+        }
+        .taux-label {
+            font-size: 0.88rem;
+        }
+    }
+</style>
+
+<div class="bilan-page-container">
+    <div class="bilan-topbar">
+        <a href="{% url 'suivi_engagement' engagement.id %}" class="btn-retour-suivi">
+            ❮ Retour à l'espace de suivi
+        </a>
+    </div>
+
+    <div class="bilan-card">
+        <div class="bilan-header">
+            <div class="bilan-meta-pill">
+                📘 {{ engagement.matiere }} • {{ eleve_nom }}
+            </div>
+            <h1 class="bilan-title">Bilan du {{ seance.date_seance|date:"d/m/Y" }}</h1>
+            <p class="bilan-subtitle">
+                Séance animée par <strong>{{ engagement.professeur.prenom }} {{ engagement.professeur.nom }}</strong>
+            </p>
+        </div>
+
+        <div class="taux-card">
+            <div class="taux-value">{{ seance.taux_maitrise_seance|default:0|floatformat:0 }}%</div>
+            <div class="taux-label">
+                Taux de maîtrise des notions<br>de cette séance
+            </div>
+        </div>
+
+        <p class="taux-hint">
+            Ce pourcentage montre le niveau affiché par {{ eleve_nom }} sur l'ensemble des notions abordées ce jour de séance.
+        </p>
+
+        <div class="bilan-section">
+            <label class="bilan-section-label">🎯 Objectifs de la séance</label>
+            <div class="detail-box">{{ seance.objectifs|linebreaksbr }}</div>
+        </div>
+
+        <div class="bilan-section">
+            <label class="bilan-section-label">📚 Notions abordées</label>
+            <div class="notions-list">
+                {% for notion in notions %}
+                <div class="notion-item">
+                    <span class="notion-item-name">{{ notion.nom_notion }}</span>
+                    <div class="notion-item-score">
+                        <span class="score-badge score-{{ notion.score }}">{{ notion.score }}/3</span>
+                    </div>
+                </div>
+                {% empty %}
+                <div class="detail-box" style="color: #64748b;">Aucune notion enregistrée.</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if seance.difficultes_presentes and seance.difficultes_rencontrees %}
+        <div class="bilan-section">
+            <label class="bilan-section-label">⚠️ Difficultés rencontrées</label>
+            <div class="detail-box detail-box-diff">{{ seance.difficultes_rencontrees|linebreaksbr }}</div>
+        </div>
+        {% else %}
+        <div class="bilan-section">
+            <label class="bilan-section-label">⚠️ Difficultés rencontrées</label>
+            <div class="detail-box" style="color: #166534; background: #f0fdf4; border-color: #dcfce7;">
+                Aucune difficulté particulière signalée lors de cette séance.
+            </div>
+        </div>
+        {% endif %}
+
+        {% if seance.taches_domicile %}
+        <div class="bilan-section">
+            <label class="bilan-section-label">🏠 Tâches à domicile</label>
+            <div class="detail-box">{{ seance.taches_domicile|linebreaksbr }}</div>
+        </div>
+        {% endif %}
+
+        {% if is_parent_apprenant %}
+        <div class="validation-zone">
+            {% if seance.validee %}
+            <div class="validee-banner" id="dt-validee-msg">
+                ✓ Séance vue et validée
+            </div>
+            {% else %}
+            <div id="dt-valider-container">
+                {% csrf_token %}
+                <button type="button" id="btn-valider" onclick="validerSeanceBilan()" class="btn-valider-bilan">
+                    ✅ Valider cette séance
+                </button>
+            </div>
+            <div class="validee-banner" id="dt-validee-msg" style="display: none;">
+                ✓ Séance vue et validée
+            </div>
+            {% endif %}
+        </div>
+        {% elif seance.validee %}
+        <div class="validation-zone">
+            <div class="validee-banner">
+                ✓ Séance vue et validée par le parent / l'apprenant
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="bilan-footer-link">
+            <a href="{% url 'suivi_engagement' engagement.id %}">
+                Voir tout l'historique et la progression dans l'espace de suivi ❯
+            </a>
+        </div>
+    </div>
+</div>
+
+{% if is_parent_apprenant and not seance.validee %}
+<script>
+async function validerSeanceBilan() {
+    const btn = document.getElementById('btn-valider');
+    const csrfInput = document.querySelector('[name=csrfmiddlewaretoken]');
+    if (!btn) return;
+
+    btn.disabled = true;
+    btn.textContent = 'Validation en cours...';
+
+    try {
+        const response = await fetch("{% url 'api_valider_seance' seance.id %}", {
+            method: 'POST',
+            headers: {
+                'X-CSRFToken': csrfInput ? csrfInput.value : '{{ csrf_token }}'
+            }
+        });
+        const data = await response.json();
+        if (response.ok && data.success) {
+            document.getElementById('dt-valider-container').style.display = 'none';
+            document.getElementById('dt-validee-msg').style.display = 'flex';
+        } else {
+            alert(data.error || 'Une erreur est survenue lors de la validation.');
+            btn.disabled = false;
+            btn.textContent = '✅ Valider cette séance';
+        }
+    } catch (err) {
+        console.error(err);
+        alert('Impossible de contacter le serveur. Veuillez réessayer.');
+        btn.disabled = false;
+        btn.textContent = '✅ Valider cette séance';
+    }
+}
+</script>
+{% endif %}
+{% endblock %}

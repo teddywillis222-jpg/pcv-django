@@ -2,6 +2,7 @@
     <button class="filter-btn {% if statut_actif == ValidationStatus.EN_ATTENTE %}active{% endif %}" onclick="loadProfesseurs('{{ ValidationStatus.EN_ATTENTE }}')">En attente</button>
     <button class="filter-btn {% if statut_actif == ValidationStatus.VALIDE %}active{% endif %}" onclick="loadProfesseurs('{{ ValidationStatus.VALIDE }}')">Validé</button>
     <button class="filter-btn {% if statut_actif == ValidationStatus.INCOMPLET %}active{% endif %}" onclick="loadProfesseurs('{{ ValidationStatus.INCOMPLET }}')">Incomplet</button>
+    <button class="filter-btn {% if statut_actif == 'IRREGULIERS' %}active{% endif %}" onclick="loadProfesseurs('IRREGULIERS')" style="color: #dc2626;">⚠️ Irréguliers</button>
 </div>
 
 <!-- Grid des professeurs -->
@@ -17,9 +18,28 @@
         <h3 style="margin: 0 0 0.5rem 0; font-size: 1.1rem;">{{ prof.prenom }} {{ prof.nom }}</h3>
         <p style="color: var(--text-muted); font-size: 0.875rem; margin: 0 0 0.5rem 0; word-break: break-all;">{{ prof.email }}</p>
         
-        <div class="submission-time" data-date="{{ prof.user.date_joined|date:'c' }}" style="margin-bottom: 1rem; background: #fff1f2; color: #e11d48; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; border: 1px solid #fda4af;">
+        <div class="submission-time" data-date="{{ prof.user.date_joined|date:'c' }}" style="margin-bottom: 0.65rem; background: #fff1f2; color: #e11d48; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 700; border: 1px solid #fda4af;">
             ⏳ Envoyé il y a...
         </div>
+
+        {% if prof.statut_de_validation == ValidationStatus.VALIDE %}
+            {% if prof.nb_manquements >= 2 %}
+                <div style="margin-bottom: 0.75rem; background: #fef2f2; color: #b91c1c; padding: 0.35rem 0.75rem; border-radius: 10px; font-size: 0.76rem; font-weight: 800; border: 1px solid #fca5a5; line-height: 1.35;">
+                    🔴 Irrégulier • {{ prof.nb_manquements }} sem. manquées ({{ prof.total_bilans_manquants|default:0 }} bilan(s))
+                </div>
+            {% elif prof.nb_manquements == 1 %}
+                <div style="margin-bottom: 0.75rem; background: #fffbeb; color: #b45309; padding: 0.35rem 0.75rem; border-radius: 10px; font-size: 0.76rem; font-weight: 800; border: 1px solid #fcd34d; line-height: 1.35;">
+                    🟠 À surveiller • 1 manquement ({{ prof.total_bilans_manquants|default:0 }} bilan(s))
+                </div>
+            {% elif prof.nb_respectes > 0 %}
+                <div style="margin-bottom: 0.75rem; background: #f0fdf4; color: #15803d; padding: 0.35rem 0.75rem; border-radius: 10px; font-size: 0.76rem; font-weight: 800; border: 1px solid #86efac; line-height: 1.35;">
+                    🟢 Suivi régulier • {{ prof.nb_respectes }} sem. validée(s)
+                </div>
+            {% endif %}
+            <div style="margin-bottom: 0.75rem; font-size: 0.75rem; font-weight: 700; color: #475569;">
+                ⭐ Fiabilité : {{ prof.score_fiabilite }} pts
+            </div>
+        {% endif %}
         
         <div style="margin-top: auto; width: 100%;">
             <button onclick="openPanel('panel-prof-{{ prof.id }}')" class="btn btn-outline" style="width: 100%;">Voir les détails</button>
@@ -83,6 +103,37 @@
                     </p>
                     <p style="margin:0;"><strong>Téléphone :</strong> {{ prof.telephone_whatsapp }}</p>
                 </div>
+
+                {% if prof.statut_de_validation == ValidationStatus.VALIDE %}
+                <h4 style="margin: 1.5rem 0 0.75rem 0; color: #64748b; text-transform: uppercase; font-size:0.8rem; font-weight: 800; letter-spacing: 0.05em; display: flex; align-items: center; gap: 0.5rem;">
+                    📊 Régularité du Suivi Pédagogique
+                </h4>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1rem; font-size: 0.88rem; color: #334155;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.6rem; font-weight: 700;">
+                        <span>Score de fiabilité :</span>
+                        <span style="color: #0f172a;">{{ prof.score_fiabilite }} pts</span>
+                    </div>
+                    {% with controles=prof.controles_regularite.all|slice:":5" %}
+                        {% if controles %}
+                            <div style="display: flex; flex-direction: column; gap: 0.4rem;">
+                                {% for c in controles %}
+                                <div style="display: flex; justify-content: space-between; align-items: center; padding: 0.45rem 0.6rem; border-radius: 8px; background: white; border: 1px solid {% if c.statut == 'MANQUEMENT' %}#fca5a5{% else %}#bbf7d0{% endif %};">
+                                    <div>
+                                        <strong>S{{ c.numero_semaine }}</strong> ({{ c.engagement.matiere }})<br>
+                                        <span style="font-size: 0.75rem; color: #64748b;">{{ c.date_debut_semaine|date:"d/m" }} - {{ c.date_fin_semaine|date:"d/m" }} • {{ c.bilans_realises }}/{{ c.bilans_attendus }} bilans</span>
+                                    </div>
+                                    <span style="font-weight: 800; font-size: 0.8rem; color: {% if c.statut == 'MANQUEMENT' %}#dc2626{% else %}#16a34a{% endif %};">
+                                        {% if c.points_impactes > 0 %}+{% endif %}{{ c.points_impactes }} pts
+                                    </span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <span style="color: #64748b; font-size: 0.82rem;">Aucune semaine échue auditée pour le moment.</span>
+                        {% endif %}
+                    {% endwith %}
+                </div>
+                {% endif %}
             </div>
             
             <!-- Pièces jointes -->
