@@ -8910,6 +8910,108 @@ def prof_formation_suivi(request):
     })
 
 
+def _is_gibberish_text(text, min_words=4, min_chars=18):
+    """
+    Détecteur anti-charabia simple pour rejeter les saisies aléatoires au clavier.
+    """
+    import re
+    if not text or not isinstance(text, str):
+        return True
+    cleaned = text.strip()
+    if len(cleaned) < min_chars:
+        return True
+
+    words = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]{2,}", cleaned)
+    if len(words) < min_words:
+        return True
+
+    if min_words >= 4 and len({w.lower() for w in words}) < 3:
+        return True
+
+    # Caractères identiques répétés 4 fois ou plus (ex: "aaaa")
+    if re.search(r"(.)\1{3,}", cleaned.lower()):
+        return True
+
+    # Suites de 5 consonnes ou plus consécutives (rare en français, typique du charabia)
+    if re.search(r"[bcdfghjklmnpqrstvwxzç]{5,}", cleaned.lower()):
+        return True
+
+    # Ratio de voyelles parmi les lettres
+    letters = re.findall(r"[A-Za-zÀ-ÖØ-öø-ÿ]", cleaned.lower())
+    if not letters:
+        return True
+    vowels = re.findall(r"[aeiouyàâäéèêëîïôöùûüÿ]", cleaned.lower())
+    ratio = len(vowels) / len(letters)
+    if ratio < 0.20 or ratio > 0.80:
+        return True
+
+    # Longueur moyenne ou maximale aberrante des mots
+    if any(len(w) > 22 for w in words):
+        return True
+
+    return False
+
+
+def _validate_aicha_simulation(sim_data):
+    """
+    Valide côté serveur la grille de réussite stricte et l'anti-charabia pour le cas d'Aïcha.
+    """
+    errors = []
+    if not isinstance(sim_data, dict):
+        return ["Données de simulation manquantes ou invalides."]
+
+    objectifs = (sim_data.get("objectifs") or "").strip()
+    if _is_gibberish_text(objectifs, min_words=4, min_chars=18):
+        errors.append("Le champ « Objectifs de la séance » ne contient pas de formulation pédagogique valide.")
+
+    notions = sim_data.get("notions") or []
+    if not isinstance(notions, list) or len(notions) < 2:
+        errors.append("Vous devez saisir au moins 2 notions distinctes (les types de phrases et les groupes verbaux).")
+    else:
+        phrase_notion = None
+        verbe_notion = None
+        for n in notions:
+            name = (n.get("name") or "").strip()
+            if _is_gibberish_text(name, min_words=2, min_chars=6):
+                errors.append(f"L'intitulé de notion « {name or 'vide'} » n'est pas valide.")
+                continue
+            low = name.lower()
+            if any(k in low for k in ("phrase", "type", "classement")):
+                phrase_notion = n
+            if any(k in low for k in ("verbe", "verbal", "verbaux", "groupe")):
+                verbe_notion = n
+
+        if not phrase_notion or not verbe_notion:
+            errors.append("Précisez clairement dans vos intitulés les deux notions du scénario : les types de phrases et les groupes verbaux.")
+        else:
+            try:
+                p_score = int(phrase_notion.get("score"))
+            except (TypeError, ValueError):
+                p_score = -1
+            if p_score not in (1, 2):
+                errors.append("Le score sur les types de phrases doit être 1/3 (ou 2/3 maximum toléré) : Aïcha commet encore 2 erreurs seule.")
+
+            try:
+                v_score = int(verbe_notion.get("score"))
+            except (TypeError, ValueError):
+                v_score = -1
+            if v_score != 3:
+                errors.append("Le score sur les groupes verbaux doit être strictement 3/3 (maîtrisé sans difficulté).")
+
+    has_diff = bool(sim_data.get("hasDiff"))
+    difficultes = (sim_data.get("difficultes") or "").strip()
+    if not has_diff:
+        errors.append("Vous devez cocher « Oui » aux difficultés rencontrées (Aïcha se précipite et échoue en autonomie).")
+    elif _is_gibberish_text(difficultes, min_words=4, min_chars=18):
+        errors.append("Le champ « Difficultés rencontrées » ne contient pas de description pédagogique valide.")
+
+    taches = (sim_data.get("taches") or "").strip()
+    if _is_gibberish_text(taches, min_words=4, min_chars=18):
+        errors.append("Le champ « Tâches à domicile » est requis et doit contenir une véritable consigne d'exercice.")
+
+    return errors
+
+
 @login_required
 @require_POST
 def api_prof_formation_suivi_progress(request):
@@ -8926,12 +9028,30 @@ def api_prof_formation_suivi_progress(request):
         completed = bool(data.get('completed', False))
 
         teacher = request.user.teacher_profile
+        current_step = teacher.formation_suivi_etape or 1
         update_fields = []
-        if step > (teacher.formation_suivi_etape or 1):
+
+        # Empêcher de sauter plusieurs étapes d'un coup si la formation n'est pas encore terminée
+        if not teacher.formation_suivi_terminee and step > current_step + 1:
+            return JsonResponse({
+                "status": "error",
+                "message": "Veuillez valider les étapes précédentes avant d'accéder à celle-ci."
+            }, status=400)
+
+        if step > current_step:
             teacher.formation_suivi_etape = min(step, 5)
             update_fields.append('formation_suivi_etape')
 
         if completed and not teacher.formation_suivi_terminee:
+            sim_data = data.get('simulation_data')
+            errors = _validate_aicha_simulation(sim_data)
+            if errors:
+                return JsonResponse({
+                    "status": "error",
+                    "message": errors[0],
+                    "errors": errors
+                }, status=400)
+
             teacher.formation_suivi_terminee = True
             update_fields.append('formation_suivi_terminee')
             if 'formation_suivi_etape' not in update_fields:

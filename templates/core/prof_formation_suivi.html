@@ -697,8 +697,60 @@
             animation: fadeIn 0.4s ease;
         }
 
+        /* Verrouillage & Alertes Vidéo / Validation */
+        .step-tab.step-locked {
+            opacity: 0.48;
+            cursor: not-allowed;
+        }
+        .step-tab.step-locked:hover {
+            background: transparent;
+        }
+        .btn-next.btn-locked {
+            background: #94a3b8;
+            box-shadow: none;
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+        .btn-next.btn-locked:hover {
+            background: #94a3b8;
+            transform: none;
+        }
+        .video-alert-banner {
+            display: none;
+            background: #fffbeb;
+            border: 1.5px solid #fcd34d;
+            color: #92400e;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+            align-items: center;
+            gap: 0.5rem;
+            animation: fadeIn 0.25s ease;
+        }
+        .sim-errors-box {
+            display: none;
+            background: #fef2f2;
+            border: 1.5px solid #fca5a5;
+            color: #991b1b;
+            padding: 1rem 1.15rem;
+            border-radius: 14px;
+            margin-top: 1rem;
+            font-size: 0.88rem;
+            line-height: 1.5;
+            animation: fadeIn 0.25s ease;
+        }
+        .sim-errors-box ul {
+            margin: 0.45rem 0 0 1.25rem;
+            padding: 0;
+        }
+        .sim-errors-box li {
+            margin-bottom: 0.3rem;
+        }
+
         @media (max-width: 768px) {
-            .container {
+            .main-container {
                 padding: 0 0.45rem;
                 margin-top: 0.75rem;
             }
@@ -913,11 +965,12 @@
             </div>
 
             <!-- YouTube Video Embed -->
+            <div id="video-alert-1" class="video-alert-banner"></div>
             <div class="video-wrapper">
                 <!-- ID YouTube configurable (actuellement placeholder explicatif) -->
                 <iframe 
                     id="yt-video-1" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
                     title="Module 1 - Vision du suivi pédagogique" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen>
@@ -934,7 +987,7 @@
             </div>
 
             <div class="module-actions">
-                <button type="button" class="btn-next" onclick="nextStep(2)">
+                <button type="button" id="btn-next-1" class="btn-next" onclick="tryNextStep(1, 2)">
                     J'ai compris, passer à l'étape 2
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
@@ -953,10 +1006,11 @@
                 <span class="module-duration">⏱️ ~2 min 30</span>
             </div>
 
+            <div id="video-alert-2" class="video-alert-banner"></div>
             <div class="video-wrapper">
                 <iframe 
                     id="yt-video-2" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
                     title="Module 2 - Le rituel après séance" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen>
@@ -974,7 +1028,7 @@
 
             <div class="module-actions">
                 <button type="button" class="btn-prev" onclick="goToStep(1)">❮ Précédent</button>
-                <button type="button" class="btn-next" onclick="nextStep(3)">
+                <button type="button" id="btn-next-2" class="btn-next" onclick="tryNextStep(2, 3)">
                     Passer à l'étape 3
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
@@ -993,10 +1047,11 @@
                 <span class="module-duration">⏱️ ~2 min</span>
             </div>
 
+            <div id="video-alert-3" class="video-alert-banner"></div>
             <div class="video-wrapper">
                 <iframe 
                     id="yt-video-3" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
                     title="Module 3 - Le barème de notation" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen>
@@ -1015,7 +1070,7 @@
 
             <div class="module-actions">
                 <button type="button" class="btn-prev" onclick="goToStep(2)">❮ Précédent</button>
-                <button type="button" class="btn-next" onclick="nextStep(4)">
+                <button type="button" id="btn-next-3" class="btn-next" onclick="tryNextStep(3, 4)">
                     Passer à l'étape 4
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
@@ -1034,10 +1089,11 @@
                 <span class="module-duration">⏱️ ~2 min</span>
             </div>
 
+            <div id="video-alert-4" class="video-alert-banner"></div>
             <div class="video-wrapper">
                 <iframe 
                     id="yt-video-4" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" 
+                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
                     title="Module 4 - Communication avec les parents" 
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
                     allowfullscreen>
@@ -1055,7 +1111,7 @@
 
             <div class="module-actions">
                 <button type="button" class="btn-prev" onclick="goToStep(3)">❮ Précédent</button>
-                <button type="button" class="btn-next" onclick="nextStep(5)">
+                <button type="button" id="btn-next-4" class="btn-next" onclick="tryNextStep(4, 5)">
                     Accéder à l'Atelier Pratique Express ❯
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
@@ -1149,9 +1205,11 @@
                     </div>
 
                     <div class="form-group">
-                        <label class="form-label">Tâches à domicile (Optionnel)</label>
-                        <textarea id="sim-taches" class="form-control" rows="2" placeholder="Exercices, révisions..."></textarea>
+                        <label class="form-label">Tâches à domicile <span style="color: #ef4444;">*</span></label>
+                        <textarea id="sim-taches" class="form-control" rows="2" placeholder="Exercices, révisions..." required></textarea>
                     </div>
+
+                    <div id="sim-errors-box" class="sim-errors-box"></div>
 
                     <button type="submit" id="btn-submit-sim" style="width: 100%; margin-top: 1rem; border-radius: 14px; padding: 1rem; font-weight: 800; font-size: 1rem; box-shadow: 0 4px 14px rgba(22, 163, 74, 0.25); background: #16a34a; color: white; border: none; cursor: pointer; transition: all 0.2s;">
                         Enregistrer la séance
@@ -1329,27 +1387,155 @@
 
     </main>
 
+    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const CSRF_TOKEN = '{{ csrf_token }}';
         let currentStep = {{ etape_actuelle|default:1 }};
         if (currentStep < 1 || currentStep > 5) currentStep = 1;
         let isCompleted = {% if terminee %}true{% else %}false{% endif %};
+        let unlockedUpToStep = isCompleted ? 5 : Math.max(1, currentStep);
         let lastSubmittedData = null;
 
+        // Suivi de lecture vidéo YouTube (100% requis sans avance rapide)
+        const videoWatched = {
+            1: isCompleted || unlockedUpToStep > 1,
+            2: isCompleted || unlockedUpToStep > 2,
+            3: isCompleted || unlockedUpToStep > 3,
+            4: isCompleted || unlockedUpToStep > 4
+        };
+        const ytPlayers = {};
+        const maxWatchedTime = { 1: 0, 2: 0, 3: 0, 4: 0 };
+        let videoMonitorInterval = null;
+
+        window.onYouTubeIframeAPIReady = function() {
+            [1, 2, 3, 4].forEach(step => {
+                const el = document.getElementById(`yt-video-${step}`);
+                if (!el) return;
+                ytPlayers[step] = new YT.Player(`yt-video-${step}`, {
+                    events: {
+                        onStateChange: function(event) {
+                            handlePlayerStateChange(step, event);
+                        }
+                    }
+                });
+            });
+        };
+
+        function handlePlayerStateChange(step, event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+                startVideoMonitor(step);
+            } else if (event.data === YT.PlayerState.ENDED) {
+                const player = ytPlayers[step];
+                const duration = player && typeof player.getDuration === 'function' ? player.getDuration() : 0;
+                if (duration === 0 || maxWatchedTime[step] >= duration - 3) {
+                    markVideoCompleted(step);
+                } else {
+                    if (player && typeof player.seekTo === 'function') {
+                        player.seekTo(maxWatchedTime[step], true);
+                    }
+                    showVideoAlert(step, "⚠️ Avance rapide bloquée : 100 % de visionnage continu est requis pour valider ce module.");
+                }
+            }
+        }
+
+        function startVideoMonitor(activeStep) {
+            if (videoMonitorInterval) clearInterval(videoMonitorInterval);
+            videoMonitorInterval = setInterval(() => {
+                const player = ytPlayers[activeStep];
+                if (!player || typeof player.getPlayerState !== 'function') return;
+                if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
+
+                const currentTime = player.getCurrentTime();
+                const duration = player.getDuration();
+
+                // Détection d'avance rapide (> +2.5s au-delà du maximum réellement visionné)
+                if (!videoWatched[activeStep] && currentTime > maxWatchedTime[activeStep] + 2.5) {
+                    player.seekTo(maxWatchedTime[activeStep], true);
+                    showVideoAlert(activeStep, "⚠️ Avance rapide bloquée : 100 % de visionnage continu est requis pour valider ce module.");
+                    return;
+                }
+
+                if (currentTime > maxWatchedTime[activeStep]) {
+                    maxWatchedTime[activeStep] = currentTime;
+                }
+
+                if (duration > 0 && maxWatchedTime[activeStep] >= duration - 1.5) {
+                    markVideoCompleted(activeStep);
+                }
+            }, 500);
+        }
+
+        function markVideoCompleted(step) {
+            if (videoWatched[step]) return;
+            videoWatched[step] = true;
+            if (unlockedUpToStep < step + 1) {
+                unlockedUpToStep = step + 1;
+            }
+            hideVideoAlert(step);
+            updateLockUI();
+        }
+
+        function showVideoAlert(step, message) {
+            const alertEl = document.getElementById(`video-alert-${step}`);
+            if (!alertEl) return;
+            alertEl.textContent = message;
+            alertEl.style.display = 'flex';
+        }
+
+        function hideVideoAlert(step) {
+            const alertEl = document.getElementById(`video-alert-${step}`);
+            if (alertEl) alertEl.style.display = 'none';
+        }
+
+        function updateLockUI() {
+            // Stepper tabs
+            document.querySelectorAll('.step-tab').forEach(tab => {
+                const s = parseInt(tab.getAttribute('data-step'));
+                if (!isCompleted && s > unlockedUpToStep) {
+                    tab.classList.add('step-locked');
+                } else {
+                    tab.classList.remove('step-locked');
+                }
+            });
+
+            // Boutons Suivant des modules 1 à 4
+            [1, 2, 3, 4].forEach(step => {
+                const btn = document.getElementById(`btn-next-${step}`);
+                if (!btn) return;
+                const canAdvance = isCompleted || videoWatched[step] || unlockedUpToStep > step;
+                if (canAdvance) {
+                    btn.classList.remove('btn-locked');
+                } else {
+                    btn.classList.add('btn-locked');
+                }
+            });
+        }
+
         document.addEventListener('DOMContentLoaded', () => {
-            // Initialiser la date par défaut à la date du jour
             const dateInput = document.getElementById('sim-date');
             if (dateInput) {
                 dateInput.valueAsDate = new Date();
             }
 
             goToStep(currentStep, false);
+            updateLockUI();
         });
 
         function goToStep(stepNumber, saveProgress = true) {
+            if (!isCompleted && stepNumber > unlockedUpToStep) {
+                showVideoAlert(currentStep, "🔒 Visionnage complet (100 %) requis pour débloquer les étapes suivantes.");
+                return;
+            }
+
+            // Mettre en pause les vidéos des autres étapes
+            [1, 2, 3, 4].forEach(s => {
+                if (s !== stepNumber && ytPlayers[s] && typeof ytPlayers[s].pauseVideo === 'function') {
+                    ytPlayers[s].pauseVideo();
+                }
+            });
+
             currentStep = stepNumber;
 
-            // Stepper Nav update
             document.querySelectorAll('.step-tab').forEach(tab => {
                 const s = parseInt(tab.getAttribute('data-step'));
                 tab.classList.remove('active');
@@ -1361,7 +1547,6 @@
                 }
             });
 
-            // Panels visibility
             document.querySelectorAll('.step-panel').forEach(panel => {
                 panel.style.display = 'none';
             });
@@ -1375,13 +1560,25 @@
             const disp = document.getElementById('current-step-display');
             if (disp) disp.textContent = stepNumber;
 
+            updateLockUI();
+
             if (saveProgress) {
                 syncProgress(stepNumber, false);
             }
         }
 
-        function nextStep(stepNumber) {
-            goToStep(stepNumber, true);
+        function tryNextStep(fromStep, toStep) {
+            const canAdvance = isCompleted || videoWatched[fromStep] || unlockedUpToStep > fromStep;
+            if (!canAdvance) {
+                showVideoAlert(fromStep, "🔒 Veuillez visionner cette capsule vidéo à 100 % pour débloquer l'étape suivante.");
+                const alertEl = document.getElementById(`video-alert-${fromStep}`);
+                if (alertEl) alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+            if (unlockedUpToStep < toStep) {
+                unlockedUpToStep = toStep;
+            }
+            goToStep(toStep, true);
         }
 
         function addNotionRow() {
@@ -1429,6 +1626,96 @@
             }
         }
 
+        function isGibberish(text, minWords = 4, minChars = 18) {
+            if (!text || typeof text !== 'string') return true;
+            const cleaned = text.trim();
+            if (cleaned.length < minChars) return true;
+
+            const words = cleaned.match(/[A-Za-zÀ-ÖØ-öø-ÿ]{2,}/g) || [];
+            if (words.length < minWords) return true;
+
+            if (minWords >= 4) {
+                const unique = new Set(words.map(w => w.toLowerCase()));
+                if (unique.size < 3) return true;
+            }
+
+            // Caractères identiques répétés 4 fois ou plus
+            if (/(.)\1{3,}/i.test(cleaned)) return true;
+
+            // 5 consonnes ou plus consécutives (charabia clavier)
+            if (/[bcdfghjklmnpqrstvwxzç]{5,}/i.test(cleaned)) return true;
+
+            // Ratio de voyelles
+            const letters = cleaned.toLowerCase().match(/[a-zà-öø-ÿ]/g) || [];
+            if (letters.length === 0) return true;
+            const vowels = cleaned.toLowerCase().match(/[aeiouyàâäéèêëîïôöùûüÿ]/g) || [];
+            const ratio = vowels.length / letters.length;
+            if (ratio < 0.20 || ratio > 0.80) return true;
+
+            if (words.some(w => w.length > 22)) return true;
+
+            return false;
+        }
+
+        function validateAichaSimulation(data) {
+            const errors = [];
+
+            if (!data.date) {
+                errors.push("Veuillez renseigner la date de la séance.");
+            }
+
+            if (isGibberish(data.objectifs, 4, 18)) {
+                errors.push("Le champ <strong>Objectifs de la séance</strong> ne contient pas de formulation pédagogique valide (veuillez rédiger de vraies phrases).");
+            }
+
+            if (data.notions.length < 2) {
+                errors.push("Relisez bien la séance : deux notions distinctes ont été travaillées avec Aïcha (<strong>les types de phrases</strong> et <strong>les groupes verbaux</strong>). Cliquez sur <em>« + Ajouter une notion »</em> pour les évaluer séparément.");
+            } else {
+                let phraseNotion = null;
+                let verbeNotion = null;
+
+                for (const n of data.notions) {
+                    if (isGibberish(n.name, 2, 6)) {
+                        errors.push(`L'intitulé de notion <em>« ${escapeHtml(n.name)} »</em> n'est pas valide.`);
+                        continue;
+                    }
+                    const low = n.name.toLowerCase();
+                    if (low.includes('phrase') || low.includes('type') || low.includes('classement')) {
+                        phraseNotion = n;
+                    }
+                    if (low.includes('verbe') || low.includes('verbal') || low.includes('verbaux') || low.includes('groupe')) {
+                        verbeNotion = n;
+                    }
+                }
+
+                if (!phraseNotion || !verbeNotion) {
+                    errors.push("Précisez clairement dans vos intitulés les deux notions du scénario : <strong>les types de phrases</strong> d'une part, et <strong>les groupes verbaux</strong> d'autre part.");
+                } else {
+                    if (phraseNotion.score === 0) {
+                        errors.push(`Un score de <strong>0/3</strong> sur « ${escapeHtml(phraseNotion.name)} » est trop sévère : après votre explication, Aïcha parvient à classer avec quelques indications. Ajustez ce score à <strong>1/3</strong> (ou 2/3).`);
+                    } else if (phraseNotion.score === 3) {
+                        errors.push(`Vous avez attribué <strong>3/3</strong> à « ${escapeHtml(phraseNotion.name)} ». Or, Aïcha commet encore 2 erreurs seule en fin de séance et a besoin d'accompagnement. Un 3/3 masquerait ce besoin aux parents (score attendu : <strong>1/3</strong>, ou 2/3 max).`);
+                    }
+
+                    if (verbeNotion.score !== 3) {
+                        errors.push(`Relisez l'énoncé sur « ${escapeHtml(verbeNotion.name)} » : Aïcha identifie correctement les groupes des verbes dès le début et sans aucune difficulté. Le score attendu est strictement <strong>3/3</strong> (Parfaitement maîtrisé).`);
+                    }
+                }
+            }
+
+            if (!data.hasDiff) {
+                errors.push("Aïcha éprouve des difficultés à analyser les phrases avant de les classer et a tendance à se précipiter. Vous devez obligatoirement cocher <strong>« Oui »</strong> aux difficultés et les décrire.");
+            } else if (isGibberish(data.difficultes, 4, 18)) {
+                errors.push("Le champ <strong>Difficultés rencontrées</strong> ne contient pas de description pédagogique valide.");
+            }
+
+            if (isGibberish(data.taches, 4, 18)) {
+                errors.push("Pour cet atelier pratique, le champ <strong>Tâches à domicile</strong> est requis et doit contenir une véritable consigne d'exercice pour Aïcha.");
+            }
+
+            return errors;
+        }
+
         function submitSimulation() {
             const dateVal = document.getElementById('sim-date').value;
             const objectifsVal = document.getElementById('sim-objectifs').value.trim();
@@ -1450,22 +1737,16 @@
                 }
             });
 
-            if (!dateVal || !objectifsVal) {
-                alert("Veuillez renseigner la date et les objectifs de la séance.");
+            const errorsBox = document.getElementById('sim-errors-box');
+
+            if (!allNotionsValid) {
+                errorsBox.innerHTML = `<strong>⚠️ Formulaire incomplet :</strong><ul><li>Veuillez renseigner un nom et une note (0 à 3) pour chaque ligne de notion.</li></ul>`;
+                errorsBox.style.display = 'block';
+                errorsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
                 return;
             }
 
-            if (notions.length === 0 || !allNotionsValid) {
-                alert("Veuillez renseigner un nom et un score (0 à 3) pour chaque notion abordée.");
-                return;
-            }
-
-            if (hasDiff && !diffVal) {
-                alert("Veuillez préciser les difficultés rencontrées par l'élève.");
-                return;
-            }
-
-            lastSubmittedData = {
+            const candidateData = {
                 date: dateVal,
                 objectifs: objectifsVal,
                 notions: notions,
@@ -1473,6 +1754,20 @@
                 difficultes: diffVal,
                 taches: tachesVal
             };
+
+            const errors = validateAichaSimulation(candidateData);
+            if (errors.length > 0) {
+                errorsBox.innerHTML = `
+                    <strong>⚠️ Votre bilan ne remplit pas encore les critères de validation :</strong>
+                    <ul>${errors.map(e => `<li>${e}</li>`).join('')}</ul>
+                `;
+                errorsBox.style.display = 'block';
+                errorsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            errorsBox.style.display = 'none';
+            lastSubmittedData = candidateData;
 
             // Afficher la modale réaliste de succès
             const modal = document.getElementById('modal-bilan-succes');
@@ -1503,86 +1798,51 @@
             }).join('');
             document.getElementById('user-notions-display').innerHTML = notionsListHtml;
 
-            document.getElementById('user-diff-display').innerHTML = lastSubmittedData.hasDiff
-                ? `<em>${escapeHtml(lastSubmittedData.difficultes)}</em>`
-                : `<span style="color: #64748b;">Aucune difficulté particulière signalée.</span>`;
+            document.getElementById('user-diff-display').innerHTML = `<em>${escapeHtml(lastSubmittedData.difficultes)}</em>`;
+            document.getElementById('user-taches-display').innerHTML = `<em>${escapeHtml(lastSubmittedData.taches)}</em>`;
 
-            document.getElementById('user-taches-display').innerHTML = lastSubmittedData.taches
-                ? `<em>${escapeHtml(lastSubmittedData.taches)}</em>`
-                : `<span style="color: #64748b;">Aucun devoir spécifique renseigné.</span>`;
-
-            // Analyse pédagogique intelligente des saisies
+            // Feedback de félicitations sur le diagnostic validé
             const feedbackCard = document.getElementById('feedback-score-card');
             const feedbackIcon = document.getElementById('feedback-icon');
             const feedbackTitle = document.getElementById('feedback-title');
             const feedbackDesc = document.getElementById('feedback-desc');
 
-            feedbackCard.classList.remove('feedback-success', 'feedback-warning');
+            feedbackCard.classList.remove('feedback-warning');
+            feedbackCard.classList.add('feedback-success');
+            feedbackIcon.textContent = '🏅';
+            feedbackTitle.textContent = "Excellent travail, tous les critères pédagogiques PCV sont validés !";
+            feedbackDesc.innerHTML = `
+                <div>🌟 <strong>Justesse des évaluations :</strong> Vous avez bien distingué les deux notions avec un diagnostic fidèle aux observations (difficultés d'autonomie sur les types de phrases vs maîtrise des groupes verbaux à 3/3).</div>
+                <div style="margin-top: 0.45rem;">✅ <strong>Communication bienveillante :</strong> Vos observations et tâches à domicile sont constructives et exploitables par la famille.</div>
+            `;
 
-            // Recherche de la notion relative aux phrases
-            const phraseNotion = lastSubmittedData.notions.find(n => 
-                n.name.toLowerCase().includes('phrase') || n.name.toLowerCase().includes('type')
-            ) || lastSubmittedData.notions[0];
-
-            let scoreAnalysisHtml = '';
-            let isAccurate = false;
-
-            if (phraseNotion) {
-                if (phraseNotion.score === 1 || phraseNotion.score === 2) {
-                    isAccurate = true;
-                    scoreAnalysisHtml += `<div>🌟 <strong>Diagnostic très précis sur « ${escapeHtml(phraseNotion.name)} » (${phraseNotion.score}/3) :</strong> Vous avez parfaitement capté la nuance. Aïcha a compris la règle avec guidage mais hésite et commet encore des erreurs en autonomie. C'est l'exacte définition du palier 1 ou 2.</div>`;
-                } else if (phraseNotion.score === 3) {
-                    scoreAnalysisHtml += `<div>⚠️ <strong>Nuance sur « ${escapeHtml(phraseNotion.name)} » (3/3) :</strong> Vous lui avez attribué la note maximale. Or, en fin de séance seule, Aïcha commet encore 2 erreurs. Un 3/3 risquerait d'indiquer aux parents qu'aucune révision n'est requise. Un 1/3 ou 2/3 est plus protecteur et transparent.</div>`;
-                } else {
-                    scoreAnalysisHtml += `<div>💡 <strong>Nuance sur « ${escapeHtml(phraseNotion.name)} » (0/3) :</strong> 0 est un peu sévère. Aïcha a réussi une grande partie du travail dès que vous l'avez guidée. Un 1/3 valorise son implication tout en pointant le besoin de consolidation.</div>`;
-                }
-            }
-
-            if (lastSubmittedData.hasDiff) {
-                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">✅ <strong>Excellente posture sur les difficultés :</strong> En signalant sa précipitation et son manque d'analyse préalable, vous donnez aux parents une vision constructive et rassurante de vos axes de travail.</div>`;
-            } else {
-                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">💡 <strong>Conseil PCV sur les difficultés :</strong> Pour ce cas, cocher « Oui » aux difficultés était vivement recommandé. Mentionner qu'Aïcha va trop vite permet aux parents de comprendre la source de ses erreurs.</div>`;
-            }
-
-            if (lastSubmittedData.notions.length === 1) {
-                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">💡 <strong>Conseil PCV sur les notions :</strong> Dans cette séance, deux notions distinctes étaient abordées (les types de phrases et les groupes verbaux). N'hésitez pas à cliquer sur <em>« + Ajouter une notion »</em> lors de vos vrais bilans pour évaluer chaque notion séparément, surtout quand les niveaux de maîtrise diffèrent (1/3 sur les phrases vs 3/3 sur les verbes).</div>`;
-            } else {
-                scoreAnalysisHtml += `<div style="margin-top: 0.45rem;">🌟 <strong>Bravo pour le découpage des notions :</strong> Avoir distingué les notions permet aux parents d'avoir une vision précise des acquis de leur enfant.</div>`;
-            }
-
-            if (isAccurate) {
-                feedbackCard.classList.add('feedback-success');
-                feedbackIcon.textContent = '🏅';
-                feedbackTitle.textContent = "Bravo, vous avez les réflexes d'un enseignant d'élite PCV !";
-            } else {
-                feedbackCard.classList.add('feedback-warning');
-                feedbackIcon.textContent = '💡';
-                feedbackTitle.textContent = "Bon travail ! Quelques ajustements pour caler vos bilans :";
-            }
-            feedbackDesc.innerHTML = scoreAnalysisHtml;
-
-            // Révéler le bloc de correction & défilement fluide
             const correctionBlock = document.getElementById('correction-block');
             correctionBlock.style.display = 'block';
             correctionBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-            // Enregistrer la formation comme officiellement terminée
-            syncProgress(5, true);
+            // Enregistrer officiellement côté serveur avec vérification de la simulation
+            syncProgress(5, true, lastSubmittedData);
         }
 
-        async function syncProgress(step, completed) {
+        async function syncProgress(step, completed, simulationData = null) {
             try {
+                const payload = { step: step, completed: completed };
+                if (simulationData) {
+                    payload.simulation_data = simulationData;
+                }
                 const response = await fetch("{% url 'api_prof_formation_suivi_progress' %}", {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
                         'X-CSRFToken': CSRF_TOKEN,
                     },
-                    body: JSON.stringify({ step: step, completed: completed })
+                    body: JSON.stringify(payload)
                 });
                 const data = await response.json();
                 if (data.terminee) {
                     isCompleted = true;
+                    unlockedUpToStep = 5;
+                    updateLockUI();
                     const navStatus = document.querySelector('.nav-status');
                     if (navStatus) {
                         navStatus.innerHTML = `
