@@ -186,5 +186,22 @@ window.addEventListener('popstate', function(event) {
         closeEngagementModal();
     }
 });
+
+document.addEventListener('DOMContentLoaded', function() {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('ouvrir_essai') === '1') {
+        params.delete('ouvrir_essai');
+        const cleanQuery = params.toString();
+        const cleanUrl = window.location.pathname + (cleanQuery ? '?' + cleanQuery : '') + window.location.hash;
+        window.history.replaceState({}, '', cleanUrl);
+
+        const btnEssai = document.querySelector('.btn-reserver-essai');
+        if (btnEssai) {
+            setTimeout(function() {
+                btnEssai.click();
+            }, 120);
+        }
+    }
+});
 </script>
 {% endblock %}

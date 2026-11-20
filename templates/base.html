@@ -1356,7 +1356,7 @@
             
             <form action="{% url 'signup' %}" method="post" id="globalSignupForm">
                 {% csrf_token %}
-                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <input type="hidden" id="authModalNextInput" name="next" value="{{ request.get_full_path }}">
                 <input type="hidden" name="username" value="">
                 
                 <div style="margin-bottom: 1rem;">
@@ -1410,15 +1410,25 @@
             
             <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: #475569;">
                 Déjà un compte ? 
-                <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" style="color: var(--primary, #16a34a); font-weight: 600; text-decoration: none;">Se connecter</a>
+                <a id="authModalLoginLink" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" style="color: var(--primary, #16a34a); font-weight: 600; text-decoration: none;">Se connecter</a>
             </p>
         </div>
     </div>
     
     <script>
-        function showAuthModal() {
+        function showAuthModal(redirectUrl = null) {
+            const targetUrl = redirectUrl || (window.location.pathname + window.location.search);
+            const nextInput = document.getElementById('authModalNextInput');
+            if (nextInput) {
+                nextInput.value = targetUrl;
+            }
+            const loginLink = document.getElementById('authModalLoginLink');
+            if (loginLink) {
+                loginLink.href = "{% url 'login' %}?next=" + encodeURIComponent(targetUrl);
+            }
+
             const modal = document.getElementById('authExhortationModal');
-            const content = modal.querySelector('.auth-modal-content');
+            const content = modal ? modal.querySelector('.auth-modal-content') : null;
             if (modal) {
                 modal.style.display = 'flex';
                 // Trigger reflow

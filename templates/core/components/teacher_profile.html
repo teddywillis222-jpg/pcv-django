@@ -221,7 +221,7 @@
             <button class="btn-reserver-essai" style="width: 100%; padding: 1rem; font-size: 1rem; border-radius: 12px;
                            background: #f59e0b; color: white; border: none; font-weight: 700; cursor: pointer;
                            box-shadow: 0 3px 10px rgba(245,158,11,0.2); transition: all 0.25s ease;"
-                onclick="showAuthModal()">
+                onclick="showAuthModal('{% url 'professeur_detail' teacher.slug %}?ouvrir_essai=1')">
                 <span class="btn-default-text">🤝 Programmer mon essai</span>
             </button>
         {% endif %}
