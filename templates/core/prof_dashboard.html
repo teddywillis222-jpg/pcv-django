@@ -109,18 +109,6 @@
                 Score de fiabilité
             </a>
 
-            {% if request.user.email == 'teddywillis222@gmail.com' %}
-            <a href="{% url 'prof_formation_suivi' %}" onclick="closeMobileMenu();" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 12px; color: #047857; text-decoration: none; font-weight: 700; background: #ecfdf5; border: 1px solid #a7f3d0; margin-bottom: 0.4rem;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                Mini-Formation Suivi
-                {% if teacher.formation_suivi_terminee %}
-                    <span style="margin-left: auto; font-size: 0.7rem; background: #10b981; color: white; padding: 2px 6px; border-radius: 6px;">Validée</span>
-                {% else %}
-                    <span style="margin-left: auto; font-size: 0.7rem; background: #f59e0b; color: white; padding: 2px 6px; border-radius: 6px;">10 min</span>
-                {% endif %}
-            </a>
-            {% endif %}
-
             <a href="{% url 'simulateur_suivi' %}" onclick="closeMobileMenu();" style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-radius: 12px; color: #0284c7; text-decoration: none; font-weight: 700; background: #f0f9ff; border: 1px solid #bae6fd;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
                 S'entraîner au suivi
@@ -235,8 +223,8 @@
         <!-- Dismissible Announcement Card -->
         {% include "core/components/_announcement_card.html" %}
 
-        {% if request.user.email == 'teddywillis222@gmail.com' and not teacher.formation_suivi_terminee %}
-        <!-- Bannière Mini-formation au Suivi Pédagogique (visible uniquement pour tests) -->
+        {% if not teacher.formation_suivi_terminee %}
+        <!-- Bannière Mini-formation au Suivi Pédagogique -->
         <div style="background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%); color: white; border-radius: 16px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 4px 15px rgba(6, 78, 59, 0.15); display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;">
             <div style="display: flex; align-items: center; gap: 1rem;">
                 <div style="width: 48px; height: 48px; border-radius: 12px; background: rgba(255,255,255,0.15); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; flex-shrink: 0;">
@@ -244,19 +232,19 @@
                 </div>
                 <div>
                     <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #a7f3d0; margin-bottom: 2px;">
-                        Parcours Express d'Onboarding (10 min)
+                        Parcours Express (~10 min)
                     </div>
                     <div style="font-size: 1.05rem; font-weight: 800; line-height: 1.3;">
                         Maîtrisez l'Espace de Suivi Pédagogique
                     </div>
                     <p style="font-size: 0.82rem; color: #d1fae5; margin: 4px 0 0 0; line-height: 1.35;">
-                        4 vidéos courtes et une mini-simulation concrète pour réussir vos comptes-rendus de séance.
+                        4 vidéos courtes et une simulation concrète pour obtenir votre badge « Formé au suivi pédagogique ».
                     </p>
                 </div>
             </div>
-            <a href="{% url 'prof_formation_suivi' %}" style="display: inline-flex; align-items: center; gap: 0.5rem; background: white; color: #065f46; font-weight: 800; font-size: 0.88rem; padding: 0.65rem 1.25rem; border-radius: 10px; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: all 0.2s;" onmouseover="this.style.transform='translateY(-1px)'" onmouseout="this.style.transform='translateY(0)'">
-                {% if teacher.formation_suivi_etape > 1 %}Reprendre la formation (Étape {{ teacher.formation_suivi_etape }}/5){% else %}Démarrer la formation{% endif %} ❯
-            </a>
+            <span style="display: inline-flex; align-items: center; gap: 0.45rem; background: rgba(255,255,255,0.16); color: #ecfdf5; border: 1px solid rgba(255,255,255,0.3); font-weight: 800; font-size: 0.85rem; padding: 0.65rem 1.2rem; border-radius: 10px; cursor: not-allowed; user-select: none;">
+                🔒 Bientôt disponible
+            </span>
         </div>
         {% endif %}
 

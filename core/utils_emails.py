@@ -141,23 +141,47 @@ def get_full_url(path):
 def send_teacher_approved_email(user, teacher_profile):
     if not user.email:
         return False
-    
-    name = teacher_profile.nom or user.first_name or user.username
+
+    name = f"{teacher_profile.prenom} {teacher_profile.nom}".strip() or user.first_name or user.username
+    formation_url = get_full_url(reverse("prof_formation_suivi"))
     dashboard_url = get_full_url(reverse("prof_dashboard"))
 
-    sujet = 'Félicitations ! Votre profil est désormais "Certifié"'
-    message = f"""Cher(e) {name},
+    sujet = "Dossier approuvé ! Une dernière étape avant la publication de votre profil"
+    message = f"""Bonjour {name},
 
-Après étude de votre dossier, notre équipe a le plaisir de vous annoncer que votre profil a été approuvé.
+Après étude de votre dossier, notre équipe a le plaisir de vous annoncer que celui-ci a été approuvé !
 
-Votre expertise est désormais visible par les familles et apprenants sur la plateforme Prof Chez Vous. Vous bénéficiez dès à présent du badge "Certifié", gage de confiance et d'excellence.
+Cette validation confirme que votre profil satisfait aux exigences administratives et documentaires de Prof Chez Vous.
 
-Conseil de réussite : Veillez à répondre rapidement aux demandes d'engagement pour maintenir un excellent score de réactivité sur votre profil.
+UNE DERNIÈRE ÉTAPE AVANT LA PUBLICATION DE VOTRE PROFIL : OBTENEZ LE BADGE « FORMÉ AU SUIVI PÉDAGOGIQUE »
 
-Accédez à votre tableau de bord dès maintenant :
+Prof Chez Vous accorde une place centrale au suivi pédagogique afin de garantir aux familles un accompagnement structuré et une visibilité régulière sur les progrès de leur enfant.
+
+Pour maintenir ce niveau d'exigence, chaque enseignant présenté aux familles doit maîtriser notre espace de suivi pédagogique. L'obtention du badge « Formé au suivi pédagogique » est donc désormais une condition obligatoire pour la publication et la visibilité de votre profil sur la plateforme.
+
+Comment obtenir votre badge ? (~10 minutes)
+
+Nous avons conçu un parcours court et pratique pour vous familiariser avec cet outil :
+
+- 4 capsules vidéo courtes : pour découvrir l'espace de suivi, comprendre son fonctionnement et apprendre à renseigner correctement vos bilans de séance.
+- 1 simulation pratique : pour mettre vos acquis en application à partir d'une situation pédagogique concrète.
+- Votre badge officiel : dès la réussite de la simulation, vous obtenez le badge « Formé au suivi pédagogique ».
+
+Ce que cela débloque pour vous
+
+Une fois le badge obtenu, votre profil devient immédiatement publiable et visible auprès des familles (sous réserve du respect des autres conditions applicables), avec la distinction officielle attestant de votre maîtrise du suivi pédagogique.
+
+Franchissez cette dernière étape dès maintenant pour finaliser votre intégration :
+
+👉 Démarrer ma formation et obtenir mon badge :
+{formation_url}
+
+Vous pouvez également accéder à tout moment à votre espace personnel :
 {dashboard_url}
 
-Bonne chance pour vos futures séances !
+Toute l'équipe vous souhaite une excellente intégration au sein de Prof Chez Vous et compte sur votre engagement pour offrir aux familles un suivi pédagogique de qualité.
+
+Cordialement,
 
 L'équipe Prof Chez Vous"""
 
@@ -935,4 +959,74 @@ L’équipe Prof Chez Vous"""
         return True
     except Exception as e:
         logger.error("Échec d'envoi email manquement régularité #%s : %s", controle.id, e, exc_info=True)
+        return False
+
+
+def send_nouvelle_condition_visibilite_email(teacher_profile, date_limite):
+    """
+    Email individuel envoyé aux professeurs validés pour leur annoncer
+    l'obligation d'obtenir le badge « Formé au suivi pédagogique » avant date_limite.
+    """
+    import logging
+    from django.conf import settings
+    from django.core.mail import send_mail
+    from django.urls import reverse
+
+    logger = logging.getLogger(__name__)
+    dest_email = teacher_profile.email or (teacher_profile.user.email if teacher_profile.user else "")
+    if not dest_email:
+        logger.warning("Aucun email pour le professeur #%s.", teacher_profile.id)
+        return False
+
+    name = f"{teacher_profile.prenom} {teacher_profile.nom}".strip() or (
+        teacher_profile.user.first_name if teacher_profile.user else ""
+    ) or "Professeur"
+    formation_url = get_full_url(reverse("prof_formation_suivi"))
+
+    sujet = "[Important] Nouvelle condition de visibilité pour votre profil Prof Chez Vous"
+    message = f"""Bonjour {name},
+
+Depuis le lancement de Prof Chez Vous, nous travaillons à mettre en place un cadre qui favorise un accompagnement scolaire plus structuré et un meilleur suivi du travail réalisé avec les apprenants.
+
+Dans cette dynamique, nous faisons évoluer les conditions de visibilité des profils sur la plateforme.
+
+Désormais, l'obtention du badge « Formé au suivi pédagogique » devient obligatoire pour tout professeur souhaitant maintenir son profil visible auprès des familles.
+
+Cette mesure répond à un objectif précis : nous assurer que chaque professeur présenté sur Prof Chez Vous maîtrise l'utilisation de notre espace de suivi pédagogique et peut renseigner correctement les bilans de séance.
+
+Pour obtenir ce badge, il vous suffit de suivre les 4 courtes capsules vidéo mises à disposition (~10 minutes au total), puis de réussir une simulation pratique permettant de vérifier vos acquis.
+
+Qu'est-ce que cela implique pour vous ?
+
+Vous disposez jusqu'au {date_limite} pour effectuer ce parcours et obtenir votre badge.
+
+Passé ce délai, les profils n'ayant pas obtenu le badge seront temporairement retirés des résultats de recherche et ne pourront plus être présentés aux nouvelles familles. Cette mesure ne désactive pas votre compte et ne remet pas en cause le suivi de vos éventuelles collaborations déjà en cours.
+
+Dès l'obtention du badge, votre profil retrouvera automatiquement sa visibilité, sous réserve des autres conditions applicables.
+
+Nous sommes conscients qu'il s'agit d'une évolution de nos exigences. Nous vous invitons à l'accueillir avec compréhension et à prendre les dispositions nécessaires pour vous mettre en conformité dans le délai prévu.
+
+Cette démarche participe à la construction d'une plateforme plus fiable, dans laquelle les familles peuvent retrouver des professeurs capables d'assurer un suivi pédagogique régulier et structuré.
+
+👉 Accéder à ma formation et obtenir mon badge :
+{formation_url}
+
+Nous vous remercions pour votre engagement et votre contribution à l'évolution de Prof Chez Vous.
+
+Cordialement,
+
+L'équipe Prof Chez Vous"""
+
+    try:
+        send_mail(
+            subject=sujet,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[dest_email],
+            fail_silently=False,
+        )
+        logger.info("Email nouvelle condition visibilité envoyé avec succès à %s.", dest_email)
+        return True
+    except Exception as e:
+        logger.error("Échec d'envoi email nouvelle condition visibilité à %s : %s", dest_email, e, exc_info=True)
         return False
