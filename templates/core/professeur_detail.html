@@ -181,7 +181,8 @@ window.currentChildren = {{ parent_children_json|safe }};
 window.currentExistingEngagement = {{ existing_engagement_json|safe }};
 
 window.addEventListener('popstate', function(event) {
-    if (document.getElementById('engagementModal').style.display === 'flex') {
+    const engModal = document.getElementById('engagementModal');
+    if (engModal && engModal.style.display === 'flex') {
         closeEngagementModal();
     }
 });
