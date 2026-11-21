@@ -9299,3 +9299,77 @@ def api_prof_formation_suivi_progress(request):
     except Exception as e:
         return JsonResponse({"status": "error", "message": str(e)}, status=400)
 
+
+def pwa_manifest(request):
+    """Manifeste PWA ciblant l'ouverture directe sur la messagerie."""
+    from django.templatetags.static import static
+
+    icon_192 = static("core/images/favicon-192x192.png")
+    manifest = {
+        "name": "Prof Chez Vous — Discussions",
+        "short_name": "Discussions PCV",
+        "description": "Accédez rapidement à vos discussions Prof Chez Vous.",
+        "start_url": "/messagerie/",
+        "scope": "/",
+        "display": "standalone",
+        "background_color": "#ffffff",
+        "theme_color": "#16a34a",
+        "icons": [
+            {
+                "src": icon_192,
+                "sizes": "192x192",
+                "type": "image/png",
+                "purpose": "any maskable",
+            }
+        ],
+    }
+    return JsonResponse(manifest, content_type="application/manifest+json")
+
+
+def pwa_service_worker(request):
+    """Service Worker minimal (cache statique léger, données HTML/API toujours temps réel)."""
+    from django.http import HttpResponse
+
+    sw_js = """const CACHE_NAME = 'pcv-static-v1';
+
+self.addEventListener('install', (event) => {
+    self.skipWaiting();
+});
+
+self.addEventListener('activate', (event) => {
+    event.waitUntil(
+        caches.keys().then((keys) =>
+            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+        ).then(() => self.clients.claim())
+    );
+});
+
+self.addEventListener('fetch', (event) => {
+    const req = event.request;
+    if (req.method !== 'GET') return;
+    const url = new URL(req.url);
+    if (url.origin !== self.location.origin) return;
+
+    // Ne mettre en cache que les ressources statiques ; laisser HTML/API 100% live
+    if (!url.pathname.startsWith('/static/')) return;
+
+    event.respondWith(
+        caches.open(CACHE_NAME).then((cache) =>
+            cache.match(req).then((cached) => {
+                const fetched = fetch(req).then((resp) => {
+                    if (resp && resp.status === 200) {
+                        cache.put(req, resp.clone());
+                    }
+                    return resp;
+                }).catch(() => cached);
+                return cached || fetched;
+            })
+        )
+    );
+});
+"""
+    response = HttpResponse(sw_js, content_type="application/javascript")
+    response["Service-Worker-Allowed"] = "/"
+    response["Cache-Control"] = "no-cache"
+    return response
+

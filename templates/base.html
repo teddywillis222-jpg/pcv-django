@@ -11,6 +11,13 @@
     <link rel="icon" type="image/png" sizes="48x48" href="{% static 'core/images/favicon-48x48.png' %}?v=5">
     <link rel="icon" type="image/png" sizes="192x192" href="{% static 'core/images/favicon-192x192.png' %}?v=5">
     <link rel="apple-touch-icon" href="{% static 'core/images/favicon-192x192.png' %}?v=5">
+
+    <!-- PWA / Écran d'accueil -->
+    <link rel="manifest" href="{% url 'pwa_manifest' %}">
+    <meta name="theme-color" content="#16a34a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Discussions PCV">
     
     <!-- Open Graph (Aperçu des liens sur WhatsApp, Facebook, LinkedIn, etc.) -->
     {% block opengraph %}
@@ -1820,5 +1827,22 @@
     {% include 'core/components/engagement_modal.html' %}
     {% include 'core/components/_side_panel.html' %}
     {% include 'core/components/_modal_momo_pay.html' %}
+    <script>
+    window._pcvDeferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        window._pcvDeferredPrompt = e;
+        window.dispatchEvent(new CustomEvent('pcv:pwa-ready'));
+    });
+    window.addEventListener('appinstalled', function () {
+        window._pcvDeferredPrompt = null;
+        window.dispatchEvent(new CustomEvent('pcv:pwa-installed'));
+    });
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register("{% url 'pwa_service_worker' %}").catch(function () {});
+        });
+    }
+    </script>
 </body>
 </html>

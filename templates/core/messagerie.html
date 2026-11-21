@@ -79,6 +79,44 @@
         </div>
     </div><!-- /msg-sticky-header -->
 
+    <!-- Bannière discrète d'épinglage sur l'écran d'accueil -->
+    <div id="pwaMsgPinBanner" style="display: none; margin: 0.75rem 1rem 0.25rem; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 0.75rem 0.9rem; align-items: center; justify-content: space-between; gap: 0.65rem;">
+        <div style="display: flex; align-items: center; gap: 0.6rem; min-width: 0;">
+            <span style="font-size: 1.15rem; flex-shrink: 0;">📲</span>
+            <span style="font-size: 0.82rem; color: #166534; font-weight: 600; line-height: 1.35;">
+                Ouvrez vos discussions en 1 clic depuis votre écran d’accueil
+            </span>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.4rem; flex-shrink: 0;">
+            <button type="button" onclick="triggerPwaPin()" style="background: #16a34a; color: #ffffff; border: none; padding: 0.42rem 0.8rem; border-radius: 9px; font-size: 0.8rem; font-weight: 700; cursor: pointer; white-space: nowrap;">
+                Épingler
+            </button>
+            <button type="button" onclick="dismissPwaPinBanner()" aria-label="Fermer" style="background: transparent; color: #64748b; border: none; width: 26px; height: 26px; border-radius: 50%; font-size: 0.9rem; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                ✕
+            </button>
+        </div>
+    </div>
+
+    <!-- Modale guide iOS (Safari) -->
+    <div id="pwaIosGuideModal" style="display: none; position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55); z-index: 6000; align-items: center; justify-content: center; padding: 1rem; backdrop-filter: blur(4px);">
+        <div style="background: #ffffff; border-radius: 20px; width: 100%; max-width: 390px; padding: 1.35rem; box-shadow: 0 20px 35px rgba(15, 23, 42, 0.2);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+                <h3 style="margin: 0; font-size: 1.05rem; font-weight: 800; color: #0f172a;">Épingler sur votre iPhone</h3>
+                <button type="button" onclick="closeIosPinGuide()" style="background: #f1f5f9; border: none; width: 30px; height: 30px; border-radius: 50%; font-weight: 700; color: #64748b; cursor: pointer;">✕</button>
+            </div>
+            <p style="font-size: 0.88rem; color: #475569; line-height: 1.5; margin: 0 0 0.9rem;">
+                Pour accéder directement à vos discussions depuis l’écran d’accueil :
+            </p>
+            <ol style="margin: 0 0 1.1rem; padding-left: 1.2rem; font-size: 0.88rem; color: #1e293b; line-height: 1.65;">
+                <li>Touchez l’icône <strong>Partager</strong> (carré avec une flèche vers le haut) dans la barre Safari.</li>
+                <li>Faites défiler puis touchez <strong>« Sur l’écran d’accueil »</strong>.</li>
+            </ol>
+            <button type="button" onclick="closeIosPinGuide()" style="width: 100%; background: #16a34a; color: #ffffff; border: none; padding: 0.7rem; border-radius: 12px; font-weight: 700; font-size: 0.9rem; cursor: pointer;">
+                Compris
+            </button>
+        </div>
+    </div>
+
     <!-- LISTE DES CONVERSATIONS -->
     <div class="msg-list" id="convList">
         {% for conv in conversations %}
@@ -315,5 +353,58 @@ document.getElementById('searchInput').addEventListener('input', function () {
         document.getElementById('searchBar').submit();
     }, 400);
 });
+
+// ── Épinglage PWA sur l'écran d'accueil ────────────────
+(function initPwaPinBanner() {
+    const banner = document.getElementById('pwaMsgPinBanner');
+    if (!banner) return;
+
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isDismissed = localStorage.getItem('pcv_pwa_msg_dismissed') === '1';
+    if (isStandalone || isDismissed) return;
+
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    function showBanner() {
+        banner.style.display = 'flex';
+    }
+
+    if (window._pcvDeferredPrompt || isIos) {
+        showBanner();
+    }
+    window.addEventListener('pcv:pwa-ready', showBanner);
+    window.addEventListener('pcv:pwa-installed', function () {
+        banner.style.display = 'none';
+    });
+})();
+
+function dismissPwaPinBanner() {
+    const banner = document.getElementById('pwaMsgPinBanner');
+    if (banner) banner.style.display = 'none';
+    localStorage.setItem('pcv_pwa_msg_dismissed', '1');
+}
+
+function closeIosPinGuide() {
+    const modal = document.getElementById('pwaIosGuideModal');
+    if (modal) modal.style.display = 'none';
+}
+
+async function triggerPwaPin() {
+    if (window._pcvDeferredPrompt) {
+        window._pcvDeferredPrompt.prompt();
+        const choice = await window._pcvDeferredPrompt.userChoice;
+        window._pcvDeferredPrompt = null;
+        if (choice && choice.outcome === 'accepted') {
+            const banner = document.getElementById('pwaMsgPinBanner');
+            if (banner) banner.style.display = 'none';
+            showToast('📲 Messagerie ajoutée à l’écran d’accueil !');
+        }
+        return;
+    }
+    const isIos = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    if (isIos) {
+        const modal = document.getElementById('pwaIosGuideModal');
+        if (modal) modal.style.display = 'flex';
+    }
+}
 </script>
 {% endblock %}
