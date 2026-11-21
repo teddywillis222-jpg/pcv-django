@@ -12,8 +12,16 @@
             <div style="display: inline-flex; align-items: center; justify-content: center; width: 80px; height: 80px; border-radius: 50%; background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; margin-bottom: 15px; box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4); animation: scaleIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
             </div>
-            <h1 style="font-size: 2rem; font-weight: 800; color: #1e293b; margin-bottom: 10px; line-height: 1.2;">Scellez votre collaboration avec {{ professeur.prenom }} {{ professeur.nom }}</h1>
-            <p style="color: #64748b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.5;">Veuillez confirmer les détails ci-dessous pour démarrer officiellement votre engagement.</p>
+            <h1 style="font-size: 2rem; font-weight: 800; color: #1e293b; margin-bottom: 10px; line-height: 1.2;">
+                {% with enfant=engagement.enfants_concernes.first %}
+                    {% if enfant %}
+                        Officialisez et débloquez l’espace de suivi de {{ enfant.prenom }} avec Access+
+                    {% else %}
+                        Officialisez et débloquez votre espace de suivi avec Access+
+                    {% endif %}
+                {% endwith %}
+            </h1>
+            <p style="color: #64748b; font-size: 1.1rem; max-width: 600px; margin: 0 auto; line-height: 1.5;">Confirmez les détails ci-dessous pour engager officiellement {{ professeur.prenom }} {{ professeur.nom }} et activer votre suivi pédagogique.</p>
         </div>
 
         <!-- Formulaire -->
@@ -117,7 +125,7 @@
                     Retour
                 </a>
                 <button type="button" class="btn-submit" onclick="openSebpayModal()">
-                    Activer Access+ & Finaliser l'engagement
+                    Officialiser & Débloquer le suivi avec Access+
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-left: 8px;"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </button>
             </div>

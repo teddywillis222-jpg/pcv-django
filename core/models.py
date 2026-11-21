@@ -2622,6 +2622,34 @@ class NotionSeance(models.Model):
         return f"{self.nom_notion} ({self.seance})"
 
 
+class PartageBilanSeance(models.Model):
+    seance = models.ForeignKey(
+        "Seance",
+        on_delete=models.CASCADE,
+        related_name="partages",
+    )
+    partage_par = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="bilans_partages",
+    )
+    email_destinataire = models.EmailField()
+    commentaire = models.TextField(blank=True)
+    token = models.CharField(max_length=64, unique=True, db_index=True)
+    date_creation = models.DateTimeField(auto_now_add=True)
+    date_expiration = models.DateTimeField()
+    nb_consultations = models.PositiveIntegerField(default=0)
+    derniere_consultation = models.DateTimeField(null=True, blank=True)
+
+    @property
+    def est_expire(self):
+        from django.utils import timezone
+        return timezone.now() >= self.date_expiration
+
+    def __str__(self):
+        return f"Partage #{self.id} -> {self.email_destinataire} (séance {self.seance_id})"
+
+
 
 
 

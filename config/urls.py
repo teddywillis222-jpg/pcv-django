@@ -153,8 +153,10 @@ urlpatterns = [
     path("engagement/<int:engagement_id>/suivi/", core_views.suivi_engagement, name="suivi_engagement"),
     path("engagement/<int:engagement_id>/seances/", core_views.toutes_seances, name="toutes_seances"),
     path("seance/<int:seance_id>/bilan/", core_views.detail_bilan_seance, name="detail_bilan_seance"),
+    path("seance/partage/<str:token>/", core_views.bilan_seance_partage, name="bilan_seance_partage"),
     path("api/engagement/<int:engagement_id>/ajouter-seance/", core_views.api_ajouter_seance, name="api_ajouter_seance"),
     path("api/seance/<int:seance_id>/valider/", core_views.api_valider_seance, name="api_valider_seance"),
+    path("api/seance/<int:seance_id>/partager/", core_views.api_partager_bilan_seance, name="api_partager_bilan_seance"),
 
     # Admin Dashboard PCV (Test Route)
     path("debug-admin-pcv/", core_views.debug_admin_pcv, name="debug_admin_pcv"),

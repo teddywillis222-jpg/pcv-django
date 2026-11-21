@@ -676,17 +676,17 @@ def send_essai_realise_email(parent_user, engagement):
         sujet = f"Comment s'est passé l'essai de {prenom_enfant} ? 🎓"
         message = f"""Bonjour {prenom_destinataire},
 
-La séance d'essai avec {prof_name} est marquée comme réalisée.
+La séance d’essai de {prenom_enfant} avec {prof_name} s’est-elle bien déroulée ?
 
-Si sa pédagogie vous convient, il est temps d'officialiser votre collaboration sur Prof Chez Vous pour engager le professeur dans la durée.
+Si sa pédagogie vous convient, il est temps d’officialiser votre collaboration sur Prof Chez Vous pour débloquer l’espace de suivi pédagogique de {prenom_enfant}.
 
-Pourquoi officialiser avec le Pass Access+ (2 000 FCFA / mois) ?
-Obligation de Suivi : {prof_name} débloque son accès au Cahier de Suivi Digital et s'engage à vous transmettre un bilan après chaque cours.
-Garantie Remplacement : Si le professeur n'est plus disponible ou ne convient plus, nous vous en trouvons un autre sans aucun frais supplémentaire.
+Ce que vous débloquez avec le Pass Access+ (2 500 FCFA / mois) :
+- Un suivi clair après chaque séance : {prof_name} renseigne un bilan complet (notions travaillées, niveau de maîtrise, difficultés rencontrées et tâches à domicile).
+- Une messagerie avancée : profitez d’échanges plus fluides avec le professeur autour de l’accompagnement de {prenom_enfant}.
 
-💡 Remarque : Les cours eux-mêmes sont réglés directement au professeur selon ce que vous avez convenu ensemble.
+💡 Remarque : La rémunération des cours est réglée directement au professeur selon ce que vous avez convenu ensemble, indépendamment du Pass Access+.
 
-👉 Officialiser la collaboration & Activer Access+ :
+👉 Débloquer l’espace de suivi & officialiser la collaboration :
 {officialiser_url}
 
 L’équipe Prof Chez Vous"""
@@ -694,17 +694,17 @@ L’équipe Prof Chez Vous"""
         sujet = "Comment s'est passé votre essai ? 🎓"
         message = f"""Bonjour {prenom_destinataire},
 
-La séance d'essai avec {prof_name} est marquée comme réalisée.
+Votre séance d’essai avec {prof_name} s’est-elle bien déroulée ?
 
-Si sa pédagogie vous convient, il est temps d'officialiser votre collaboration sur Prof Chez Vous pour engager le professeur dans la durée.
+Si sa pédagogie vous convient, il est temps d’officialiser votre collaboration sur Prof Chez Vous pour débloquer votre espace de suivi pédagogique.
 
-Pourquoi officialiser avec le Pass Access+ (2 000 FCFA / mois) ?
-Obligation de Suivi : {prof_name} débloque son accès au Cahier de Suivi Digital et s'engage à vous transmettre un bilan après chaque cours.
-Garantie Remplacement : Si le professeur n'est plus disponible ou ne convient plus, nous vous en trouvons un autre sans aucun frais supplémentaire.
+Ce que vous débloquez avec le Pass Access+ (2 500 FCFA / mois) :
+- Un suivi clair après chaque séance : {prof_name} renseigne un bilan complet (notions travaillées, niveau de maîtrise, difficultés rencontrées et tâches à domicile).
+- Une messagerie avancée : profitez d’échanges plus fluides avec votre professeur tout au long de votre accompagnement.
 
-💡 Remarque : Les cours eux-mêmes sont réglés directement au professeur selon ce que vous avez convenu ensemble.
+💡 Remarque : La rémunération des cours est réglée directement au professeur selon ce que vous avez convenu ensemble, indépendamment du Pass Access+.
 
-👉 Officialiser la collaboration & Activer Access+ :
+👉 Débloquer votre espace de suivi & officialiser la collaboration :
 {officialiser_url}
 
 L’équipe Prof Chez Vous"""
@@ -1149,4 +1149,56 @@ L'équipe Prof Chez Vous"""
         return True
     except Exception as e:
         logger.error("Échec d'envoi rappel profil apprenant incomplet à %s : %s", dest_email, e, exc_info=True)
+        return False
+
+
+def send_bilan_seance_partage_email(partage):
+    """Envoie par e-mail un lien de consultation d'un bilan de séance partagé."""
+    from django.urls import reverse
+
+    seance = partage.seance
+    engagement = seance.engagement
+    enfant = engagement.enfants_concernes.first()
+    eleve_nom = enfant.prenom if enfant else (engagement.parent_apprenant.first_name or "l'élève")
+    prof_name = f"{engagement.professeur.prenom} {engagement.professeur.nom}".strip() or "le professeur"
+    partageur_nom = (
+        partage.partage_par.get_full_name().strip()
+        or partage.partage_par.first_name
+        or "Un parent"
+    )
+    date_str = seance.date_seance.strftime("%d/%m/%Y")
+    partage_url = get_full_url(reverse("bilan_seance_partage", args=[partage.token]))
+
+    bloc_commentaire = ""
+    if partage.commentaire:
+        bloc_commentaire = f'\nMessage de {partageur_nom} :\n« {partage.commentaire} »\n'
+
+    sujet = f"{partageur_nom} vous partage le bilan de séance de {eleve_nom} ({date_str})"
+    message = f"""Bonjour,
+
+{partageur_nom} vous a partagé le bilan de la séance de {engagement.matiere} du {date_str} pour {eleve_nom} (avec {prof_name}) sur Prof Chez Vous.
+{bloc_commentaire}
+👉 Consulter le bilan complet (lien valable 30 jours) :
+{partage_url}
+
+L’équipe Prof Chez Vous"""
+
+    try:
+        send_mail(
+            subject=sujet,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[partage.email_destinataire],
+            fail_silently=False,
+        )
+        logger.info("Email de partage bilan #%s envoyé à %s.", partage.id, partage.email_destinataire)
+        return True
+    except Exception as e:
+        logger.error(
+            "Échec d'envoi de l'email de partage bilan #%s à %s : %s",
+            partage.id,
+            partage.email_destinataire,
+            e,
+            exc_info=True,
+        )
         return False

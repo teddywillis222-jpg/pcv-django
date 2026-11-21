@@ -6482,6 +6482,124 @@ def detail_bilan_seance(request, seance_id):
     })
 
 
+@login_required
+def api_partager_bilan_seance(request, seance_id):
+    """Permet au parent/apprenant de partager un bilan de séance par e-mail (max 10/séance, valable 30j)."""
+    import datetime
+    import json
+    import secrets
+    from django.core.exceptions import ValidationError
+    from django.core.validators import validate_email
+    from django.utils import timezone
+    from .models import PartageBilanSeance, Seance
+    from .utils_emails import send_bilan_seance_partage_email
+
+    if request.method != "POST":
+        return JsonResponse({"error": "Méthode non autorisée."}, status=405)
+
+    seance = get_object_or_404(
+        Seance.objects.select_related("engagement", "engagement__professeur", "engagement__parent_apprenant")
+        .prefetch_related("engagement__enfants_concernes"),
+        id=seance_id,
+    )
+    if seance.engagement.parent_apprenant != request.user:
+        return JsonResponse({"error": "Accès refusé."}, status=403)
+
+    if PartageBilanSeance.objects.filter(seance=seance).count() >= 10:
+        return JsonResponse(
+            {"error": "Vous avez atteint la limite de 10 partages pour cette séance."},
+            status=400,
+        )
+
+    try:
+        data = json.loads(request.body or "{}")
+    except json.JSONDecodeError:
+        return JsonResponse({"error": "Requête invalide."}, status=400)
+
+    email = (data.get("email") or "").strip()
+    commentaire = (data.get("commentaire") or "").strip()[:1000]
+
+    try:
+        validate_email(email)
+    except ValidationError:
+        return JsonResponse({"error": "Veuillez renseigner une adresse e-mail valide."}, status=400)
+
+    token = secrets.token_urlsafe(32)
+    partage = PartageBilanSeance.objects.create(
+        seance=seance,
+        partage_par=request.user,
+        email_destinataire=email,
+        commentaire=commentaire,
+        token=token,
+        date_expiration=timezone.now() + datetime.timedelta(days=30),
+    )
+
+    email_envoye = send_bilan_seance_partage_email(partage)
+    if not email_envoye:
+        partage.delete()
+        return JsonResponse(
+            {"error": "L'envoi de l'e-mail a échoué. Veuillez réessayer."},
+            status=500,
+        )
+
+    return JsonResponse({
+        "success": True,
+        "message": f"Le bilan a bien été partagé à {email}.",
+    })
+
+
+def bilan_seance_partage(request, token):
+    """Page publique en lecture seule pour consulter un bilan de séance partagé via token."""
+    from django.db.models import F
+    from django.utils import timezone
+    from .models import PartageBilanSeance
+
+    partage = get_object_or_404(
+        PartageBilanSeance.objects.select_related(
+            "seance",
+            "seance__engagement",
+            "seance__engagement__professeur",
+            "seance__engagement__parent_apprenant",
+            "partage_par",
+        ).prefetch_related("seance__notions", "seance__engagement__enfants_concernes"),
+        token=token,
+    )
+
+    if partage.est_expire:
+        return render(request, "core/detail_bilan_seance.html", {
+            "partage_expire": True,
+            "is_shared_view": True,
+        })
+
+    PartageBilanSeance.objects.filter(pk=partage.pk).update(
+        nb_consultations=F("nb_consultations") + 1,
+        derniere_consultation=timezone.now(),
+    )
+
+    seance = partage.seance
+    engagement = seance.engagement
+    notions = list(seance.notions.all())
+    enfant = engagement.enfants_concernes.first()
+    eleve_nom = enfant.prenom if enfant else (engagement.parent_apprenant.first_name or "l'élève")
+    partageur_nom = (
+        partage.partage_par.get_full_name().strip()
+        or partage.partage_par.first_name
+        or "Un parent"
+    )
+
+    return render(request, "core/detail_bilan_seance.html", {
+        "seance": seance,
+        "engagement": engagement,
+        "notions": notions,
+        "eleve_nom": eleve_nom,
+        "is_prof": False,
+        "is_parent_apprenant": False,
+        "is_shared_view": True,
+        "partage": partage,
+        "partageur_nom": partageur_nom,
+    })
+
+
 
 @login_required
 
