@@ -308,7 +308,7 @@
 
     /* Mock UI Elements */
     .mock-progress-track { height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 1rem; }
-    .mock-progress-fill { height: 100%; width: 78%; background: var(--primary); border-radius: 999px; }
+    .mock-progress-fill { height: 100%; width: 67%; background: var(--primary); border-radius: 999px; }
     .mock-seance-label { display: block; font-size: 0.8rem; font-weight: 800; color: #475569; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.6rem; }
     .mock-seance-box { background: #f8fafc; padding: 0.85rem; border-radius: 12px; margin-bottom: 1rem; font-size: 0.9rem; color: #334155; line-height: 1.5; }
 
@@ -342,8 +342,8 @@
         <h2 style="font-size: 1.25rem; font-weight: 800; color: #1e293b; margin-bottom: 1.25rem;">Niveau de maîtrise des notions travaillées</h2>
         
         <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.75rem;">
-            <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary); line-height: 1;">78 %</div>
-            <div style="font-size: 1.1rem; font-weight: 700; color: #64748b;">28 / 36 points</div>
+            <div style="font-size: 2.5rem; font-weight: 900; color: var(--primary); line-height: 1;">67 %</div>
+            <div style="font-size: 1.1rem; font-weight: 700; color: #64748b;">24 / 36 points</div>
         </div>
         
         <div class="mock-progress-track">
@@ -352,10 +352,12 @@
         
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.85rem 1rem; margin-bottom: 1.5rem;">
             <p style="font-size: 0.85rem; color: #334155; line-height: 1.5; margin: 0 0 0.45rem 0;">
-                Sur <strong>12 séances</strong> depuis le début de l’accompagnement, <strong>14 notions</strong> ont été évaluées par le professeur (sur 3 points chacune).
+                Sur <strong>10 séances</strong> depuis le début de l’accompagnement, <strong>12 notions</strong> ont été évaluées par le professeur (sur 3 points chacune).
             </p>
-            <p style="font-size: 0.85rem; color: #475569; font-weight: 600; line-height: 1.45; margin: 0 0 0.5rem 0;">
-                Les acquis sont globalement solides sur les notions travaillées.
+            <p style="font-size: 0.85rem; color: #334155; font-weight: 500; line-height: 1.5; margin: 0 0 0.5rem 0;">
+                <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; margin-right: 0.35rem; vertical-align: middle;"></span>
+                <strong style="color: #b45309;">Avec 67 % de maîtrise</strong>, la progression est encourageante, avec quelques notions encore en cours de consolidation.
+                <span style="font-weight: 700; color: #b45309; text-decoration: underline; text-underline-offset: 2px;">Voir les notions en cours d’acquisition →</span>
             </p>
             <div style="font-size: 0.75rem; color: #94a3b8; font-style: italic;">Cet indicateur est établi à partir des évaluations renseignées par le professeur.</div>
         </div>
@@ -365,15 +367,15 @@
         
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem; margin-bottom: 1rem;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #16a34a; border-radius: 0.75rem; padding: 0.75rem; text-align: center;">
-                <span style="font-size: 1.25rem; font-weight: 900; color: #1e293b; display: block; margin-bottom: 0.25rem;">8</span>
+                <span style="font-size: 1.25rem; font-weight: 900; color: #1e293b; display: block; margin-bottom: 0.25rem;">4</span>
                 <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; line-height: 1.2;">Maîtrisées</span>
             </div>
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #f59e0b; border-radius: 0.75rem; padding: 0.75rem; text-align: center;">
-                <span style="font-size: 1.25rem; font-weight: 900; color: #1e293b; display: block; margin-bottom: 0.25rem;">4</span>
+                <span style="font-size: 1.25rem; font-weight: 900; color: #1e293b; display: block; margin-bottom: 0.25rem;">5</span>
                 <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; line-height: 1.2;">En cours</span>
             </div>
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #ef4444; border-radius: 0.75rem; padding: 0.75rem; text-align: center;">
-                <span style="font-size: 1.25rem; font-weight: 900; color: #1e293b; display: block; margin-bottom: 0.25rem;">2</span>
+                <span style="font-size: 1.25rem; font-weight: 900; color: #1e293b; display: block; margin-bottom: 0.25rem;">3</span>
                 <span style="font-size: 0.75rem; font-weight: 600; color: #64748b; line-height: 1.2;">À renforcer</span>
             </div>
         </div>

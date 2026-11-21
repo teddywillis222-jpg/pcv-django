@@ -750,8 +750,10 @@
                 <p id="sim-summary-context" style="font-size: 0.85rem; color: #334155; line-height: 1.5; margin: 0 0 0.45rem 0;">
                     Sur <strong>2 séances</strong> depuis le début de l’accompagnement, <strong>5 notions</strong> ont été évaluées par le professeur (sur 3 points chacune).
                 </p>
-                <p id="sim-summary-level" style="font-size: 0.85rem; color: #475569; font-weight: 600; line-height: 1.45; margin: 0 0 0.5rem 0;">
-                    La progression est encourageante, avec quelques notions encore en cours de consolidation.
+                <p id="sim-summary-level" style="font-size: 0.85rem; color: #334155; font-weight: 500; line-height: 1.5; margin: 0 0 0.5rem 0;">
+                    <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; margin-right: 0.35rem; vertical-align: middle;"></span>
+                    <strong style="color: #b45309;">Avec 67 % de maîtrise</strong>, la progression est encourageante, avec quelques notions encore en cours de consolidation.
+                    <button type="button" onclick="openModalCategory('en-cours')" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #b45309; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions en cours d’acquisition →</button>
                 </p>
                 <div style="font-size: 0.75rem; color: #94a3b8; font-style: italic;">Cet indicateur est établi à partir des évaluations renseignées par le professeur.</div>
             </div>
@@ -1075,11 +1077,11 @@
                 if (nbNotions > 0) {
                     summaryLevel.style.display = '';
                     if (taux >= 75) {
-                        summaryLevel.textContent = 'Les acquis sont globalement solides sur les notions travaillées.';
+                        summaryLevel.innerHTML = `<span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #16a34a; margin-right: 0.35rem; vertical-align: middle;"></span><strong style="color: #15803d;">Avec ${taux} % de maîtrise</strong>, les acquis sont globalement solides sur les notions travaillées. <button type="button" onclick="openModalCategory('maitrisees')" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #15803d; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions maîtrisées →</button>`;
                     } else if (taux >= 50) {
-                        summaryLevel.textContent = 'La progression est encourageante, avec quelques notions encore en cours de consolidation.';
+                        summaryLevel.innerHTML = `<span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; margin-right: 0.35rem; vertical-align: middle;"></span><strong style="color: #b45309;">Avec ${taux} % de maîtrise</strong>, la progression est encourageante, avec quelques notions encore en cours de consolidation. <button type="button" onclick="openModalCategory('en-cours')" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #b45309; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions en cours d’acquisition →</button>`;
                     } else {
-                        summaryLevel.textContent = 'Plusieurs notions demandent encore du renfort lors des prochaines séances.';
+                        summaryLevel.innerHTML = `<span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ef4444; margin-right: 0.35rem; vertical-align: middle;"></span><strong style="color: #b91c1c;">Avec ${taux} % de maîtrise</strong>, plusieurs notions demandent encore du renfort lors des prochaines séances. <button type="button" onclick="openModalCategory('a-renforcer')" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #b91c1c; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions à renforcer →</button>`;
                     }
                 } else {
                     summaryLevel.style.display = 'none';

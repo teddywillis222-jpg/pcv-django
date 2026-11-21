@@ -602,13 +602,19 @@
             <p style="font-size: 0.85rem; color: #334155; line-height: 1.5; margin: 0 0 0.45rem 0;">
                 Sur <strong>{{ nb_seances_total }} séance{{ nb_seances_total|pluralize }}</strong> depuis le début de l’accompagnement, <strong>{{ total_notions }} notion{{ total_notions|pluralize }}</strong> {{ total_notions|pluralize:"a été évaluée,ont été évaluées" }} par le professeur (sur 3 points chacune).
             </p>
-            <p style="font-size: 0.85rem; color: #475569; font-weight: 600; line-height: 1.45; margin: 0 0 0.5rem 0;">
+            <p style="font-size: 0.85rem; color: #334155; font-weight: 500; line-height: 1.5; margin: 0 0 0.5rem 0;">
                 {% if taux >= 75 %}
-                Les acquis sont globalement solides sur les notions travaillées.
+                <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #16a34a; margin-right: 0.35rem; vertical-align: middle;"></span>
+                <strong style="color: #15803d;">Avec {{ taux|floatformat:0 }} % de maîtrise</strong>, les acquis sont globalement solides sur les notions travaillées.
+                <button type="button" onclick="document.getElementById('modal-notions-maitrisees').style.display='flex'" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #15803d; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions maîtrisées →</button>
                 {% elif taux >= 50 %}
-                La progression est encourageante, avec quelques notions encore en cours de consolidation.
+                <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #f59e0b; margin-right: 0.35rem; vertical-align: middle;"></span>
+                <strong style="color: #b45309;">Avec {{ taux|floatformat:0 }} % de maîtrise</strong>, la progression est encourageante, avec quelques notions encore en cours de consolidation.
+                <button type="button" onclick="document.getElementById('modal-notions-en-cours').style.display='flex'" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #b45309; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions en cours d’acquisition →</button>
                 {% else %}
-                Plusieurs notions demandent encore du renfort lors des prochaines séances.
+                <span style="display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #ef4444; margin-right: 0.35rem; vertical-align: middle;"></span>
+                <strong style="color: #b91c1c;">Avec {{ taux|floatformat:0 }} % de maîtrise</strong>, plusieurs notions demandent encore du renfort lors des prochaines séances.
+                <button type="button" onclick="document.getElementById('modal-notions-a-renforcer').style.display='flex'" style="background: none; border: none; padding: 0; font: inherit; font-weight: 700; color: #b91c1c; text-decoration: underline; text-underline-offset: 2px; cursor: pointer; display: inline;">Voir les notions à renforcer →</button>
                 {% endif %}
             </p>
             {% endwith %}
