@@ -746,10 +746,15 @@
                 <div class="progress-fill" id="sim-progress-fill" style="width: 67%;"></div>
             </div>
             
-            <div style="font-size: 0.9rem; color: #475569; font-weight: 700; margin-bottom: 0.25rem;">Depuis le début de l’accompagnement</div>
-            <div style="font-size: 0.85rem; color: #64748b; font-weight: 600; margin-bottom: 1.25rem;" id="sim-label-seances-notions">2 séances · 5 notions évaluées</div>
-            
-            <div style="font-size: 0.75rem; color: #94a3b8; font-style: italic; margin-bottom: 2rem;">Cet indicateur est établi à partir des évaluations renseignées par le professeur.</div>
+            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 0.75rem; padding: 0.85rem 1rem; margin-bottom: 1.5rem;">
+                <p id="sim-summary-context" style="font-size: 0.85rem; color: #334155; line-height: 1.5; margin: 0 0 0.45rem 0;">
+                    Sur <strong>2 séances</strong> depuis le début de l’accompagnement, <strong>5 notions</strong> ont été évaluées par le professeur (sur 3 points chacune).
+                </p>
+                <p id="sim-summary-level" style="font-size: 0.85rem; color: #475569; font-weight: 600; line-height: 1.45; margin: 0 0 0.5rem 0;">
+                    La progression est encourageante, avec quelques notions encore en cours de consolidation.
+                </p>
+                <div style="font-size: 0.75rem; color: #94a3b8; font-style: italic;">Cet indicateur est établi à partir des évaluations renseignées par le professeur.</div>
+            </div>
             
             <!-- Répartition des notions -->
             <h3 style="font-size: 0.95rem; font-weight: 800; color: #334155; margin: 0 0 1rem 0; text-transform: uppercase; letter-spacing: 0.5px;">Répartition des notions</h3>
@@ -1049,7 +1054,8 @@
             const progressFill = document.getElementById('sim-progress-fill');
             const tauxGlobal = document.getElementById('sim-taux-global');
             const labelPts = document.getElementById('sim-label-points');
-            const labelSeancesNotions = document.getElementById('sim-label-seances-notions');
+            const summaryContext = document.getElementById('sim-summary-context');
+            const summaryLevel = document.getElementById('sim-summary-level');
 
             if (progressFill) progressFill.style.width = taux + '%';
             if (tauxGlobal) tauxGlobal.textContent = taux + ' %';
@@ -1058,8 +1064,26 @@
             const allNotions = getAllNotions();
             const nbSeances = simulatedSeances.length;
             const nbNotions = allNotions.length;
-            if (labelSeancesNotions) {
-                labelSeancesNotions.textContent = `${nbSeances} séance${nbSeances > 1 ? 's' : ''} · ${nbNotions} notion${nbNotions > 1 ? 's' : ''} évaluée${nbNotions > 1 ? 's' : ''}`;
+            if (summaryContext) {
+                if (nbNotions > 0) {
+                    summaryContext.innerHTML = `Sur <strong>${nbSeances} séance${nbSeances > 1 ? 's' : ''}</strong> depuis le début de l’accompagnement, <strong>${nbNotions} notion${nbNotions > 1 ? 's' : ''}</strong> ${nbNotions > 1 ? 'ont été évaluées' : 'a été évaluée'} par le professeur (sur 3 points chacune).`;
+                } else {
+                    summaryContext.textContent = 'Aucune notion n’a encore été évaluée. Dès le premier bilan de séance renseigné par le professeur, la progression et la répartition des notions apparaîtront ici.';
+                }
+            }
+            if (summaryLevel) {
+                if (nbNotions > 0) {
+                    summaryLevel.style.display = '';
+                    if (taux >= 75) {
+                        summaryLevel.textContent = 'Les acquis sont globalement solides sur les notions travaillées.';
+                    } else if (taux >= 50) {
+                        summaryLevel.textContent = 'La progression est encourageante, avec quelques notions encore en cours de consolidation.';
+                    } else {
+                        summaryLevel.textContent = 'Plusieurs notions demandent encore du renfort lors des prochaines séances.';
+                    }
+                } else {
+                    summaryLevel.style.display = 'none';
+                }
             }
 
             // Répartition
