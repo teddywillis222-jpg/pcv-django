@@ -5930,16 +5930,20 @@ def profil_eleve(request, type_eleve, id_eleve):
             parts = obj_text.split("DIFFICULTÉS:")
             obj_str = parts[0].replace("OBJECTIFS:", "").strip()
             diff_str = parts[1].strip()
-            objectifs = [o.strip() for o in obj_str.split(',') if o.strip()]
-            difficultes = [d.strip() for d in diff_str.split(',') if d.strip()]
+            if obj_str:
+                # Compatibilité anciens codes (ex: PREPARER_EXAMEN) vs texte libre
+                raw_objs = [o.strip() for o in obj_str.split(',') if o.strip()]
+                if all(o in obj_dict for o in raw_objs):
+                    objectifs = [obj_dict[o] for o in raw_objs]
+                else:
+                    objectifs = [obj_str]
+            if diff_str:
+                difficultes = [diff_str]
         elif obj_text:
             objectifs = [obj_text]
 
         if not difficultes and enfant.besoin_prioritaire:
             difficultes = [enfant.besoin_prioritaire]
-
-        # Map objectives to display names
-        objectifs = [obj_dict.get(o, o) for o in objectifs]
 
         eleve_data = {
             'type': 'enfant',
@@ -6051,23 +6055,24 @@ def edit_enfant(request, id_enfant):
 
     else:
 
-        # Pré-remplir les champs multiples si nécessaire
-
+        # Pré-remplir les champs texte libre (avec compatibilité anciens codes prédéfinis)
+        from .choices import ObjectifMotivation
+        obj_map = dict(ObjectifMotivation.CHOICES)
         initial = {'numero_whatsapp': parent.numero_whatsapp}
-
         obj_text = enfant.objectif_principal
 
         if obj_text and "DIFFICULTÉS:" in obj_text:
-
             parts = obj_text.split("DIFFICULTÉS:")
-
             obj_str = parts[0].replace("OBJECTIFS:", "").strip()
-
             diff_str = parts[1].strip()
-
-            initial['objectifs_motivations'] = [o.strip() for o in obj_str.split(',') if o.strip()]
-
-            initial['difficultes_predefinies'] = [d.strip() for d in diff_str.split(',') if d.strip()]
+            if obj_str:
+                raw_objs = [o.strip() for o in obj_str.split(',') if o.strip()]
+                if all(o in obj_map for o in raw_objs):
+                    obj_str = ", ".join(obj_map[o] for o in raw_objs)
+            initial['objectifs_motivations'] = obj_str
+            initial['difficultes_predefinies'] = diff_str
+        elif obj_text:
+            initial['objectifs_motivations'] = obj_text
 
         
 
@@ -8935,6 +8940,31 @@ def api_cron_verifier_regularite(request):
         return JsonResponse({
             'success': True,
             'message': out.getvalue().strip() or 'Contrôle de régularité exécuté avec succès.'
+        })
+    except Exception as e:
+        return JsonResponse({'success': False, 'error': str(e)}, status=500)
+
+
+def api_cron_rappel_profils_incomplets(request):
+    """
+    Point d'entrée pour le service de Cron externe (cron-job.org).
+    Envoie le rappel mensuel aux parents/apprenants au profil incomplet.
+    """
+    from io import StringIO
+    from django.conf import settings
+    from django.core.management import call_command
+
+    EXPECTED_TOKEN = getattr(settings, 'CRON_SECRET_TOKEN', 'eCxnh2J54foTuWMoeQtRU7BURLa8B7vs4u1q_OkO5uw')
+    token = request.GET.get('token')
+    if token != EXPECTED_TOKEN:
+        return JsonResponse({'error': 'Unauthorized'}, status=403)
+
+    try:
+        out = StringIO()
+        call_command('rappel_profils_incomplets', stdout=out)
+        return JsonResponse({
+            'success': True,
+            'message': out.getvalue().strip() or 'Rappel profils incomplets exécuté avec succès.'
         })
     except Exception as e:
         return JsonResponse({'success': False, 'error': str(e)}, status=500)

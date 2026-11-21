@@ -1030,3 +1030,123 @@ L'équipe Prof Chez Vous"""
     except Exception as e:
         logger.error("Échec d'envoi email nouvelle condition visibilité à %s : %s", dest_email, e, exc_info=True)
         return False
+
+
+def send_rappel_profil_incomplet_parent_email(parent, enfants_incomplets):
+    """
+    Email mensuel envoyé à un parent lorsqu'un ou plusieurs de ses enfants
+    n'ont pas encore leurs difficultés principales et/ou objectifs renseignés.
+    """
+    import logging
+    from django.conf import settings
+    from django.core.mail import send_mail
+    from django.urls import reverse
+
+    logger = logging.getLogger(__name__)
+    user = parent.user
+    dest_email = user.email if user else ""
+    if not dest_email or not enfants_incomplets:
+        return False
+
+    prenom_parent = user.first_name or parent.nom or "Cher parent"
+    noms = [e.prenom.strip() for e in enfants_incomplets if e.prenom]
+    if len(noms) == 1:
+        prenoms_enfants = noms[0]
+    elif len(noms) == 2:
+        prenoms_enfants = f"{noms[0]} et {noms[1]}"
+    elif len(noms) > 2:
+        prenoms_enfants = ", ".join(noms[:-1]) + f" et {noms[-1]}"
+    else:
+        prenoms_enfants = "votre enfant"
+
+    if len(enfants_incomplets) == 1:
+        liens_edition = get_full_url(reverse("edit_enfant", args=[enfants_incomplets[0].id]))
+    else:
+        liens_edition = "\n".join(
+            f"- {e.prenom} : {get_full_url(reverse('edit_enfant', args=[e.id]))}"
+            for e in enfants_incomplets
+        )
+
+    sujet = f"Complétez le profil de {prenoms_enfants} pour un accompagnement encore plus efficace 🎯"
+    message = f"""Bonjour {prenom_parent},
+
+Sur Prof Chez Vous, nous veillons à ce que chaque professeur puisse aider votre enfant efficacement dès la toute première prise de contact.
+
+Nous avons remarqué qu'il manque encore quelques informations essentielles sur le profil de {prenoms_enfants} (notamment les difficultés principales observées et les objectifs recherchés).
+
+Pourquoi prendre 1 minute pour les renseigner ?
+- Un gain de temps précieux : Les professeurs accèdent directement à la situation réelle de votre enfant avant même de vous contacter, ce qui évite les longues explications répétitives.
+- Un accompagnement plus ciblé : Dès la séance d'essai, le répétiteur sait exactement sur quels blocages travailler et quels objectifs viser.
+
+👉 Compléter le profil maintenant :
+{liens_edition}
+
+(Cela prend moins de 2 minutes et reste modifiable à tout moment.)
+
+Cordialement,
+L'équipe Prof Chez Vous"""
+
+    try:
+        send_mail(
+            subject=sujet,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[dest_email],
+            fail_silently=False,
+        )
+        logger.info("Email rappel profil enfant incomplet envoyé à %s.", dest_email)
+        return True
+    except Exception as e:
+        logger.error("Échec d'envoi rappel profil enfant incomplet à %s : %s", dest_email, e, exc_info=True)
+        return False
+
+
+def send_rappel_profil_incomplet_apprenant_email(apprenant):
+    """
+    Email mensuel envoyé à un apprenant lorsque ses difficultés principales
+    et/ou objectifs ne sont pas encore renseignés.
+    """
+    import logging
+    from django.conf import settings
+    from django.core.mail import send_mail
+    from django.urls import reverse
+
+    logger = logging.getLogger(__name__)
+    user = apprenant.user
+    dest_email = user.email if user else ""
+    if not dest_email:
+        return False
+
+    prenom_apprenant = user.first_name or apprenant.nom or "Bonjour"
+    lien_edition = get_full_url(reverse("apprenant_create_profile"))
+
+    sujet = "Finalisez votre profil pour trouver le répétiteur idéal plus rapidement 🎯"
+    message = f"""Bonjour {prenom_apprenant},
+
+Vous souhaitez progresser efficacement avec un accompagnement adapté à votre rythme sur Prof Chez Vous.
+
+En vérifiant votre fiche, nous avons constaté que vos difficultés principales et/ou vos objectifs ne sont pas encore renseignés.
+
+Pourquoi ces informations font la différence ?
+- Des échanges plus rapides et efficaces : Votre professeur comprend immédiatement les blocages qui vous ont amené à chercher un répétiteur, sans perdre de temps dans de longues discussions.
+- Des cours sur-mesure dès le départ : Vos séances sont directement orientées vers les notions que vous voulez maîtriser et les résultats que vous souhaitez atteindre.
+
+👉 Compléter mon profil en 1 minute :
+{lien_edition}
+
+À très vite sur Prof Chez Vous !
+L'équipe Prof Chez Vous"""
+
+    try:
+        send_mail(
+            subject=sujet,
+            message=message,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[dest_email],
+            fail_silently=False,
+        )
+        logger.info("Email rappel profil apprenant incomplet envoyé à %s.", dest_email)
+        return True
+    except Exception as e:
+        logger.error("Échec d'envoi rappel profil apprenant incomplet à %s : %s", dest_email, e, exc_info=True)
+        return False

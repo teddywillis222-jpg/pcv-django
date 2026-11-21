@@ -107,12 +107,21 @@ body {
 /* Formulaire */
 .step-form {
     background: white;
-    border-radius: 12px;
+    border-radius: 16px;
     padding: 1.5rem;
-    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-    border: 1px solid #f3f4f6;
+    border: 1px solid #e2e8f0;
     display: none;
     width: 100%;
+    box-sizing: border-box;
+}
+@media (max-width: 640px) {
+    .apprenant-profile-container {
+        padding: 0.75rem 0.35rem 2rem;
+    }
+    .step-form {
+        padding: 1.25rem 0.75rem;
+        border-radius: 14px;
+    }
 }
 
 .step-form.active {
@@ -448,14 +457,15 @@ body {
             </div>
             {% if is_edit %}
             <div class="form-group">
-                <label class="form-label">Mes objectifs et besoins</label>
-                {{ form.objectifs_motivations }}
-                <div class="helper-text" style="font-size: 0.8rem; color: var(--text-muted); margin-top: 4px;">Appuyez sur Entrée pour ajouter un besoin personnalisé.</div>
+                <label for="{{ form.description_difficultes.id_for_label }}">Difficultés principales rencontrées</label>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: -0.2rem 0 0.45rem;">Quelles difficultés vous ont amené à chercher un répétiteur ?</p>
+                {{ form.description_difficultes }}
             </div>
 
             <div class="form-group">
-                <label for="{{ form.description_difficultes.id_for_label }}">Précise tes difficultés</label>
-                {{ form.description_difficultes }}
+                <label for="{{ form.objectifs_motivations.id_for_label }}">Objectifs souhaités</label>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin: -0.2rem 0 0.45rem;">Quels objectifs souhaitez-vous atteindre avec votre professeur ?</p>
+                {{ form.objectifs_motivations }}
             </div>
             {% endif %}
 
@@ -545,8 +555,19 @@ function goToStep2() {
     if (!validateStep1()) return;
     
     document.getElementById('step1').classList.remove('active');
-    document.getElementById('step2').classList.add('active');
+    const step2El = document.getElementById('step2');
+    step2El.classList.add('active');
     
+    if (typeof initGlobalTomSelects === 'function') {
+        initGlobalTomSelects(step2El);
+    }
+    step2El.querySelectorAll('select').forEach(s => {
+        if (s.tomselect) {
+            s.tomselect.sync();
+            s.tomselect.positionDropdown();
+        }
+    });
+
     document.getElementById('progressFill').style.width = '100%';
     document.getElementById('labelStep1').classList.remove('active');
     document.getElementById('labelStep2').classList.add('active');

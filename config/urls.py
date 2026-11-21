@@ -197,6 +197,7 @@ urlpatterns = [
     # Cron externe (cron-job.org)
     path("api/cron/check-essais/", core_views.api_cron_check_essais, name="api_cron_check_essais"),
     path("api/cron/verifier-regularite/", core_views.api_cron_verifier_regularite, name="api_cron_verifier_regularite"),
+    path("api/cron/rappel-profils-incomplets/", core_views.api_cron_rappel_profils_incomplets, name="api_cron_rappel_profils_incomplets"),
 ]
 
 from django.conf import settings

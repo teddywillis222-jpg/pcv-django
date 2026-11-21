@@ -38,8 +38,8 @@
     
     <link rel="stylesheet" href="{% static 'core/css/base.css' %}">
     <link rel="stylesheet" href="{% static 'core/css/teacher_card.css' %}">
-    <!-- Tom Select CSS : chargé en non-bloquant, activé seulement quand nécessaire -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" media="print" onload="this.media='all'" />
+    <!-- Tom Select CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" />
     {% block extra_css %}{% endblock %}
     {% block meta_seo %}{% endblock %}
     {% block extra_head %}{% endblock %}
@@ -1467,10 +1467,19 @@
     <!-- Script Global pour Tom Select -->
     <script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js" defer></script>
     <script>
-        function initGlobalTomSelects() {
-            const selects = document.querySelectorAll('.multi-select, .pcv-multi-select, .filter-input');
+        function initGlobalTomSelects(root = document) {
+            if (typeof TomSelect === 'undefined') return;
+            const scope = (root && typeof root.querySelectorAll === 'function') ? root : document;
+            const selects = scope.querySelectorAll('.multi-select, .pcv-multi-select, .filter-input');
             selects.forEach(select => {
                 if (select.tomselect) return;
+
+                // Ne pas initialiser à l'intérieur d'une modale cachée (display: none) :
+                // elle sera initialisée proprement à l'ouverture de la modale
+                const hiddenModal = select.closest('.modal-overlay');
+                if (hiddenModal && window.getComputedStyle(hiddenModal).display === 'none') {
+                    return;
+                }
                 
                 const isMultiple = select.hasAttribute('multiple') || select.classList.contains('allow-multiple');
                 const maxItemsAttr = select.getAttribute('data-max-items');
@@ -1486,7 +1495,7 @@
                     plugins: plugins,
                     create: allowCreate,
                     persist: false,
-                    dropdownParent: select.closest('.modal-content') || select.closest('.side-panel') || select.closest('.bottom-sheet') || 'body',
+                    dropdownParent: 'body',
                     closeAfterSelect: (finalMaxItems === null || finalMaxItems > 1) ? false : true,
                     // Priorité au data-max-items, sinon on regarde allow-multiple ou multiple
                     maxItems: maxItemsAttr ? parseInt(maxItemsAttr) : (isMultiple ? null : 1),
@@ -1496,10 +1505,26 @@
                     onInitialize: function() {
                         // Ensure dropdown starts closed
                         this.close();
+                        const tsInstance = this;
+                        const repositionIfOpen = () => {
+                            if (tsInstance.isOpen) {
+                                tsInstance.positionDropdown();
+                            }
+                        };
+                        let parent = select.parentElement;
+                        while (parent && parent !== document.body) {
+                            const style = window.getComputedStyle(parent);
+                            if (/(auto|scroll|overlay)/.test(style.overflowY + style.overflow)) {
+                                parent.addEventListener('scroll', repositionIfOpen, { passive: true });
+                            }
+                            parent = parent.parentElement;
+                        }
+                        window.addEventListener('scroll', repositionIfOpen, { passive: true });
+                        window.addEventListener('resize', repositionIfOpen, { passive: true });
                     },
                     onItemAdd: function() {
                         this.setTextboxValue('');
-                        this.refreshOptions();
+                        this.refreshOptions(false);
                         if (this.settings.closeAfterSelect) {
                             this.close();
                             this.blur();
@@ -1517,13 +1542,16 @@
             });
         }
 
-        document.addEventListener('DOMContentLoaded', initGlobalTomSelects);
+        document.addEventListener('DOMContentLoaded', function() {
+            initGlobalTomSelects(document);
+        });
     </script>
 
 
     <!-- Script Global pour Initialiser les Téléphones Premium -->
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            if (typeof window.intlTelInput !== 'function') return;
             const phoneInputs = document.querySelectorAll('input[type="tel"], .phone-input, #id_telephone_whatsapp, #id_numero_whatsapp, #id_telephone');
             
             phoneInputs.forEach(input => {

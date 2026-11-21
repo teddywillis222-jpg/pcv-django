@@ -313,21 +313,21 @@ class EnfantForm(forms.ModelForm):
             'data-allow-create': 'false'
         })
     )
-    objectifs_motivations = forms.MultipleChoiceField(
-        choices=ObjectifMotivation.CHOICES,
-        widget=forms.SelectMultiple(attrs={
-            'class': 'form-input pcv-multi-select allow-multiple', 
-            'placeholder': 'Quels sont les objectifs ?',
-            'data-allow-create': 'false'
+    objectifs_motivations = forms.CharField(
+        label="Objectifs recherchés",
+        widget=forms.Textarea(attrs={
+            'class': 'form-input',
+            'rows': 3,
+            'placeholder': "Ex : Combler les lacunes du trimestre, préparer sereinement l'examen, gagner en autonomie et en confiance..."
         }),
         required=False
     )
-    difficultes_predefinies = forms.MultipleChoiceField(
-        choices=DIFFICULTES_CHOICES,
-        widget=forms.SelectMultiple(attrs={
-            'class': 'form-input pcv-multi-select allow-multiple', 
-            'placeholder': 'Quelles difficultés ?',
-            'data-allow-create': 'false'
+    difficultes_predefinies = forms.CharField(
+        label="Difficultés principales observées",
+        widget=forms.Textarea(attrs={
+            'class': 'form-input',
+            'rows': 3,
+            'placeholder': "Ex : Difficultés à comprendre les énoncés, manque de méthode pour réviser, blocages en expression écrite..."
         }),
         required=False
     )
@@ -385,10 +385,8 @@ class EnfantForm(forms.ModelForm):
         
         instance.matieres = matieres[:5]
         
-        objectifs = self.cleaned_data.get('objectifs_motivations', [])
-        
-        objectifs_str = ", ".join(objectifs)
-        difficultes = ", ".join(self.cleaned_data.get('difficultes_predefinies', []))
+        objectifs_str = (self.cleaned_data.get('objectifs_motivations') or '').strip()
+        difficultes = (self.cleaned_data.get('difficultes_predefinies') or '').strip()
         instance.objectif_principal = f"OBJECTIFS: {objectifs_str}\nDIFFICULTÉS: {difficultes}"
         
         if commit:
@@ -420,12 +418,11 @@ class ApprenantCreateProfileForm(forms.ModelForm):
         required=False
     )
     
-    objectifs_motivations = forms.MultipleChoiceField(
-        choices=ObjectifApprenant.CHOICES,
-        widget=forms.SelectMultiple(attrs={
-            'class': 'form-input pcv-multi-select allow-multiple', 
-            'placeholder': 'Quels sont vos objectifs ?',
-            'data-allow-create': 'false'
+    objectifs_motivations = forms.CharField(
+        label="Vos objectifs",
+        widget=forms.Textarea(attrs={
+            'rows': 3,
+            'placeholder': "Ex : Maîtriser les notions clés du programme, réussir mon examen, gagner en confiance et en méthode..."
         }),
         required=False
     )
@@ -452,13 +449,14 @@ class ApprenantCreateProfileForm(forms.ModelForm):
         widgets = {
             'classe': forms.Select(attrs={'class': 'pcv-multi-select', 'data-allow-create': 'false', 'data-max-options': '100'}, choices=ClassLevel.CHOICES),
             'preference_de_cours': forms.Select(attrs={'class': 'pcv-multi-select', 'data-allow-create': 'false'}, choices=CourseMode.CHOICES),
-            'description_difficultes': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Ex: Je ne comprends pas bien les théorèmes de maths, et je manque d\'organisation.'}),
+            'description_difficultes': forms.Textarea(attrs={'rows': 3, 'placeholder': 'Ex : Difficultés à résoudre les exercices de maths, manque de méthode pour organiser mes révisions...'}),
             'nom': forms.TextInput(attrs={'placeholder': 'Ex: Jean Dupont'}),
         }
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         from .models import Quartier
+        from .choices import ObjectifApprenant
         self.fields['quartier_ville'].queryset = Quartier.objects.all()
         
         classe_choices = [("", "Ex : 4ème")] + list(self.fields["classe"].choices)[1:]
@@ -476,6 +474,19 @@ class ApprenantCreateProfileForm(forms.ModelForm):
         for field_name in optional_fields:
             if field_name in self.fields:
                 self.fields[field_name].required = False
+
+        if self.instance and self.instance.pk and self.instance.objectifs_motivations:
+            obj_map = dict(ObjectifApprenant.CHOICES)
+            readable = [obj_map.get(o, o) for o in self.instance.objectifs_motivations if o]
+            self.initial['objectifs_motivations'] = ", ".join(readable)
+
+    def save(self, commit=True):
+        instance = super().save(commit=False)
+        obj_text = (self.cleaned_data.get('objectifs_motivations') or '').strip()
+        instance.objectifs_motivations = [obj_text] if obj_text else []
+        if commit:
+            instance.save()
+        return instance
 
 
 

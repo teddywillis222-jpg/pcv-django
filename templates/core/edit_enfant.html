@@ -7,51 +7,66 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/tom-select/dist/css/tom-select.css" />
 <style>
     .edit-container {
-        max-width: 600px;
+        max-width: 640px;
         margin: 0 auto;
-        padding: 2rem 1rem;
+        padding: 1.5rem 1rem 3rem;
     }
     .edit-card {
         background: white;
-        border-radius: 24px;
-        padding: 2rem;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.05);
-        border: 1px solid #f1f5f9;
+        border-radius: 20px;
+        padding: 2rem 1.5rem;
+        border: 1px solid #e2e8f0;
+    }
+    @media (max-width: 640px) {
+        .edit-container {
+            padding: 0.75rem 0.35rem 2.5rem;
+        }
+        .edit-card {
+            padding: 1.25rem 0.75rem;
+            border-radius: 16px;
+        }
     }
     .edit-header {
-        margin-bottom: 2rem;
+        margin-bottom: 1.75rem;
         text-align: center;
     }
     .edit-header h1 {
-        font-size: 1.5rem;
+        font-size: 1.45rem;
         font-weight: 800;
         color: var(--text-dark);
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.4rem;
     }
     .edit-header p {
         color: var(--text-gray);
-        font-size: 0.95rem;
+        font-size: 0.92rem;
     }
     .form-group {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1.35rem;
     }
     .form-group label {
         display: block;
         font-weight: 700;
         color: var(--text-dark);
-        margin-bottom: 0.5rem;
+        margin-bottom: 0.45rem;
         font-size: 0.9rem;
     }
-    .form-group input, .form-group select {
+    .form-group input, .form-group select, .form-group textarea {
         width: 100%;
-        padding: 0.85rem 1rem;
-        border: 2px solid #f1f5f9;
+        padding: 0.8rem 0.95rem;
+        border: 2px solid #e2e8f0;
         border-radius: 12px;
-        font-size: 1rem;
+        font-size: 0.95rem;
+        font-family: inherit;
         transition: all 0.2s;
         background: #f8fafc;
+        box-sizing: border-box;
     }
-    .form-group input:focus, .form-group select:focus {
+    .form-group textarea {
+        min-height: 92px;
+        resize: vertical;
+        line-height: 1.5;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
         border-color: var(--primary);
         background: white;
         outline: none;
@@ -135,12 +150,13 @@
             </div>
 
             <div class="form-group">
-                <label>Difficultés principales</label>
+                <label>Difficultés principales observées chez {{ enfant.prenom }}</label>
+                <p style="font-size: 0.8rem; color: var(--text-gray); margin: -0.2rem 0 0.45rem;">Quelles difficultés vous ont amené à chercher un répétiteur ?</p>
                 {{ form.difficultes_predefinies }}
             </div>
 
             <div class="form-group">
-                <label>Objectifs & Motivations</label>
+                <label>Objectifs souhaités</label>
                 {{ form.objectifs_motivations }}
             </div>
 
@@ -153,39 +169,4 @@
         </form>
     </div>
 </div>
-{% endblock %}
-
-{% block extra_js %}
-<script src="https://cdn.jsdelivr.net/npm/tom-select/dist/js/tom-select.complete.min.js"></script>
-<script>
-    document.addEventListener('DOMContentLoaded', function() {
-        document.querySelectorAll('.pcv-multi-select').forEach(el => {
-            if (el.tomselect) return;
-            
-            const isMultiple = el.hasAttribute('multiple') || el.classList.contains('allow-multiple');
-            const plugins = ['remove_button'];
-            if (!isMultiple) {
-                plugins.push('dropdown_input');
-            }
-            const maxItemsAttr = el.getAttribute('data-max-items');
-            const finalMaxItems = maxItemsAttr ? parseInt(maxItemsAttr) : (isMultiple ? null : 1);
-            
-            new TomSelect(el, {
-                plugins: plugins,
-                persist: false,
-                create: false,
-                closeAfterSelect: (finalMaxItems === null || finalMaxItems > 1) ? false : true,
-                dropdownParent: 'body',
-                render: {
-                    no_results: function(data, escape) {
-                        return '<div class="no-results">Aucun résultat trouvé pour "' + escape(data.input) + '"</div>';
-                    },
-                    option_create: function(data, escape) {
-                        return '<div class="create">Ajouter <strong>' + escape(data.input) + '</strong>...</div>';
-                    }
-                }
-            });
-        });
-    });
-</script>
 {% endblock %}

@@ -324,10 +324,10 @@
             
             <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 0.9rem; padding: 0.85rem 1rem; margin-bottom: 0.75rem; text-align: left;">
                 <h4 style="font-size: 0.96rem; font-weight: 800; color: #92400e; margin: 0 0 0.35rem 0; line-height: 1.35;">
-                    💡 Et si vous pouviez mesurer concrètement chaque progrès de <span id="eng_success_enfant_name">votre enfant</span> ?
+                    💡 Pensez déjà à la suite pour <span id="eng_success_enfant_name">votre enfant</span> avec notre abonnement Access+
                 </h4>
                 <p style="font-size: 0.84rem; color: #78350f; margin: 0 0 0.45rem 0; line-height: 1.4; font-weight: 500;">
-                    Grâce à Access+, recevez le compte-rendu du professeur après chaque cours, suivez la maîtrise des notions abordées avec <span id="eng_success_enfant_name_sub">votre enfant</span> et assurez-lui un encadrement solide.
+                    Grâce à Access+, débloquez l’espace de suivi de <span id="eng_success_enfant_name_sub">votre enfant</span> : recevez le compte-rendu détaillé du professeur après chaque cours, mesurez sa maîtrise des notions abordées et offrez-lui un encadrement solide dans la durée.
                 </p>
                 <ul style="font-size: 0.82rem; color: #78350f; margin: 0 0 0.45rem 0; padding-left: 1.15rem; line-height: 1.4;">
                     <li style="margin-bottom: 0.25rem;"><strong>📊 Suivi pédagogique complet :</strong> bilans détaillés de chaque séance, notions travaillées et points à consolider.</li>
@@ -360,10 +360,10 @@
             
             <div style="background: #fffbeb; border: 1.5px solid #fde68a; border-radius: 0.9rem; padding: 0.85rem 1rem; margin-bottom: 0.75rem; text-align: left;">
                 <h4 style="font-size: 0.96rem; font-weight: 800; color: #92400e; margin: 0 0 0.35rem 0; line-height: 1.35;">
-                    💡 Et si tu pouvais mesurer concrètement tes progrès ?
+                    💡 Pensez déjà à la suite avec notre abonnement Access+
                 </h4>
                 <p style="font-size: 0.84rem; color: #78350f; margin: 0 0 0.45rem 0; line-height: 1.4; font-weight: 500;">
-                    Grâce à Access+, reçois le compte-rendu du professeur après chaque cours, suis ta maîtrise des notions abordées et profite d'un encadrement solide.
+                    Grâce à Access+, débloquez ton espace de suivi personnalisé : reçois le compte-rendu détaillé du professeur après chaque cours, mesure ta maîtrise des notions abordées et profite d’un encadrement solide dans la durée.
                 </p>
                 <ul style="font-size: 0.82rem; color: #78350f; margin: 0 0 0.45rem 0; padding-left: 1.15rem; line-height: 1.4;">
                     <li style="margin-bottom: 0.25rem;"><strong>📊 Suivi pédagogique complet :</strong> bilans détaillés de chaque séance, notions travaillées et points à consolider.</li>
@@ -423,7 +423,7 @@
 @media (max-width: 640px) {
     .eng-success-overlay {
         padding: 0 !important;
-        align-items: flex-start !important;
+        align-items: stretch !important;
     }
     .eng-success-card {
         border-radius: 0 !important;
@@ -432,9 +432,28 @@
         min-height: 100vh;
         display: flex !important;
         flex-direction: column !important;
-        justify-content: flex-start !important;
-        padding: max(1.1rem, env(safe-area-inset-top, 16px)) 1.2rem max(1.25rem, env(safe-area-inset-bottom, 16px)) !important;
+        justify-content: center !important;
+        gap: 0.65rem;
+        padding: max(1.5rem, env(safe-area-inset-top, 20px)) 1.25rem max(1.5rem, env(safe-area-inset-bottom, 20px)) !important;
         box-shadow: none !important;
+    }
+    .eng-success-card h3 {
+        font-size: 1.32rem !important;
+        margin-bottom: 0.4rem !important;
+    }
+    .eng-success-card > p {
+        font-size: 0.96rem !important;
+        line-height: 1.5 !important;
+        margin-bottom: 0.85rem !important;
+    }
+    .eng-success-card h4 {
+        font-size: 1.04rem !important;
+        line-height: 1.4 !important;
+        margin-bottom: 0.45rem !important;
+    }
+    .eng-success-card div p {
+        font-size: 0.92rem !important;
+        line-height: 1.5 !important;
     }
 }
 #engagementModal input:focus, #engagementModal select:focus, #engagementModal textarea:focus,

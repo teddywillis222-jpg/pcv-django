@@ -1333,8 +1333,17 @@
     }
 
     function initChildSheetTomSelects() {
+        const sheet = document.getElementById('childSheet');
         if (typeof initGlobalTomSelects === 'function') {
-            initGlobalTomSelects();
+            initGlobalTomSelects(sheet || document);
+        }
+        if (sheet) {
+            sheet.querySelectorAll('select').forEach(select => {
+                if (select.tomselect) {
+                    select.tomselect.sync();
+                    select.tomselect.positionDropdown();
+                }
+            });
         }
     }
 
