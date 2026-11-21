@@ -2369,6 +2369,17 @@ class Engagement(models.Model):
 
 
     @property
+    def is_essai_time_reached(self):
+        """Retourne True si l'essai est réalisé ou si sa date/heure de début est atteinte."""
+        from django.utils import timezone
+        from .choices import StatutGeneral
+        if self.statut_general == StatutGeneral.ESSAI_REALISE:
+            return True
+        if self.date_heure_essai:
+            return timezone.now() >= self.date_heure_essai
+        return False
+
+    @property
 
     def essai_status_label(self):
 

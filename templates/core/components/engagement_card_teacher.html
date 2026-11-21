@@ -1,7 +1,17 @@
 <div class="engagement-card" style="background: white; border-radius: 20px; padding: 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow-sm); border: 1px solid #f1f5f9;">
     
-    <!-- Encart rectangulaire des actions rapides -->
-    <div style="display: flex; justify-content: flex-end; margin-bottom: 0.75rem;">
+    <!-- Ligne supérieure : Avatar initiale du parent/apprenant (à gauche) & Actions rapides (à droite) -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+        <div style="display: flex; align-items: center;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); color: #2563eb; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem; border: 2px solid #bfdbfe; box-shadow: 0 2px 6px rgba(37,99,235,0.08);">
+                {% if eng.parent_apprenant.profile.role == 'PARENT' %}
+                    {{ eng.parent_apprenant.last_name|default:eng.parent_apprenant.first_name|default:eng.parent_apprenant.username|slice:":1"|upper }}
+                {% else %}
+                    {{ eng.parent_apprenant.apprenant.nom|default:eng.parent_apprenant.get_full_name|default:eng.parent_apprenant.username|slice:":1"|upper }}
+                {% endif %}
+            </div>
+        </div>
+
         <div style="display: flex; gap: 0.4rem; background: #f8fafc; padding: 0.4rem; border-radius: 12px; border: 1px solid #e2e8f0; box-shadow: 0 2px 5px rgba(0,0,0,0.02);">
             {% if eng.conversation %}
             <a href="{% url 'conversation_detail' eng.conversation.id %}" title="Ouvrir la messagerie" style="background: white; border: 1px solid #e2e8f0; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #3b82f6; text-decoration: none; transition: all 0.2s;" onmouseover="this.style.background='#eff6ff'; this.style.borderColor='#bfdbfe';" onmouseout="this.style.background='white'; this.style.borderColor='#e2e8f0';">

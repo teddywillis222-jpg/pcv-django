@@ -4590,7 +4590,12 @@ def api_engagement_action(request, engagement_id):
 
 
 
-            return JsonResponse({'success': True, 'message': 'Engagement accepté', 'conversation_id': conversation.id})
+            return JsonResponse({
+                'success': True,
+                'message': 'Engagement accepté',
+                'conversation_id': conversation.id,
+                'is_essai': engagement.type_engagement == EngagementType.ESSAI,
+            })
 
             
 

@@ -1226,21 +1226,27 @@
             const data = await response.json();
             if (data.success) {
                 if (action === 'accepter' && data.conversation_id) {
+                    const existingAlert = document.getElementById('ephemeral-success-alert');
+                    if (existingAlert) existingAlert.remove();
+                    const confirmTitle = data.is_essai ? 'Essai confirmé avec succès !' : 'Engagement confirmé avec succès !';
                     document.body.insertAdjacentHTML('beforeend', `
-                        <div id="ephemeral-success-alert" style="position: fixed; top: 20px; right: 20px; max-width: 450px; background: #10b981; color: white; padding: 1.2rem 1.5rem; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 9999; font-weight: 500; opacity: 0; transition: opacity 0.4s; display: flex; align-items: flex-start; gap: 1rem;">
-                            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <div id="ephemeral-success-alert" style="position: fixed; top: 20px; left: 16px; right: 16px; max-width: 450px; margin: 0 auto; background: #10b981; color: white; padding: 1.15rem 1.35rem; border-radius: 14px; box-shadow: 0 12px 28px rgba(0,0,0,0.22); z-index: 9999; font-weight: 500; opacity: 0; transition: opacity 0.3s ease; display: flex; align-items: flex-start; gap: 0.85rem;">
+                            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="flex-shrink: 0; margin-top: 2px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
                             <div>
-                                <strong style="display:block; font-size:1.1rem; margin-bottom:0.5rem;">Essai confirmé avec succès !</strong>
-                                <span style="font-size: 0.9rem; opacity:0.95; display:block; line-height: 1.5;">
-                                    Appuyez sur l\'icône de messagerie située en haut à droite de la carte pour rejoindre la discussion privée avec le parent. N\'hésitez pas à lui laisser un premier message.
+                                <strong style="display:block; font-size:1.05rem; margin-bottom:0.35rem;">${confirmTitle}</strong>
+                                <span style="font-size: 0.9rem; opacity:0.95; display:block; line-height: 1.45;">
+                                    Vous allez être redirigé vers la conversation privée avec ce parent / apprenant…
                                 </span>
                             </div>
                         </div>
                     `);
-                    setTimeout(() => document.getElementById('ephemeral-success-alert').style.opacity = '1', 10);
                     setTimeout(() => {
-                        window.location.reload();
-                    }, 12000);
+                        const el = document.getElementById('ephemeral-success-alert');
+                        if (el) el.style.opacity = '1';
+                    }, 10);
+                    setTimeout(() => {
+                        window.location.href = `/messagerie/${data.conversation_id}/`;
+                    }, 1800);
                 } else {
                     window.location.reload();
                 }
