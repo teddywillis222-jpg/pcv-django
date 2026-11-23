@@ -910,7 +910,7 @@
                 </span>
             {% else %}
                 <span class="badge-pill badge-active" id="badge-progress-text">
-                    Étape <span id="current-step-display">{{ etape_actuelle }}</span> sur 5
+                    Étape <span id="current-step-display">{{ etape_actuelle }}</span> sur 3
                 </span>
             {% endif %}
         </div>
@@ -921,207 +921,212 @@
         <!-- Hero Header -->
         <div class="hero-banner">
             <div class="hero-title">
-                🎓 Mini-Formation : L'Espace de Suivi Pédagogique
+                🎓 Formation Express : L'Espace de Suivi Pédagogique
             </div>
             <p class="hero-subtitle">
-                Bonjour {{ prof_nom }}, maîtrisez en 10 minutes chrono les rituels et outils de suivi pour maximiser la satisfaction des familles et la fidélisation de vos élèves.
+                Bonjour {{ prof_nom }}, découvrez en 2 courts guides illustrés comment faire vivre le suivi pédagogique, puis validez votre badge avec la simulation pratique.
             </p>
         </div>
 
-        <!-- 5-Step Stepper Navigation -->
+        <!-- 3-Step Stepper Navigation -->
         <nav class="stepper-nav" aria-label="Progression de la formation">
             <button type="button" class="step-tab" data-step="1" onclick="goToStep(1)">
                 <div class="step-number">1</div>
-                <div class="step-label">Découverte</div>
+                <div class="step-label">Utilité & Règles</div>
             </button>
             <button type="button" class="step-tab" data-step="2" onclick="goToStep(2)">
                 <div class="step-number">2</div>
-                <div class="step-label">Régularité</div>
+                <div class="step-label">Bilan & Indicateurs</div>
             </button>
             <button type="button" class="step-tab" data-step="3" onclick="goToStep(3)">
                 <div class="step-number">3</div>
-                <div class="step-label">Renseigner</div>
-            </button>
-            <button type="button" class="step-tab" data-step="4" onclick="goToStep(4)">
-                <div class="step-number">4</div>
-                <div class="step-label">Résultats</div>
-            </button>
-            <button type="button" class="step-tab" data-step="5" onclick="goToStep(5)">
-                <div class="step-number">5</div>
                 <div class="step-label">Simulation</div>
             </button>
         </nav>
 
         <!-- ────────────────────────────────────────────── -->
-        <!-- MODULE 1 : DÉCOUVRIR L'ESPACE DE SUIVI         -->
+        <!-- ARTICLE 1 : POURQUOI FAIRE VIVRE LE SUIVI ?    -->
         <!-- ────────────────────────────────────────────── -->
         <section class="module-card step-panel" id="panel-step-1" style="display: none;">
             <div class="module-header">
                 <div>
-                    <span class="module-tag">Module 1 / 4</span>
-                    <h2 class="module-title">Découvrir l'espace de suivi pédagogique</h2>
+                    <span class="module-tag">Guide 1 / 2</span>
+                    <h2 class="module-title">Pourquoi faire vivre l'espace de suivi ?</h2>
                 </div>
-                <span class="module-duration">⏱️ ~2 min</span>
+                <span class="module-duration">⏱️ ~2 min de lecture</span>
             </div>
 
-            <!-- YouTube Video Embed -->
-            <div id="video-alert-1" class="video-alert-banner"></div>
-            <div class="video-wrapper">
-                <!-- ID YouTube configurable (actuellement placeholder explicatif) -->
-                <iframe 
-                    id="yt-video-1" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
-                    title="Module 1 - Découvrir l'espace de suivi pédagogique" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
+            <p style="font-size: 0.96rem; color: #334155; line-height: 1.6; margin: 0 0 1.25rem;">
+                Sur <strong>Prof Chez Vous</strong>, chaque collaboration officielle dispose d'un espace de suivi privé partagé entre vous et le parent (accessible depuis la fiche d'engagement via <strong>« Accéder au suivi »</strong>). Il permet au parent de visualiser les progrès de son enfant et vous donne des repères concrets pour préparer les séances suivantes.
+            </p>
+
+            <!-- Maquette visuelle 1 : Aperçu de l'espace de suivi -->
+            <div style="background: #ffffff; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 1.25rem; margin-bottom: 1.35rem; box-shadow: 0 8px 20px rgba(15,23,42,0.05);">
+                <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #0284c7; margin-bottom: 0.6rem;">
+                    Aperçu côté parent & professeur
+                </div>
+                <div style="font-size: 1.05rem; font-weight: 800; color: #1e293b; margin-bottom: 0.75rem;">
+                    Niveau de maîtrise des notions travaillées
+                </div>
+                <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 0.5rem;">
+                    <span style="font-size: 1.9rem; font-weight: 900; color: #16a34a; line-height: 1;">67 %</span>
+                    <span style="font-size: 0.92rem; font-weight: 700; color: #64748b;">10 / 15 points</span>
+                </div>
+                <div style="height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-bottom: 0.85rem;">
+                    <div style="height: 100%; width: 67%; background: #16a34a; border-radius: 999px;"></div>
+                </div>
+                <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.75rem 0.9rem; margin-bottom: 0.9rem; font-size: 0.82rem; color: #334155; line-height: 1.45;">
+                    <div>Sur <strong>2 séances</strong> depuis le début de l’accompagnement, <strong>5 notions</strong> ont été évaluées (sur 3 points chacune).</div>
+                    <div style="margin-top: 0.35rem;">
+                        <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f59e0b; margin-right: 0.3rem;"></span>
+                        <strong style="color: #b45309;">Avec 67 % de maîtrise</strong>, la progression est encourageante, avec quelques notions encore en cours de consolidation.
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.5rem;">
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #16a34a; border-radius: 10px; padding: 0.55rem; text-align: center;">
+                        <div style="font-size: 1.05rem; font-weight: 900; color: #1e293b;">1</div>
+                        <div style="font-size: 0.72rem; font-weight: 600; color: #64748b;">Maîtrisée</div>
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #f59e0b; border-radius: 10px; padding: 0.55rem; text-align: center;">
+                        <div style="font-size: 1.05rem; font-weight: 900; color: #1e293b;">3</div>
+                        <div style="font-size: 0.72rem; font-weight: 600; color: #64748b;">En cours</div>
+                    </div>
+                    <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-top: 3px solid #ef4444; border-radius: 10px; padding: 0.55rem; text-align: center;">
+                        <div style="font-size: 1.05rem; font-weight: 900; color: #1e293b;">1</div>
+                        <div style="font-size: 0.72rem; font-weight: 600; color: #64748b;">À renforcer</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Règles de régularité & fiabilité -->
+            <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 14px; padding: 1rem 1.15rem; margin-bottom: 1.25rem;">
+                <div style="font-weight: 800; color: #92400e; font-size: 0.92rem; margin-bottom: 0.5rem;">
+                    ⏱️ 5 minutes après chaque séance = votre visibilité protégée
+                </div>
+                <p style="font-size: 0.86rem; color: #78350f; line-height: 1.5; margin: 0 0 0.65rem;">
+                    Chaque cours officiel doit laisser une trace dans le journal des séances. La plateforme compare les bilans attendus et ceux réellement renseignés :
+                </p>
+                <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+                    <span style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.35rem 0.7rem; border-radius: 8px; font-size: 0.8rem; font-weight: 800;">
+                        1 bilan manquant = -5 pts de fiabilité
+                    </span>
+                    <span style="background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 0.35rem 0.7rem; border-radius: 8px; font-size: 0.8rem; font-weight: 800;">
+                        2 bilans manquants = -10 pts
+                    </span>
+                </div>
             </div>
 
             <div class="takeaways-box">
-                <div class="takeaways-title">Ce qu'il faut retenir de cette vidéo</div>
+                <div class="takeaways-title">Deux exigences complémentaires</div>
                 <ul class="takeaways-list">
-                    <li><span class="bullet">✓</span> Accédez à votre espace depuis la fiche d'un engagement officiel via le bouton <strong>« Accéder au suivi »</strong>.</li>
-                    <li><span class="bullet">✓</span> L'espace regroupe trois repères clés : l'<strong>indicateur global</strong>, la <strong>répartition des notions</strong> et le <strong>journal des séances</strong>.</li>
-                    <li><span class="bullet">✓</span> Pour remplir pleinement son rôle, cet outil doit être utilisé avec précision et alimenté régulièrement.</li>
+                    <li><span class="bullet">1</span> <strong>Le badge « Formé au suivi pédagogique »</strong> : condition obligatoire pour que votre profil soit visible auprès des familles.</li>
+                    <li><span class="bullet">2</span> <strong>La régularité des bilans</strong> : maintient votre score de fiabilité élevé et votre bon classement sur la plateforme.</li>
                 </ul>
             </div>
 
             <div class="module-actions">
                 <button type="button" id="btn-next-1" class="btn-next" onclick="tryNextStep(1, 2)">
-                    J'ai compris, passer à l'étape 2
+                    J'ai compris, passer au guide 2
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
             </div>
         </section>
 
         <!-- ────────────────────────────────────────────── -->
-        <!-- MODULE 2 : POURQUOI LE SUIVI RÉGULIER ?        -->
+        <!-- ARTICLE 2 : RENSEIGNER UN BILAN & INDICATEURS  -->
         <!-- ────────────────────────────────────────────── -->
         <section class="module-card step-panel" id="panel-step-2" style="display: none;">
             <div class="module-header">
                 <div>
-                    <span class="module-tag">Module 2 / 4</span>
-                    <h2 class="module-title">Pourquoi le suivi régulier est-il essentiel ?</h2>
+                    <span class="module-tag">Guide 2 / 2</span>
+                    <h2 class="module-title">Remplir un bilan et lire les indicateurs</h2>
                 </div>
-                <span class="module-duration">⏱️ ~2 min 30</span>
+                <span class="module-duration">⏱️ ~2 min de lecture</span>
             </div>
 
-            <div id="video-alert-2" class="video-alert-banner"></div>
-            <div class="video-wrapper">
-                <iframe 
-                    id="yt-video-2" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
-                    title="Module 2 - Pourquoi le suivi régulier est-il essentiel ?" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
+            <p style="font-size: 0.96rem; color: #334155; line-height: 1.6; margin: 0 0 1.25rem;">
+                Dans le journal des séances, cliquez sur <strong>« Ajouter un bilan »</strong>. Chaque champ aide le parent à comprendre le travail accompli et vous sert de mémoire pédagogique :
+            </p>
+
+            <!-- Maquette visuelle 2 : Formulaire de bilan annoté -->
+            <div style="background: #f8fafc; border: 1.5px solid #e2e8f0; border-radius: 18px; padding: 1.15rem; margin-bottom: 1.35rem;">
+                <div style="font-size: 0.72rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; color: #0284c7; margin-bottom: 0.75rem;">
+                    Les 5 rubriques du formulaire « Ajouter un bilan »
+                </div>
+                <div style="display: grid; gap: 0.65rem;">
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem;">
+                        <strong style="font-size: 0.86rem; color: #0f172a;">📅 Date de la séance</strong>
+                        <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">Indiquez la date réelle à laquelle le cours a eu lieu.</div>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem;">
+                        <strong style="font-size: 0.86rem; color: #0f172a;">🎯 Objectifs de la séance</strong>
+                        <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">Ce que l'élève devait comprendre, apprendre ou savoir faire en fin de cours.</div>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem;">
+                        <strong style="font-size: 0.86rem; color: #0f172a;">📚 Notions travaillées (notées de 0 à 3)</strong>
+                        <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">Évaluez chaque notion séparément selon la grille ci-dessous.</div>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem;">
+                        <strong style="font-size: 0.86rem; color: #0f172a;">⚠️ Difficultés rencontrées</strong>
+                        <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">Décrivez les blocages observés, ou sélectionnez « Aucune difficulté particulière ».</div>
+                    </div>
+                    <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.7rem 0.9rem;">
+                        <strong style="font-size: 0.86rem; color: #0f172a;">🏠 Tâches à domicile</strong>
+                        <div style="font-size: 0.8rem; color: #64748b; margin-top: 2px;">Exercice ou révision courte que le parent peut suivre avant la prochaine séance.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Échelle de maîtrise 0 à 3 -->
+            <div style="margin-bottom: 1.35rem;">
+                <div style="font-size: 0.92rem; font-weight: 800; color: #1e293b; margin-bottom: 0.65rem;">
+                    Comment noter les notions sur l'échelle de 0 à 3 ?
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.6rem;">
+                    <div style="background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 0.75rem 0.9rem;">
+                        <div style="font-weight: 800; color: #991b1b; font-size: 0.85rem;">0 — Non assimilée</div>
+                        <div style="font-size: 0.8rem; color: #7f1d1d; margin-top: 2px;">La notion n'est pas encore comprise.</div>
+                    </div>
+                    <div style="background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 0.75rem 0.9rem;">
+                        <div style="font-weight: 800; color: #92400e; font-size: 0.85rem;">1 — En cours d'acquisition</div>
+                        <div style="font-size: 0.8rem; color: #78350f; margin-top: 2px;">L'élève a encore besoin d'être guidé.</div>
+                    </div>
+                    <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 0.75rem 0.9rem;">
+                        <div style="font-weight: 800; color: #1e40af; font-size: 0.85rem;">2 — Acquise avec aide</div>
+                        <div style="font-size: 0.8rem; color: #1e3a8a; margin-top: 2px;">En bonne voie, mais à consolider.</div>
+                    </div>
+                    <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 0.75rem 0.9rem;">
+                        <div style="font-weight: 800; color: #166534; font-size: 0.85rem;">3 — Parfaitement maîtrisée</div>
+                        <div style="font-size: 0.8rem; color: #14532d; margin-top: 2px;">Utilisable en totale autonomie.</div>
+                    </div>
+                </div>
+                <p style="font-size: 0.8rem; color: #64748b; font-style: italic; margin: 0.55rem 0 0;">
+                    Ce n'est pas une note scolaire : soyez sincère sur le niveau réel en fin de séance.
+                </p>
             </div>
 
             <div class="takeaways-box">
-                <div class="takeaways-title">Ce qu'il faut retenir de cette vidéo</div>
+                <div class="takeaways-title">Comment interpréter les résultats ?</div>
                 <ul class="takeaways-list">
-                    <li><span class="bullet">✓</span> Consacrez environ <strong>5 minutes après chaque séance</strong> pour renseigner le bilan dans le journal de suivi.</li>
-                    <li><span class="bullet">✓</span> <strong>Contrôle de régularité :</strong> chaque bilan manquant dans les délais entraîne une déduction de <strong>5 points</strong> sur votre score de fiabilité.</li>
-                    <li><span class="bullet">✓</span> <strong>Deux exigences complémentaires :</strong> le badge « Formé au suivi pédagogique » rend votre profil visible, et la régularité protège votre classement.</li>
+                    <li><span class="bullet">✓</span> Dès que vous cliquez sur <strong>« Enregistrer »</strong>, le parent reçoit une notification avec le bilan détaillé.</li>
+                    <li><span class="bullet">✓</span> <strong>Calcul de l'indicateur global :</strong> total des points obtenus ÷ total des points possibles (ex. : <strong>9 / 15 points = 60 %</strong>).</li>
+                    <li><span class="bullet">✓</span> Utilisez les notions <strong>À renforcer</strong> et <strong>En cours</strong> comme boussole pour cibler vos révisions à la séance suivante.</li>
                 </ul>
             </div>
 
             <div class="module-actions">
                 <button type="button" class="btn-prev" onclick="goToStep(1)">❮ Précédent</button>
                 <button type="button" id="btn-next-2" class="btn-next" onclick="tryNextStep(2, 3)">
-                    Passer à l'étape 3
+                    Passer à la simulation pratique ❯
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
             </div>
         </section>
 
         <!-- ────────────────────────────────────────────── -->
-        <!-- MODULE 3 : COMMENT RENSEIGNER UN BILAN ?       -->
+        <!-- ÉTAPE 3 : L'ATELIER PRATIQUE (SIMULATION)      -->
         <!-- ────────────────────────────────────────────── -->
         <section class="module-card step-panel" id="panel-step-3" style="display: none;">
-            <div class="module-header">
-                <div>
-                    <span class="module-tag">Module 3 / 4</span>
-                    <h2 class="module-title">Comment renseigner un bilan de séance ?</h2>
-                </div>
-                <span class="module-duration">⏱️ ~2 min</span>
-            </div>
-
-            <div id="video-alert-3" class="video-alert-banner"></div>
-            <div class="video-wrapper">
-                <iframe 
-                    id="yt-video-3" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
-                    title="Module 3 - Comment renseigner un bilan de séance ?" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-
-            <div class="takeaways-box">
-                <div class="takeaways-title">Grille officielle des 4 niveaux de maîtrise (0 à 3)</div>
-                <ul class="takeaways-list">
-                    <li><span class="bullet">0</span> <strong>Non assimilé</strong> : La notion n'est pas encore assimilée.</li>
-                    <li><span class="bullet">1</span> <strong>En cours d'acquisition</strong> : L'apprenant a encore besoin d'être guidé.</li>
-                    <li><span class="bullet">2</span> <strong>Acquis avec de l'aide</strong> : L'apprenant est en bonne voie, mais doit encore consolider ses acquis.</li>
-                    <li><span class="bullet">3</span> <strong>Parfaitement maîtrisé</strong> : L'apprenant est capable d'utiliser la notion de manière autonome.</li>
-                </ul>
-            </div>
-
-            <div class="module-actions">
-                <button type="button" class="btn-prev" onclick="goToStep(2)">❮ Précédent</button>
-                <button type="button" id="btn-next-3" class="btn-next" onclick="tryNextStep(3, 4)">
-                    Passer à l'étape 4
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- ────────────────────────────────────────────── -->
-        <!-- MODULE 4 : COMPRENDRE LES RÉSULTATS            -->
-        <!-- ────────────────────────────────────────────── -->
-        <section class="module-card step-panel" id="panel-step-4" style="display: none;">
-            <div class="module-header">
-                <div>
-                    <span class="module-tag">Module 4 / 4</span>
-                    <h2 class="module-title">Comprendre les résultats du suivi pédagogique</h2>
-                </div>
-                <span class="module-duration">⏱️ ~2 min</span>
-            </div>
-
-            <div id="video-alert-4" class="video-alert-banner"></div>
-            <div class="video-wrapper">
-                <iframe 
-                    id="yt-video-4" 
-                    src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0&enablejsapi=1" 
-                    title="Module 4 - Comprendre les résultats du suivi pédagogique" 
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                    allowfullscreen>
-                </iframe>
-            </div>
-
-            <div class="takeaways-box">
-                <div class="takeaways-title">Ce qu'il faut retenir de cette vidéo</div>
-                <ul class="takeaways-list">
-                    <li><span class="bullet">✓</span> À chaque bilan enregistré, le parent reçoit une <strong>notification automatique</strong> avec le détail de la séance.</li>
-                    <li><span class="bullet">✓</span> L'<strong>indicateur global</strong> reflète le ratio exact des points obtenus sur le total possible (ex. : 9 points sur 15 = <strong>60 %</strong>).</li>
-                    <li><span class="bullet">✓</span> La réussite de la simulation suivante débloque le badge <strong>« Formé au suivi pédagogique »</strong>, indispensable pour que votre profil soit proposé aux familles.</li>
-                </ul>
-            </div>
-
-            <div class="module-actions">
-                <button type="button" class="btn-prev" onclick="goToStep(3)">❮ Précédent</button>
-                <button type="button" id="btn-next-4" class="btn-next" onclick="tryNextStep(4, 5)">
-                    Accéder à l'Atelier Pratique Express ❯
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- ────────────────────────────────────────────── -->
-        <!-- MODULE 5 : L'ATELIER PRATIQUE (SIMULATION)      -->
-        <!-- ────────────────────────────────────────────── -->
-        <section class="module-card step-panel" id="panel-step-5" style="display: none;">
             <div class="module-header">
                 <div>
                     <span class="module-tag" style="background: #e0f2fe; color: #0284c7;">Étape Finale</span>
@@ -1387,126 +1392,20 @@
 
     </main>
 
-    <script src="https://www.youtube.com/iframe_api"></script>
     <script>
         const CSRF_TOKEN = '{{ csrf_token }}';
-        let currentStep = {{ etape_actuelle|default:1 }};
-        if (currentStep < 1 || currentStep > 5) currentStep = 1;
+        let currentStep = Math.min(Math.max(1, {{ etape_actuelle|default:1 }}), 3);
         let isCompleted = {% if terminee %}true{% else %}false{% endif %};
-        let unlockedUpToStep = isCompleted ? 5 : Math.max(1, currentStep);
+        let unlockedUpToStep = isCompleted ? 3 : Math.max(1, currentStep);
         let lastSubmittedData = null;
 
-        // Suivi de lecture vidéo YouTube (100% requis sans avance rapide)
-        const videoWatched = {
-            1: isCompleted || unlockedUpToStep > 1,
-            2: isCompleted || unlockedUpToStep > 2,
-            3: isCompleted || unlockedUpToStep > 3,
-            4: isCompleted || unlockedUpToStep > 4
-        };
-        const ytPlayers = {};
-        const maxWatchedTime = { 1: 0, 2: 0, 3: 0, 4: 0 };
-        let videoMonitorInterval = null;
-
-        window.onYouTubeIframeAPIReady = function() {
-            [1, 2, 3, 4].forEach(step => {
-                const el = document.getElementById(`yt-video-${step}`);
-                if (!el) return;
-                ytPlayers[step] = new YT.Player(`yt-video-${step}`, {
-                    events: {
-                        onStateChange: function(event) {
-                            handlePlayerStateChange(step, event);
-                        }
-                    }
-                });
-            });
-        };
-
-        function handlePlayerStateChange(step, event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-                startVideoMonitor(step);
-            } else if (event.data === YT.PlayerState.ENDED) {
-                const player = ytPlayers[step];
-                const duration = player && typeof player.getDuration === 'function' ? player.getDuration() : 0;
-                if (duration === 0 || maxWatchedTime[step] >= duration - 3) {
-                    markVideoCompleted(step);
-                } else {
-                    if (player && typeof player.seekTo === 'function') {
-                        player.seekTo(maxWatchedTime[step], true);
-                    }
-                    showVideoAlert(step, "⚠️ Avance rapide bloquée : 100 % de visionnage continu est requis pour valider ce module.");
-                }
-            }
-        }
-
-        function startVideoMonitor(activeStep) {
-            if (videoMonitorInterval) clearInterval(videoMonitorInterval);
-            videoMonitorInterval = setInterval(() => {
-                const player = ytPlayers[activeStep];
-                if (!player || typeof player.getPlayerState !== 'function') return;
-                if (player.getPlayerState() !== YT.PlayerState.PLAYING) return;
-
-                const currentTime = player.getCurrentTime();
-                const duration = player.getDuration();
-
-                // Détection d'avance rapide (> +2.5s au-delà du maximum réellement visionné)
-                if (!videoWatched[activeStep] && currentTime > maxWatchedTime[activeStep] + 2.5) {
-                    player.seekTo(maxWatchedTime[activeStep], true);
-                    showVideoAlert(activeStep, "⚠️ Avance rapide bloquée : 100 % de visionnage continu est requis pour valider ce module.");
-                    return;
-                }
-
-                if (currentTime > maxWatchedTime[activeStep]) {
-                    maxWatchedTime[activeStep] = currentTime;
-                }
-
-                if (duration > 0 && maxWatchedTime[activeStep] >= duration - 1.5) {
-                    markVideoCompleted(activeStep);
-                }
-            }, 500);
-        }
-
-        function markVideoCompleted(step) {
-            if (videoWatched[step]) return;
-            videoWatched[step] = true;
-            if (unlockedUpToStep < step + 1) {
-                unlockedUpToStep = step + 1;
-            }
-            hideVideoAlert(step);
-            updateLockUI();
-        }
-
-        function showVideoAlert(step, message) {
-            const alertEl = document.getElementById(`video-alert-${step}`);
-            if (!alertEl) return;
-            alertEl.textContent = message;
-            alertEl.style.display = 'flex';
-        }
-
-        function hideVideoAlert(step) {
-            const alertEl = document.getElementById(`video-alert-${step}`);
-            if (alertEl) alertEl.style.display = 'none';
-        }
-
         function updateLockUI() {
-            // Stepper tabs
             document.querySelectorAll('.step-tab').forEach(tab => {
                 const s = parseInt(tab.getAttribute('data-step'));
                 if (!isCompleted && s > unlockedUpToStep) {
                     tab.classList.add('step-locked');
                 } else {
                     tab.classList.remove('step-locked');
-                }
-            });
-
-            // Boutons Suivant des modules 1 à 4
-            [1, 2, 3, 4].forEach(step => {
-                const btn = document.getElementById(`btn-next-${step}`);
-                if (!btn) return;
-                const canAdvance = isCompleted || videoWatched[step] || unlockedUpToStep > step;
-                if (canAdvance) {
-                    btn.classList.remove('btn-locked');
-                } else {
-                    btn.classList.add('btn-locked');
                 }
             });
         }
@@ -1523,16 +1422,8 @@
 
         function goToStep(stepNumber, saveProgress = true) {
             if (!isCompleted && stepNumber > unlockedUpToStep) {
-                showVideoAlert(currentStep, "🔒 Visionnage complet (100 %) requis pour débloquer les étapes suivantes.");
                 return;
             }
-
-            // Mettre en pause les vidéos des autres étapes
-            [1, 2, 3, 4].forEach(s => {
-                if (s !== stepNumber && ytPlayers[s] && typeof ytPlayers[s].pauseVideo === 'function') {
-                    ytPlayers[s].pauseVideo();
-                }
-            });
 
             currentStep = stepNumber;
 
@@ -1568,13 +1459,6 @@
         }
 
         function tryNextStep(fromStep, toStep) {
-            const canAdvance = isCompleted || videoWatched[fromStep] || unlockedUpToStep > fromStep;
-            if (!canAdvance) {
-                showVideoAlert(fromStep, "🔒 Veuillez visionner cette capsule vidéo à 100 % pour débloquer l'étape suivante.");
-                const alertEl = document.getElementById(`video-alert-${fromStep}`);
-                if (alertEl) alertEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                return;
-            }
             if (unlockedUpToStep < toStep) {
                 unlockedUpToStep = toStep;
             }
@@ -1821,7 +1705,7 @@
             correctionBlock.scrollIntoView({ behavior: 'smooth', block: 'start' });
 
             // Enregistrer officiellement côté serveur avec vérification de la simulation
-            syncProgress(5, true, lastSubmittedData);
+            syncProgress(3, true, lastSubmittedData);
         }
 
         async function syncProgress(step, completed, simulationData = null) {
@@ -1841,7 +1725,7 @@
                 const data = await response.json();
                 if (data.terminee) {
                     isCompleted = true;
-                    unlockedUpToStep = 5;
+                    unlockedUpToStep = 3;
                     updateLockUI();
                     const navStatus = document.querySelector('.nav-status');
                     if (navStatus) {
