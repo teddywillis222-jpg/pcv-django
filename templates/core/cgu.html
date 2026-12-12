@@ -5,178 +5,201 @@
 
 {% block extra_css %}
 <style>
-    .legal-placeholder-container {
-        min-height: calc(80vh - 120px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 3.5rem 1.25rem;
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    }
-
-    .legal-placeholder-card {
-        background: #ffffff;
-        border-radius: 24px;
-        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.8);
-        max-width: 600px;
-        width: 100%;
-        padding: 3.5rem 2.5rem;
+    .cgu-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 3.5rem 1.5rem;
         text-align: center;
-        animation: fadeIn 0.4s ease-out;
     }
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .placeholder-icon {
-        width: 76px;
-        height: 76px;
-        border-radius: 22px;
-        background: #f0fdf4;
-        color: #16a34a;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 1.5rem auto;
-        border: 1px solid #dcfce7;
-    }
-
-    .placeholder-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.45rem 1.1rem;
-        border-radius: 9999px;
-        background: #fef3c7;
-        color: #92400e;
-        font-weight: 700;
-        font-size: 0.85rem;
-        letter-spacing: 0.025em;
-        margin-bottom: 1.5rem;
-    }
-
-    .placeholder-title {
-        font-size: 1.85rem;
-        font-weight: 800;
-        color: #0f172a;
-        margin-bottom: 0.85rem;
-        line-height: 1.25;
+    .cgu-hero h1 {
+        font-size: 2.1rem;
+        font-weight: 900;
+        margin: 0 0 0.75rem;
         letter-spacing: -0.02em;
+        line-height: 1.2;
     }
 
-    .placeholder-subtitle {
-        color: #475569;
-        font-size: 1.05rem;
-        line-height: 1.65;
-        margin-bottom: 2rem;
-    }
-
-    .placeholder-info-box {
-        background: #f8fafc;
-        border: 1px dashed #cbd5e1;
-        border-radius: 16px;
-        padding: 1.25rem;
-        color: #64748b;
-        font-size: 0.95rem;
-        margin-bottom: 2.25rem;
+    .cgu-hero p {
+        color: #cbd5e1;
+        font-size: 1rem;
+        max-width: 650px;
+        margin: 0 auto;
         line-height: 1.55;
     }
 
-    .btn-return {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.85rem 1.75rem;
-        border-radius: 14px;
-        background: #16a34a;
-        color: #ffffff;
+    .cgu-container {
+        max-width: 1100px;
+        margin: 2.5rem auto 4rem;
+        padding: 0 1.25rem;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .cgu-sidebar {
+        position: sticky;
+        top: 90px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 1.25rem;
+        box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .cgu-nav h3 {
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin: 0 0 0.85rem;
+    }
+
+    .cgu-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.35rem;
+    }
+
+    .cgu-nav a {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
         font-weight: 600;
+        color: #334155;
         text-decoration: none;
-        transition: all 0.2s ease;
-        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        transition: all 0.2s;
     }
 
-    .btn-return:hover {
-        background: #15803d;
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    .cgu-nav a:hover,
+    .cgu-nav a.active {
+        background: #f0fdf4;
+        color: #166534;
     }
 
-    @media (max-width: 640px) {
-        .legal-placeholder-card {
-            padding: 2.25rem 1.5rem;
+    .cgu-content {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 2.25rem 2.5rem;
+        box-shadow: 0 15px 35px -15px rgba(15, 23, 42, 0.06);
+    }
+
+    .cgu-section {
+        padding-bottom: 2rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #f1f5f9;
+        scroll-margin-top: 90px;
+    }
+
+    .cgu-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .cgu-section h2 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 1rem;
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .cgu-section h2 span {
+        color: var(--primary, #16a34a);
+    }
+
+    .cgu-section h3 {
+        font-size: 1.08rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin: 1.35rem 0 0.65rem;
+    }
+
+    .cgu-section h4 {
+        font-size: 0.98rem;
+        font-weight: 800;
+        color: #166534;
+        margin: 1rem 0 0.45rem;
+    }
+
+    .cgu-section p,
+    .cgu-section li {
+        font-size: 0.96rem;
+        line-height: 1.7;
+        color: #475569;
+    }
+
+    .cgu-section ul,
+    .cgu-section ol {
+        margin: 0.5rem 0 1rem;
+        padding-left: 1.35rem;
+    }
+
+    .cgu-section li {
+        margin-bottom: 0.5rem;
+    }
+
+    @media (max-width: 900px) {
+        .cgu-container {
+            grid-template-columns: 1fr;
+            margin: 1.25rem auto 3rem;
+            padding: 0 0.75rem;
+            gap: 1.25rem;
         }
-        .placeholder-title {
-            font-size: 1.45rem;
+
+        .cgu-sidebar {
+            position: static;
+        }
+
+        .cgu-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .cgu-content {
+            padding: 1.5rem 1.25rem;
+            border-radius: 16px;
+        }
+
+        .cgu-hero {
+            padding: 2.5rem 1rem;
+        }
+
+        .cgu-hero h1 {
+            font-size: 1.55rem;
         }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="legal-placeholder-container">
-    <div class="legal-placeholder-card">
-        <div class="placeholder-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-                <polyline points="10 9 9 9 8 9"></polyline>
-            </svg>
-        </div>
-
-        <div class="placeholder-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            Mise à jour en cours
-        </div>
-
-        <h1 class="placeholder-title">Conditions Générales d'Utilisation</h1>
-        
-        <p class="placeholder-subtitle">
-            Nos Conditions Générales d’Utilisation (CGU) sont en cours d'actualisation pour refléter les récentes évolutions de la plateforme et vous garantir une clarté absolue.
-        </p>
-
-        <div class="placeholder-info-box">
-            Ce document sera de nouveau disponible très prochainement sur cette page. Pour toute question immédiate, notre équipe reste à votre écoute au <strong>+229 01 47 52 88 39</strong>.
-        </div>
-
-        <div>
-            <a href="{% url 'home' %}" class="btn-return">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                Retour à l'accueil
-            </a>
-        </div>
-    </div>
-</div>
-
-{% comment %}
-=== ANCIEN CONTENU CGU EN ATTENTE DE NOUVELLE VERSION ===
 <section class="cgu-hero">
-    <h1>CONDITIONS GÉNÉRALES D'UTILISATION (CGU) – PROF CHEZ VOUS</h1>
+    <h1>Conditions Générales d'Utilisation (CGU)</h1>
+    <p>Règles encadrant l'utilisation de la plateforme Prof Chez Vous par les parents, apprenants et professeurs.</p>
 </section>
 
 <div class="cgu-container">
     <aside class="cgu-sidebar">
-        <nav class="cgu-nav">
+        <nav class="cgu-nav" aria-label="Sommaire des CGU">
             <h3>Sommaire</h3>
             <ul>
                 <li><a href="#dispositions" class="active">I. Dispositions Générales</a></li>
-                <li><a href="#acces">II. Accès et Statut</a></li>
-                <li><a href="#fonctionnement">III. Fonctionnement et Frais</a></li>
-                <li><a href="#suivi">IV. Suivi Pédagogique</a></li>
-                <li><a href="#messagerie">V. Messagerie et Contournement</a></li>
-                <li><a href="#paiement">VI. Paiement des Cours</a></li>
-                <li><a href="#responsabilite">VII. Responsabilité</a></li>
+                <li><a href="#acces">II. Accès, Statut & Formation</a></li>
+                <li><a href="#fonctionnement">III. Essais, Formules & Suivi</a></li>
+                <li><a href="#suivi">IV. Suivi Pédagogique & Fiabilité</a></li>
+                <li><a href="#contournement">V. Outils Officiels & Non-Contournement</a></li>
+                <li><a href="#paiement">VI. Rémunération des Cours</a></li>
+                <li><a href="#responsabilite">VII. Responsabilité & Droit</a></li>
             </ul>
         </nav>
     </aside>
@@ -185,148 +208,106 @@
         <section id="dispositions" class="cgu-section">
             <h2><span>I.</span> Dispositions Générales et Objet</h2>
             <ul>
-                <li><strong>Objet :</strong> Les présentes CGU régissent l'accès et l'utilisation de l'application Prof
-                    Chez Vous (la "Plateforme"), plateforme d'intermédiation numérique destinée à la mise en relation
-                    entre les Professeurs fiables et les Utilisateurs (parents/apprenants) recherchant un soutien
-                    scolaire à Cotonou et Calavi.</li>
-                <li><strong>Définitions Clés :</strong>
-                <li><strong>Pofesseur Vérifié :</strong> Tout utilisateur ayant validé le processus de vérification
-                    rigoureux de la Plateforme (diplômes, identité, compétences).</li>
-                <li><strong>Service d'Intermédiation :</strong> Le service de mise en relation fourni par la Plateforme,
-                    incluant la consultation des profils vérifiés, la planification de la séance d'essai physique et
-                    l'accès aux outils de suivi pédagogique.</li>
-                <li><strong>Acceptation :</strong> L'accès et l'utilisation de la Plateforme impliquent l'acceptation
-                    pleine et entière des présentes CGU par l'Utilisateur.</li>
+                <li><strong>Objet :</strong> Les présentes Conditions Générales d’Utilisation (CGU) régissent l’accès et l’utilisation de la plateforme <strong>Prof Chez Vous</strong> (la « Plateforme »), service d’intermédiation numérique destiné à la mise en relation entre des Professeurs vérifiés et des Utilisateurs (parents ou apprenants) recherchant un accompagnement scolaire à Cotonou et Abomey-Calavi (en présentiel ou en ligne).</li>
+                <li><strong>Définitions clés :</strong>
+                    <ul>
+                        <li><strong>Professeur Vérifié :</strong> Tout enseignant ayant validé le processus de vérification documentaire et pédagogique de la Plateforme (diplômes, identité, compétences) et obtenu le badge obligatoire <em>« Formé au suivi pédagogique »</em>.</li>
+                        <li><strong>Service d’Intermédiation :</strong> L’ensemble des services fournis par la Plateforme, incluant la consultation des profils vérifiés, la planification d’une séance d’essai, la messagerie interne et l’accès à l’espace de suivi pédagogique.</li>
+                    </ul>
+                </li>
+                <li><strong>Acceptation :</strong> L’accès et l’utilisation de la Plateforme impliquent l’acceptation pleine et entière des présentes CGU par l’Utilisateur.</li>
             </ul>
-            <p>Le traitement des données personnelles est régi par notre Politique de Confidentialité, accessible à tout
-                moment sur la plateforme.</p>
+            <p>Le traitement des données personnelles est régi par notre <a href="{% url 'politique_confidentialite' %}" style="color: #16a34a; font-weight: 700; text-decoration: none;">Politique de Confidentialité</a>, accessible à tout moment sur la Plateforme.</p>
         </section>
 
         <section id="acces" class="cgu-section">
-            <h2><span>II.</span> Accès, Inscription et Statut du Professeur</h2>
+            <h2><span>II.</span> Accès, Inscription, Statut et Certification du Professeur</h2>
             <ol>
-                <li><strong>Conditions d'Accès et Inscription :</strong> L'accès à la Plateforme est réservé aux
-                    personnes physiques majeures (18 ans ou plus) capables de contracter légalement. L'inscription de
-                    tout Utilisateur (parent/apprenant) s'effectue via la création d'un compte simple sur la Plateforme.
-                    L'Utilisateur s'engage à fournir des informations exactes et sincères lors de l'ouverture de son
-                    compte.</li>
-                <li><strong>Statut du Professeur :</strong> Le Professeur vérifié agit en tant que travailleur
-                    indépendant et entrepreneur. Prof Chez Vous n'est ni l'employeur ni l'agence du Professeur vérifié.
-                    Il n'existe aucun lien de subordination entre la Plateforme et le Professeur.</li>
-                <li><strong>Processus de Certification :</strong> Le statut de Professeur Vérifié est conditionné par la
-                    réussite du processus de sélection de la Plateforme. La Plateforme se réserve le droit de retirer le
-                    sceau de fiabilité à tout moment en cas de manquement aux CGU ou aux standards de qualité. Toute
-                    falsification de documents entraîne l’exclusion définitive immédiate.</li>
+                <li><strong>Conditions d’Accès et Inscription :</strong> L’accès à la Plateforme est réservé aux personnes physiques majeures (18 ans ou plus) capables de contracter légalement. L’inscription de tout Utilisateur (parent ou apprenant) s’effectue via la création d’un compte personnel avec des informations exactes et sincères.</li>
+                <li><strong>Statut du Professeur :</strong> Le Professeur Vérifié agit en qualité de travailleur indépendant. Prof Chez Vous n’est ni l’employeur ni l’agence du Professeur ; il n’existe aucun lien de subordination entre la Plateforme et le Professeur.</li>
+                <li><strong>Processus de Vérification et Formation Obligatoire au Suivi Pédagogique :</strong>
+                    <ul>
+                        <li>L’accès aux familles est conditionné par la réussite du processus de vérification de la Plateforme. Toute falsification de documents entraîne l’exclusion définitive immédiate.</li>
+                        <li><strong>Formation préalable obligatoire :</strong> Prof Chez Vous place son espace de suivi pédagogique au cœur de sa proposition de valeur et de son fonctionnement. À ce titre, tout professeur ayant obtenu un avis favorable à l’issue de sa vérification doit impérativement suivre une <strong>mini-formation (5 à 7 minutes de lecture) suivie d’une activité de simulation pratique</strong> afin d’obtenir le badge <strong>« Formé au suivi pédagogique »</strong>.</li>
+                        <li><strong>Condition de visibilité :</strong> L’obtention de ce badge est indispensable avant la publication du profil du professeur et sa découverte par les familles. La Plateforme se réserve le droit de retirer le sceau de fiabilité ou de suspendre un profil à tout moment en cas de manquement aux présentes CGU ou aux standards de qualité.</li>
+                    </ul>
+                </li>
             </ol>
         </section>
 
         <section id="fonctionnement" class="cgu-section">
-            <h2><span>III.</span> Fonctionnement du Service, Essais et Formules Tarifaires</h2>
-            <p>La mise en relation sur Prof Chez Vous repose sur un principe fondamental : <strong>la confiance par le
-                    terrain</strong>. Toute première collaboration débute obligatoirement par une séance d'essai
-                physique.</p>
+            <h2><span>III.</span> Fonctionnement du Service, Essais et Formules d’Accès</h2>
+            <p>La mise en relation sur Prof Chez Vous repose sur <strong>la confiance par l’expérience</strong> : toute première collaboration débute par une séance d’essai (en présentiel ou en ligne selon le mode choisi).</p>
 
-            <h3>1. La Séance d’Essai Physique Gratuite (Règles de base)</h3>
+            <h3>1. La Séance d’Essai (Objectif et Protection des Enseignants)</h3>
             <ul>
-                <li><strong>Durée et Objectif :</strong> La séance d’essai est calibrée pour une durée stricte de
-                    <strong>45 minutes</strong>. Elle est gratuite et permet au parent, à l'apprenant et au professeur
-                    d'évaluer mutuellement leur compatibilité pédagogique et humaine sur le terrain.
-                </li>
-                <li><strong>Indépendance des Parties :</strong> Au cours de cet essai, les deux parties se découvrent et
-                    échangent librement. La Plateforme fournit l'infrastructure de planification mais n'intervient pas
-                    dans les discussions directes lors de la rencontre.</li>
-                <li><strong>Protection des Enseignants (Système de "Strikes") :</strong> Le temps et le déplacement des
-                    professeurs sont précieux. Tout Utilisateur qui planifie un essai s'engage à être présent. Si un
-                    professeur signale qu'un parent est absent ou injoignable lors du rendez-vous sans motif valable ou
-                    sans annulation préalable, le compte de l'Utilisateur reçoit un <strong>"Strike"
-                        (avertissement)</strong>. Au bout de deux (2) Strikes, le compte de l'Utilisateur est
-                    <strong>banni définitivement</strong> de la Plateforme.
-                </li>
+                <li><strong>Objectif de l’essai :</strong> La séance d’essai est gratuite et permet au parent, à l’apprenant et au professeur de faire connaissance, d’évaluer mutuellement leur compatibilité pédagogique et humaine, et de poser les bases d’un éventuel accompagnement.</li>
+                <li><strong>Indépendance des Parties :</strong> Lors de cette rencontre, les parties échangent librement. La Plateforme assure la mise en relation et le cadre de planification mais n’intervient pas dans le déroulement direct de la séance.</li>
+                <li><strong>Protection des Enseignants (Système d’avertissements) :</strong> Le temps et le déplacement des professeurs sont précieux. Tout Utilisateur qui programme un essai s’engage à honorer le rendez-vous ou à prévenir en cas d’empêchement. Si un professeur signale qu’un parent ou apprenant est absent ou injoignable lors du rendez-vous sans motif valable ni annulation préalable, le compte de l’Utilisateur reçoit un <strong>avertissement</strong>. Au bout de <strong>deux (2) avertissements</strong>, le compte de l’Utilisateur est <strong>banni définitivement</strong> de la Plateforme.</li>
             </ul>
 
-            <h3>2. Les Formules d’Accès (Standard vs Access+)</h3>
-            <p>L'accès au catalogue des professeurs certifiés est libre. Les droits de programmation des essais sont
-                définis selon la formule de l'Utilisateur :</p>
+            <h3>2. Les Formules d’Accès (Plan Découverte vs Pass Access+)</h3>
+            <p>L’accès au catalogue des professeurs vérifiés est libre. Les services disponibles dépendent de la formule de l’Utilisateur :</p>
 
-            <h4>2.1 Formule STANDARD (Gratuite par défaut)</h4>
+            <h4>2.1 Plan Découverte (Gratuit — 0 FCFA / mois, actif dès l’inscription)</h4>
             <ul>
-                <li>Consultation libre des profils de professeurs certifiés.</li>
-                <li>Possibilité de programmer des séances d'essai de 45 minutes pour valider la compatibilité avec les enseignants.</li>
-                <li>En cas de validation mutuelle après l'essai, accès de base pour formaliser la collaboration.</li>
+                <li>Accès complet au catalogue des professeurs vérifiés à Cotonou et Abomey-Calavi.</li>
+                <li><strong>1 premier essai offert</strong> pour évaluer un professeur avec votre enfant (ou pour vous-même).</li>
+                <li>Utilisation de la <strong>messagerie texte standard</strong> pour poser le cadre et échanger l’essentiel.</li>
             </ul>
 
-            <h4>2.2 Pass ACCESS+ (2 500 F CFA / mois)</h4>
+            <h4>2.2 Pass Access+ (Abonnement mensuel — 2 500 FCFA / mois)</h4>
             <ul>
-                <li>Espace de suivi pédagogique complet (comptes-rendus détaillés des séances, suivi des notions travaillées et points à consolider).</li>
-                <li>Messagerie multimédia avancée sans restriction (envoi et réception de photos de devoirs, documents et notes vocales).</li>
-                <li>0 % de commission prélevée sur les heures de cours versées directement au professeur.</li>
+                <li><strong>Espace de suivi pédagogique complet :</strong> comptes-rendus détaillés, notions travaillées et suivi en temps réel du niveau de maîtrise des notions travaillées.</li>
+                <li><strong>Messagerie multimédia avancée :</strong> envoi illimité de photos/fichiers et de notes vocales pour une communication plus fluide.</li>
+                <li><strong>0 % de commission</strong> sur les heures de cours versées directement au professeur.</li>
+                <li><strong>Modalités de paiement et de gestion :</strong> Le Pass Access+ est payable par <strong>Mobile Money (MTN, Moov, Celtiis)</strong> sans carte bancaire et est <strong>résiliable à tout moment</strong>. S’il est souscrit avant toute collaboration officielle, sa période de validité démarre automatiquement lors de la prochaine collaboration officialisée ; une alerte est envoyée avant expiration pour le renouvellement.</li>
             </ul>
 
-            <h3>3. Messagerie et Activation des Outils de Suivi</h3>
-            <p>L’accès à la messagerie sécurisée interne, au partage des détails de l'accord et au <strong>Journal de
-                    Séance</strong> est débloqué et activé dès que l'Utilisateur et le Professeur renseignent et
-                valident les informations clés de leur accord sur la Plateforme à la suite de l'essai physique.</p>
+            <h3>3. Messagerie et Activation de l’Espace de Suivi Pédagogique</h3>
+            <ul>
+                <li><strong>Messagerie :</strong> Dès que le professeur confirme la demande d’essai d’un parent ou apprenant, la <strong>messagerie de base</strong> est directement accessible afin de permettre aux parties d’échanger et de s’entendre sur la localisation exacte ainsi que les détails pratiques. Ses fonctionnalités sont enrichies selon la formule souscrite par le parent (texte standard ou multimédia avancé avec Access+).</li>
+                <li><strong>Espace de suivi pédagogique :</strong> L’espace de suivi est un espace exclusif qui n’est débloqué qu’après <strong>officialisation de la collaboration et souscription au Pass Access+</strong>. Ce déblocage ouvre l’accès au professeur pour renseigner les séances effectuées et permet à Prof Chez Vous de fournir en temps réel les niveaux de maîtrise ainsi que les difficultés de l’apprenant.</li>
+            </ul>
 
-            <h3>4. Politique d'Absence de Remboursement</h3>
-            <p>L'abonnement au Plan Access+ (5 000 F CFA / mois) est un paiement pour l'accès aux services supérieurs de
-                la Plateforme. Il est strictement non remboursable, indépendamment du nombre d'essais validés ou des
-                conclusions d'accords finaux avec les professeurs.</p>
+            <h3>4. Politique d’Absence de Remboursement</h3>
+            <p>L’abonnement au <strong>Pass Access+ (2 500 FCFA / mois)</strong> constitue un paiement pour l’accès aux services supérieurs de la Plateforme. Il est strictement non remboursable, indépendamment du nombre de séances réalisées ou de l’issue des collaborations avec les professeurs.</p>
         </section>
 
         <section id="suivi" class="cgu-section">
-            <h2><span>IV.</span> Obligations et Transparence du Suivi Pédagogique</h2>
+            <h2><span>IV.</span> Obligations, Transparence du Suivi Pédagogique et Fiabilité</h2>
             <ul>
-                <li><strong>Journal de Séance (Obligation du Professeur) :</strong> Une fois l'engagement validé après
-                    l'essai, le Professeur Vérifié s'engage à utiliser l'outil intégré pour documenter chaque session
-                    effectuée (contenu, durée, observations).</li>
-                <li><strong>Droit de Consultation :</strong> L'Utilisateur dispose d'un accès transparent à ce Journal
-                    de Séance pour suivre en temps réel l'évolution de l'apprenant.</li>
-                <li><strong>Notation et Évaluation :</strong> L'Utilisateur s'engage à évaluer objectivement le
-                    Professeur sur la Plateforme à la fin de leur cycle de collaboration pour maintenir la qualité
-                    globale du réseau.</li>
+                <li><strong>Compte-rendu de séance (Obligation du Professeur) :</strong> Après chaque cours réalisé dans le cadre d’une collaboration officielle, le Professeur Vérifié s’engage à renseigner un <strong>compte-rendu détaillé</strong> dans l’espace de suivi (date réelle de la séance, objectifs, notions abordées et leur niveau de maîtrise, difficultés observées et tâches à domicile).</li>
+                <li><strong>Condition d’accessibilité et officialisation :</strong> Bien que ce suivi régulier soit une obligation pour le professeur, <strong>l’espace de suivi n’est déverrouillé et accessible au professeur que si le parent (ou l’apprenant) est abonné au Pass Access+</strong> — ce qui implique l’officialisation préalable de la collaboration sur la Plateforme (avec la date de début, la fréquence des cours, etc., connues par cette dernière pour mieux encadrer l’accompagnement).</li>
+                <li><strong>Score de fiabilité du professeur :</strong> Le respect de cette obligation est suivi par la Plateforme. Tout bilan manquant dans les délais prévus entraîne une <strong>déduction de points sur le score de fiabilité</strong> du professeur, ce qui peut impacter son positionnement et sa visibilité dans le catalogue.</li>
+                <li><strong>Droit de consultation et partage des bilans :</strong> L’Utilisateur abonné dispose d’un accès transparent et en temps réel aux bilans de séance. Il peut également partager ponctuellement un bilan par e-mail à un tiers (co-parent, proche, tuteur) via un lien sécurisé valable 30 jours (limité à 10 partages par séance), sous sa propre responsabilité vis-à-vis du destinataire.</li>
+                <li><strong>Clôture, annulation et évaluation :</strong> Chaque partie peut initier la clôture ou l’annulation officielle d’une collaboration depuis son tableau de bord. L’Utilisateur est invité à évaluer objectivement le Professeur afin de maintenir la qualité globale du réseau.</li>
             </ul>
         </section>
 
-        <section id="messagerie" class="cgu-section">
+        <section id="contournement" class="cgu-section">
             <h2><span>V.</span> Utilisation des Outils Officiels et Non-Contournement</h2>
             <ul>
-                <li><strong>Traçabilité Initiale :</strong> La planification de la première rencontre doit
-                    impérativement transiter par le bouton officiel <strong>"Programmer mon essai"</strong> de la
-                    Plateforme.</li>
-                <li><strong>Interdiction de Contournement Précoce :</strong> L'échange de coordonnées personnelles ou
-                    l'organisation d'essais physiques en dehors du protocole de l'application lors de la phase de prise
-                    de contact est strictement interdit. Cela nuit à la sécurité des utilisateurs, aux statistiques de
-                    performance des enseignants, et annule la protection anti-fraude par Strikes de la Plateforme.</li>
+                <li><strong>Interdiction de contournement et d’échange de coordonnées :</strong> L’échange de coordonnées personnelles (numéros de téléphone, liens externes ou moyens de contact direct) via les champs libres ou la messagerie dans le but d’organiser des séances en dehors du protocole de Prof Chez Vous est strictement interdit.</li>
+                <li><strong>Conséquences :</strong> Tout contournement nuit à la sécurité des utilisateurs, fausse les indicateurs de fiabilité des professeurs, annule la protection anti-absence par avertissements ainsi que l’accès au suivi pédagogique encadré, et peut entraîner la suspension définitive du compte.</li>
             </ul>
         </section>
 
         <section id="paiement" class="cgu-section">
             <h2><span>VI.</span> Conditions Financières et Paiement des Cours</h2>
             <ul>
-                <li><strong>Liberté Tarifaire :</strong> Le Professeur Vérifié est entièrement libre de déterminer ses
-                    propres tarifs horaires ou mensuels lors des discussions consécutives à l'essai physique.</li>
-                <li><strong>Exclusion de Responsabilité Financière :</strong> <strong>Prof Chez Vous ne collecte pas et
-                        ne gère pas le paiement des cours de soutien scolaire.</strong> Le règlement des cours
-                    s'effectue directement de l'Utilisateur au Professeur, selon les modalités (espèces, Mobile Money,
-                    etc.) qu'ils ont mutuellement arrêtées. La Plateforme décline toute responsabilité en cas de litige
-                    financier, de retard de paiement ou de non-exécution des prestations financières entre les parties.
-                </li>
+                <li><strong>Liberté tarifaire :</strong> Le Professeur Vérifié est entièrement libre de déterminer ses propres tarifs horaires ou mensuels avec le parent ou l’apprenant lors des échanges consécutifs à l’essai.</li>
+                <li><strong>Exclusion de responsabilité financière sur les cours :</strong> <strong>Prof Chez Vous ne collecte pas et ne gère pas le paiement des cours de soutien scolaire.</strong> Le règlement des cours s’effectue directement de l’Utilisateur au Professeur, selon les modalités (espèces, Mobile Money, etc.) qu’ils ont mutuellement arrêtées, indépendamment du Pass Access+. La Plateforme décline toute responsabilité en cas de litige financier, de retard de paiement ou de non-exécution des prestations financières entre les parties.</li>
             </ul>
         </section>
 
         <section id="responsabilite" class="cgu-section">
             <h2><span>VII.</span> Responsabilité et Droit Applicable</h2>
             <ol>
-                <li><strong>Limitation de Responsabilité :</strong> La responsabilité de Prof Chez Vous est strictement
-                    limitée à son rôle d'infrastructure numérique de mise en relation et de suivi. La Plateforme ne
-                    saurait être tenue responsable des incidents, de la qualité finale de l'enseignement ou des
-                    désaccords survenant lors ou en dehors des séances d'essai et des cours réguliers.</li>
-                <li><strong>Droit Applicable :</strong> Les présentes CGU sont régies par le droit en vigueur en
-                    République du Bénin. Tout litige non résolu à l'amiable sera porté devant les juridictions
-                    compétentes du Bénin.</li>
+                <li><strong>Limitation de responsabilité :</strong> La responsabilité de Prof Chez Vous est strictement limitée à son rôle d’infrastructure numérique de mise en relation et de suivi. La Plateforme ne saurait être tenue responsable des incidents, de la qualité finale de l’enseignement ou des désaccords survenant lors ou en dehors des séances d’essai et des cours réguliers.</li>
+                <li><strong>Droit applicable :</strong> Les présentes CGU sont régies par le droit en vigueur en <strong>République du Bénin</strong>. Tout litige non résolu à l’amiable sera porté devant les juridictions compétentes du Bénin.</li>
             </ol>
         </section>
     </main>
 </div>
-{% endcomment %}
 {% endblock %}
