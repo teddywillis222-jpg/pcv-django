@@ -5,240 +5,315 @@
 
 {% block extra_css %}
 <style>
-    .legal-placeholder-container {
-        min-height: calc(80vh - 120px);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 3.5rem 1.25rem;
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-    }
-
-    .legal-placeholder-card {
-        background: #ffffff;
-        border-radius: 24px;
-        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.06), 0 0 0 1px rgba(226, 232, 240, 0.8);
-        max-width: 600px;
-        width: 100%;
-        padding: 3.5rem 2.5rem;
+    .legal-hero {
+        background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        color: #ffffff;
+        padding: 3.5rem 1.5rem;
         text-align: center;
-        animation: fadeIn 0.4s ease-out;
     }
 
-    @keyframes fadeIn {
-        from { opacity: 0; transform: translateY(12px); }
-        to { opacity: 1; transform: translateY(0); }
-    }
-
-    .placeholder-icon {
-        width: 76px;
-        height: 76px;
-        border-radius: 22px;
-        background: #eff6ff;
-        color: #2563eb;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin: 0 auto 1.5rem auto;
-        border: 1px solid #dbeafe;
-    }
-
-    .placeholder-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.45rem 1.1rem;
-        border-radius: 9999px;
-        background: #fef3c7;
-        color: #92400e;
-        font-weight: 700;
-        font-size: 0.85rem;
-        letter-spacing: 0.025em;
-        margin-bottom: 1.5rem;
-    }
-
-    .placeholder-title {
-        font-size: 1.85rem;
-        font-weight: 800;
-        color: #0f172a;
-        margin-bottom: 0.85rem;
-        line-height: 1.25;
+    .legal-hero h1 {
+        font-size: 2.1rem;
+        font-weight: 900;
+        margin: 0 0 0.75rem;
         letter-spacing: -0.02em;
+        line-height: 1.2;
     }
 
-    .placeholder-subtitle {
-        color: #475569;
-        font-size: 1.05rem;
-        line-height: 1.65;
-        margin-bottom: 2rem;
-    }
-
-    .placeholder-info-box {
-        background: #f8fafc;
-        border: 1px dashed #cbd5e1;
-        border-radius: 16px;
-        padding: 1.25rem;
-        color: #64748b;
-        font-size: 0.95rem;
-        margin-bottom: 2.25rem;
+    .legal-hero p {
+        color: #cbd5e1;
+        font-size: 1rem;
+        max-width: 650px;
+        margin: 0 auto;
         line-height: 1.55;
     }
 
-    .btn-return {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        padding: 0.85rem 1.75rem;
-        border-radius: 14px;
-        background: #16a34a;
-        color: #ffffff;
+    .legal-container {
+        max-width: 1100px;
+        margin: 2.5rem auto 4rem;
+        padding: 0 1.25rem;
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+
+    .legal-sidebar {
+        position: sticky;
+        top: 90px;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 18px;
+        padding: 1.25rem;
+        box-shadow: 0 10px 25px -12px rgba(15, 23, 42, 0.08);
+    }
+
+    .legal-nav h3 {
+        font-size: 0.85rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        margin: 0 0 0.85rem;
+    }
+
+    .legal-nav ul {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 0.35rem;
+    }
+
+    .legal-nav a {
+        display: block;
+        padding: 0.5rem 0.75rem;
+        border-radius: 10px;
+        font-size: 0.88rem;
         font-weight: 600;
+        color: #334155;
         text-decoration: none;
-        transition: all 0.2s ease;
-        box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+        transition: all 0.2s;
     }
 
-    .btn-return:hover {
-        background: #15803d;
-        color: #ffffff;
-        transform: translateY(-2px);
-        box-shadow: 0 6px 16px rgba(22, 163, 74, 0.35);
+    .legal-nav a:hover,
+    .legal-nav a.active {
+        background: #eff6ff;
+        color: #1d4ed8;
     }
 
-    @media (max-width: 640px) {
-        .legal-placeholder-card {
-            padding: 2.25rem 1.5rem;
+    .legal-content {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 22px;
+        padding: 2.25rem 2.5rem;
+        box-shadow: 0 15px 35px -15px rgba(15, 23, 42, 0.06);
+    }
+
+    .legal-section {
+        padding-bottom: 2rem;
+        margin-bottom: 2rem;
+        border-bottom: 1px solid #f1f5f9;
+        scroll-margin-top: 90px;
+    }
+
+    .legal-section:last-child {
+        border-bottom: none;
+        margin-bottom: 0;
+        padding-bottom: 0;
+    }
+
+    .legal-section h2 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #0f172a;
+        margin: 0 0 1rem;
+        display: flex;
+        align-items: baseline;
+        gap: 0.5rem;
+    }
+
+    .legal-section h2 span {
+        color: #2563eb;
+    }
+
+    .legal-section h3 {
+        font-size: 1.05rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin: 1.25rem 0 0.55rem;
+    }
+
+    .legal-section p,
+    .legal-section li {
+        font-size: 0.96rem;
+        line-height: 1.7;
+        color: #475569;
+    }
+
+    .legal-section ul,
+    .legal-section ol {
+        margin: 0.5rem 0 1rem;
+        padding-left: 1.35rem;
+    }
+
+    .legal-section li {
+        margin-bottom: 0.5rem;
+    }
+
+    .contact-card {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-left: 4px solid #2563eb;
+        border-radius: 14px;
+        padding: 1rem 1.25rem;
+        margin-top: 1rem;
+    }
+
+    .contact-card p {
+        margin: 0;
+        color: #334155;
+    }
+
+    @media (max-width: 900px) {
+        .legal-container {
+            grid-template-columns: 1fr;
+            margin: 1.25rem auto 3rem;
+            padding: 0 0.75rem;
+            gap: 1.25rem;
         }
-        .placeholder-title {
-            font-size: 1.45rem;
+
+        .legal-sidebar {
+            position: static;
+        }
+
+        .legal-nav ul {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+        }
+
+        .legal-content {
+            padding: 1.5rem 1.25rem;
+            border-radius: 16px;
+        }
+
+        .legal-hero {
+            padding: 2.5rem 1rem;
+        }
+
+        .legal-hero h1 {
+            font-size: 1.55rem;
         }
     }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="legal-placeholder-container">
-    <div class="legal-placeholder-card">
-        <div class="placeholder-icon">
-            <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-            </svg>
-        </div>
+<section class="legal-hero">
+    <h1>Politique de Confidentialité</h1>
+    <p>Dernière mise à jour : 12 Décembre 2026 — Comment Prof Chez Vous collecte, utilise et protège vos données personnelles.</p>
+</section>
 
-        <div class="placeholder-badge">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"></circle>
-                <polyline points="12 6 12 12 16 14"></polyline>
-            </svg>
-            Mise à jour en cours
-        </div>
+<div class="legal-container">
+    <aside class="legal-sidebar">
+        <nav class="legal-nav" aria-label="Sommaire de la Politique de Confidentialité">
+            <h3>Sommaire</h3>
+            <ul>
+                <li><a href="#collecte" class="active">1. Données collectées</a></li>
+                <li><a href="#finalites">2. Finalités d'utilisation</a></li>
+                <li><a href="#partage">3. Partage des données</a></li>
+                <li><a href="#conservation">4. Conservation</a></li>
+                <li><a href="#securite">5. Sécurité</a></li>
+                <li><a href="#droits">6. Vos droits</a></li>
+                <li><a href="#evolution">7. Évolution</a></li>
+            </ul>
+        </nav>
+    </aside>
 
-        <h1 class="placeholder-title">Politique de Confidentialité</h1>
-        
-        <p class="placeholder-subtitle">
-            Notre Politique de Confidentialité et de Protection des Données est actuellement en cours de révision afin de vous garantir les plus hauts standards de sécurité, de confidentialité et de conformité.
+    <main class="legal-content">
+        <p style="font-size: 0.98rem; line-height: 1.7; color: #334155; margin-top: 0; margin-bottom: 1.75rem;">
+            La présente politique de confidentialité décrit la manière dont <strong>Prof Chez Vous</strong> collecte, utilise, conserve et protège les données personnelles de ses utilisateurs (professeurs, parents, apprenants et destinataires de bilans partagés). En utilisant la plateforme, vous acceptez les pratiques décrites ci-dessous.
         </p>
 
-        <div class="placeholder-info-box">
-            La nouvelle version sera disponible et consultable très prochainement sur cette page. Pour toute question relative à la gestion de vos données personnelles, vous pouvez joindre notre équipe au <strong>+229 01 47 52 88 39</strong>.
-        </div>
+        <section id="collecte" class="legal-section">
+            <h2><span>1.</span> Données collectées</h2>
+            <p>Nous collectons uniquement les informations nécessaires au bon fonctionnement du service et à la qualité de l’accompagnement pédagogique :</p>
 
-        <div>
-            <a href="{% url 'home' %}" class="btn-return">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <line x1="19" y1="12" x2="5" y2="12"></line>
-                    <polyline points="12 19 5 12 12 5"></polyline>
-                </svg>
-                Retour à l'accueil
-            </a>
-        </div>
-    </div>
+            <h3>Professeurs</h3>
+            <ul>
+                <li><strong>Identité et contact :</strong> nom, prénom, adresse e-mail, numéro de téléphone / WhatsApp, ville et quartier.</li>
+                <li><strong>Profil pédagogique et vérification :</strong> matières enseignées, classes couvertes, présentation, expérience, diplômes, justificatifs d’identité et de compétences, photo de profil et vidéo de présentation.</li>
+                <li><strong>Certification et fiabilité :</strong> progression dans la formation au suivi pédagogique, résultats de la simulation, obtention du badge <em>« Formé au suivi pédagogique »</em>, score de fiabilité et évaluations reçues.</li>
+            </ul>
+
+            <h3>Parents</h3>
+            <ul>
+                <li><strong>Identité et contact :</strong> nom, prénom, adresse e-mail, numéro de téléphone / WhatsApp, ville et quartier, profession (facultative) et besoins scolaires exprimés.</li>
+            </ul>
+
+            <h3>Enfants (rattachés à un compte parent)</h3>
+            <ul>
+                <li><strong>Informations scolaires et personnelles :</strong> prénom, date de naissance, localisation, classe, difficultés principales et objectifs pédagogiques renseignés par le parent.</li>
+            </ul>
+
+            <h3>Apprenants (inscrits directement)</h3>
+            <ul>
+                <li><strong>Informations scolaires et personnelles :</strong> nom complet, adresse e-mail, téléphone, localisation, classe, difficultés principales et objectifs pédagogiques.</li>
+            </ul>
+
+            <h3>Suivi pédagogique, messagerie et partages</h3>
+            <ul>
+                <li><strong>Essais et collaborations :</strong> matière, classe, mode de cours (en présentiel ou en ligne), date/heure, fréquence et statut.</li>
+                <li><strong>Bilans de séance :</strong> date du cours, objectifs, notions travaillées et niveaux de maîtrise (0 à 3), difficultés rencontrées et tâches à domicile.</li>
+                <li><strong>Messagerie :</strong> messages texte ainsi que photos, documents et notes vocales échangés (notamment via le Pass Access+).</li>
+                <li><strong>Partage de bilans :</strong> adresse e-mail du destinataire choisi par le parent ou l’apprenant, commentaire éventuel, jeton sécurisé, date d’expiration (30 jours) et nombre/date de consultations.</li>
+            </ul>
+
+            <h3>Données de paiement (Pass Access+)</h3>
+            <p>Les paiements d’abonnement sont traités via <strong>SebPay (Mobile Money : MTN, Moov, Celtiis)</strong> sans carte bancaire. Nous conservons uniquement les métadonnées de transaction (montant, référence, statut, dates de validité), et <strong>jamais</strong> vos codes PIN ou identifiants financiers sensibles. <em>(La rémunération des cours est réglée directement entre les parties hors plateforme.)</em></p>
+
+            <h3>Données techniques et stockage local</h3>
+            <p>Adresse IP, journaux de connexion et de sécurité, cookies de session, ainsi que stockage local navigateur (<code>localStorage</code> et cache technique Service Worker pour les ressources statiques et le raccourci d’accès rapide à la messagerie).</p>
+        </section>
+
+        <section id="finalites" class="legal-section">
+            <h2><span>2.</span> Finalités de l’utilisation des données</h2>
+            <p>Vos données sont utilisées exclusivement pour :</p>
+            <ol>
+                <li><strong>Mettre en relation</strong> les parents/apprenants et les professeurs vérifiés, et gérer les séances d’essai et collaborations officielles.</li>
+                <li><strong>Faire fonctionner la messagerie et l’espace de suivi pédagogique</strong> (calcul en temps réel du niveau de maîtrise, historique des séances, partage ponctuel de bilans).</li>
+                <li><strong>Envoyer les notifications et rappels nécessaires au service</strong> par e-mail (via <strong>Brevo</strong>) et par <strong>WhatsApp</strong> : confirmations d’essai, nouveaux bilans de séance, partages de bilans, alertes d’expiration du Pass Access+, et relances liées aux profils incomplets ou à la régularité du suivi.</li>
+                <li><strong>Sécuriser la plateforme et prévenir les contournements</strong> (filtrage automatique des numéros de téléphone dans certains champs libres, gestion des avertissements d’absence).</li>
+                <li><strong>Améliorer l’expérience utilisateur</strong> et assurer le respect de nos <a href="{% url 'cgu' %}" style="color: #2563eb; font-weight: 700; text-decoration: none;">Conditions Générales d’Utilisation (CGU)</a>.</li>
+            </ol>
+        </section>
+
+        <section id="partage" class="legal-section">
+            <h2><span>3.</span> Partage et destinataires des données</h2>
+            <p>Vos données personnelles ne sont <strong>jamais vendues ni cédées</strong> à des tiers à des fins commerciales. Elles peuvent être transmises uniquement dans les cas suivants :</p>
+            <ul>
+                <li><strong>Entre utilisateurs concernés :</strong> lors d’une demande d’essai ou d’une collaboration, le parent/apprenant et le professeur accèdent aux informations nécessaires à l’organisation des cours et au suivi pédagogique.</li>
+                <li><strong>Partage ponctuel d’un bilan par le parent/apprenant :</strong> lorsqu’un utilisateur partage un bilan de séance par e-mail, le destinataire désigné reçoit un lien sécurisé en lecture seule (valable 30 jours) donnant accès au détail de cette séance et au commentaire éventuel.</li>
+                <li><strong>Prestataires techniques strictement nécessaires :</strong> <strong>SebPay</strong> (traitement des paiements Mobile Money), <strong>Brevo</strong> (acheminement des e-mails transactionnels), prestataire de notifications WhatsApp et hébergeur de la plateforme, dans la limite de leurs attributions techniques.</li>
+                <li><strong>Obligations légales :</strong> sur réquisition des autorités judiciaires ou administratives compétentes conformément à la loi.</li>
+            </ul>
+        </section>
+
+        <section id="conservation" class="legal-section">
+            <h2><span>4.</span> Conservation des données</h2>
+            <ul>
+                <li><strong>Comptes actifs :</strong> vos données sont conservées tant que votre compte reste actif.</li>
+                <li><strong>Suppression de compte :</strong> en cas de demande de suppression, nous supprimons ou anonymisons vos données personnelles dans un délai maximum de <strong>90 jours</strong>, sauf obligation légale de conservation. <em>(En attendant l’option de suppression autonome dans l’application, la demande s’effectue auprès de notre équipe.)</em></li>
+                <li><strong>Liens de partage de bilans :</strong> chaque lien de partage expire automatiquement après <strong>30 jours</strong>.</li>
+            </ul>
+        </section>
+
+        <section id="securite" class="legal-section">
+            <h2><span>5.</span> Sécurité des données</h2>
+            <p>Nous mettons en œuvre des mesures techniques et organisationnelles adaptées pour protéger vos données contre tout accès non autorisé, perte ou divulgation (chiffrement des échanges HTTPS, contrôle d’accès par rôle, jetons aléatoires pour les bilans partagés, cloisonnement des espaces privés).</p>
+            <p>Toutefois, aucun système n’étant totalement invulnérable, vous demeurez responsable de la confidentialité de vos identifiants de connexion.</p>
+        </section>
+
+        <section id="droits" class="legal-section">
+            <h2><span>6.</span> Vos droits</h2>
+            <p>Conformément à la réglementation applicable, vous disposez des droits suivants sur vos données :</p>
+            <ul>
+                <li><strong>Accès</strong> à vos données personnelles ;</li>
+                <li><strong>Rectification</strong> ou mise à jour de vos informations (directement depuis votre profil ou sur demande) ;</li>
+                <li><strong>Suppression</strong> de votre compte et des données associées ;</li>
+                <li><strong>Limitation ou opposition</strong> à certains traitements ;</li>
+                <li><strong>Portabilité</strong> de vos données dans un format structuré.</li>
+            </ul>
+            <div class="contact-card">
+                <p>Pour exercer ces droits, contactez notre équipe au <strong>+229 01 47 52 88 39</strong>. Nous nous engageons à vous répondre dans un délai maximum de <strong>30 jours</strong>.</p>
+            </div>
+        </section>
+
+        <section id="evolution" class="legal-section">
+            <h2><span>7.</span> Évolution de la politique</h2>
+            <p>Cette politique de confidentialité peut être mise à jour pour refléter les évolutions légales, techniques ou fonctionnelles de Prof Chez Vous. En cas de modification substantielle (par exemple concernant les types de données collectées, leur utilisation ou leur partage), les utilisateurs seront informés avant l’entrée en vigueur des changements.</p>
+        </section>
+    </main>
 </div>
-
-{% comment %}
-=== ANCIEN CONTENU POLITIQUE DE CONFIDENTIALITÉ EN ATTENTE DE NOUVELLE VERSION ===
-<div class="legal-wrapper">
-    <header class="legal-header">
-        <h1>Politique de Confidentialité</h1>
-        <p>Dernière mise à jour : 20 Avril 2026</p>
-    </header>
-
-    <div class="legal-content">
-        <p>La présente politique de confidentialité décrit la manière dont <strong>Prof Chez Vous</strong> collecte, utilise, conserve et protège les données personnelles de ses utilisateurs (professeurs, parents, apprenants). En utilisant l’application, vous acceptez les termes de cette politique.</p>
-
-        <h2>1. Collecte des données</h2>
-        <p>Lors de l’utilisation de notre plateforme, nous collectons uniquement les informations nécessaires pour assurer le bon fonctionnement du service et répondre aux besoins éducatifs des différents profils d’utilisateurs :</p>
-        
-        <h3>Professeurs</h3>
-        <ul>
-            <li><strong>Informations personnelles :</strong> nom, prénom, adresse e‑mail, numéro de téléphone, ville/quartier.</li>
-            <li><strong>Informations professionnelles et académiques :</strong> matières enseignées, classes concernées, description, expérience, diplômes, certifications et preuves associées.</li>
-        </ul>
-
-        <h3>Parents</h3>
-        <ul>
-            <li><strong>Informations personnelles :</strong> nom, prénom, adresse e‑mail, numéro de téléphone, ville/quartier.</li>
-            <li><strong>Informations complémentaires :</strong> profession, besoins scolaires exprimés pour leurs enfants.</li>
-        </ul>
-
-        <h3>Enfants des parents</h3>
-        <ul>
-            <li><strong>Informations scolaires et personnelles :</strong> prénom, date de naissance, localisation, classe, niveau scolaire, niveau actuel perçu, objectif éducatif.</li>
-        </ul>
-
-        <h3>Apprenants (inscrits directement)</h3>
-        <ul>
-            <li><strong>Informations scolaires et personnelles :</strong> nom complet, localisation, classe, niveau scolaire, niveau de compétence, objectif éducatif, besoin prioritaire. (similaire aux enfants des parents, mais sans la date de naissance)</li>
-        </ul>
-
-        <h3>Données financières</h3>
-        <p>Lorsqu’un paiement est effectué via la plateforme (par exemple à travers FedaPay), nous collectons les informations liées à la transaction : montant, référence, statut.</p>
-        <p>Les données sensibles (numéro de carte, compte mobile money) sont traitées directement par <strong>FedaPay</strong> et ne sont jamais stockées sur nos serveurs.</p>
-
-        <h3>Données techniques</h3>
-        <p>Adresse IP, identifiants de connexion, données de navigation nécessaires au bon fonctionnement de l’application.</p>
-
-        <h2>2. Finalités de la collecte</h2>
-        <p>Les données sont utilisées uniquement pour :</p>
-        <ul>
-            <li>Mettre en relation les parents et les professeurs.</li>
-            <li>Faciliter la communication via les fonctionnalités intégrées (ex. engagement, messagerie).</li>
-            <li>Améliorer le fonctionnement de l’application et l’expérience utilisateur.</li>
-            <li>Assurer le respect de nos Conditions Générales d’Utilisation (CGU).</li>
-        </ul>
-
-        <h2>3. Partage des données</h2>
-        <p>Les données personnelles ne sont jamais vendues ni cédées à des tiers. Elles sont partagées uniquement dans le cadre de la mise en relation entre les utilisateurs concernés (par exemple, lorsqu’un parent envoie une demande à un professeur, ce dernier reçoit les informations nécessaires pour répondre).</p>
-        <p>Dans le cas des paiements effectués via la plateforme, certaines données financières liées à la transaction (montant, référence, statut) sont partagées avec notre prestataire de paiement <strong>FedaPay</strong>, uniquement afin d’assurer l’exécution et la traçabilité des opérations. Les données sensibles (numéro de carte, compte mobile money) sont traitées directement par FedaPay et ne sont jamais stockées sur nos serveurs.</p>
-        <p>Enfin, nous pouvons être amenés à divulguer certaines informations si la loi l’exige, notamment auprès des autorités judiciaires ou administratives.</p>
-
-        <h2>4. Conservation des données</h2>
-        <p>Les données sont conservées tant que le compte utilisateur est actif. En cas de suppression de compte, nous supprimons ou anonymisons vos données dans un délai raisonnable (maximum 90 jours), sauf obligation légale de conservation.</p>
-        <p>Actuellement, l’option de suppression automatique n’est pas disponible dans l’application. Toutefois, si vous souhaitez que votre compte soit supprimé, vous pouvez en faire la demande et nous procéderons manuellement à la suppression de vos données conformément à cette politique.</p>
-
-        <h2>5. Sécurité des données</h2>
-        <p>Nous mettons en place des mesures techniques et organisationnelles pour protéger vos données contre l’accès non autorisé, la perte ou la divulgation.</p>
-        <p>Toutefois, aucun système n’étant totalement sécurisé, l’utilisateur reste responsable de la confidentialité de ses identifiants et de l’accès à son compte.</p>
-
-        <h2>6. Vos droits</h2>
-        <p>Conformément à la réglementation applicable, vous disposez des droits suivants :</p>
-        <ul>
-            <li>Accéder à vos données personnelles.</li>
-            <li>Rectifier ou mettre à jour vos informations.</li>
-            <li>Supprimer votre compte et vos données associées.</li>
-            <li>Limiter ou vous opposer à certains traitements.</li>
-            <li>Demander la portabilité de vos données, c’est‑à‑dire recevoir vos informations dans un format structuré pour les transmettre à un autre service.</li>
-        </ul>
-
-        <div class="contact-card">
-            <p>Pour exercer ces droits, vous pouvez nous contacter au <strong>+229 01 47 52 88 39</strong>. Nous nous engageons à répondre à vos demandes dans un délai raisonnable (maximum 30 jours).</p>
-        </div>
-
-        <h2>7. Évolution de la politique</h2>
-        <p>Cette politique de confidentialité peut être mise à jour afin de suivre les évolutions légales, techniques ou fonctionnelles de la plateforme.</p>
-        <p>En cas de modification importante (par exemple concernant les types de données collectées, leur utilisation ou leur partage), les utilisateurs seront informés de manière claire avant l’entrée en vigueur des changements.</p>
-        <p>Nous encourageons chaque utilisateur à consulter régulièrement cette politique afin de rester informé de la manière dont ses données personnelles sont protégées et utilisées.</p>
-    </div>
-</div>
-{% endcomment %}
 {% endblock %}
