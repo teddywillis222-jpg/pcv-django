@@ -260,10 +260,24 @@
                             </div>
                         {% endif %}
                     </div>
+                    {% if teacher.formation_suivi_terminee %}
+                    <!-- Badge Formé au suivi pédagogique -->
+                    <div title="Formé au suivi pédagogique" style="position: absolute; bottom: -2px; right: -2px; width: 26px; height: 26px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: white; box-shadow: 0 2px 6px rgba(0,0,0,0.22);">
+                        <svg width="24" height="24" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="24" cy="24" r="22" fill="#047857" stroke="#10b981" stroke-width="2"/>
+                            <circle cx="24" cy="24" r="18" fill="#065f46" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="2 2"/>
+                            <path d="M24 13L35 18.5L24 24L13 18.5L24 13Z" fill="#f8fafc"/>
+                            <path d="M17 21V27C17 29.5 20.134 31.5 24 31.5C27.866 31.5 31 29.5 31 27V21" stroke="#f8fafc" stroke-width="1.5" stroke-linecap="round"/>
+                            <circle cx="34" cy="34" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="1.5"/>
+                            <path d="M31.5 34L33.2 35.7L36.8 32.2" stroke="#ffffff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    {% else %}
                     <!-- Badge vérifié -->
                     <div title="Professeur vérifié" style="position: absolute; bottom: 0; right: 0; background: #10b981; color: white; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 2.5px solid white; box-shadow: 0 2px 5px rgba(0,0,0,0.2);">
                         <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                     </div>
+                    {% endif %}
                 </div>
                 <div class="dash-title">
                     <h1>Bonjour, {{ teacher.prenom|default:request.user.first_name }} !</h1>
