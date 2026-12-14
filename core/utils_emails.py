@@ -145,6 +145,8 @@ def send_teacher_approved_email(user, teacher_profile):
     name = f"{teacher_profile.prenom} {teacher_profile.nom}".strip() or user.first_name or user.username
     formation_url = get_full_url(reverse("prof_formation_suivi"))
     dashboard_url = get_full_url(reverse("prof_dashboard"))
+    cgu_url = get_full_url(reverse("cgu"))
+    privacy_url = get_full_url(reverse("politique_confidentialite"))
 
     sujet = "Dossier approuvé ! Une dernière étape avant la publication de votre profil"
     message = f"""Bonjour {name},
@@ -155,15 +157,15 @@ Cette validation confirme que votre profil satisfait aux exigences administrativ
 
 UNE DERNIÈRE ÉTAPE AVANT LA PUBLICATION DE VOTRE PROFIL : OBTENEZ LE BADGE « FORMÉ AU SUIVI PÉDAGOGIQUE »
 
-Prof Chez Vous accorde une place centrale au suivi pédagogique afin de garantir aux familles un accompagnement structuré et une visibilité régulière sur les progrès de leur enfant.
+Prof Chez Vous accorde une place centrale au suivi pédagogique afin de garantir aux familles un accompagnement structuré et une visibilité régulière sur le niveau de maîtrise de leur enfant.
 
 Pour maintenir ce niveau d'exigence, chaque enseignant présenté aux familles doit maîtriser notre espace de suivi pédagogique. L'obtention du badge « Formé au suivi pédagogique » est donc désormais une condition obligatoire pour la publication et la visibilité de votre profil sur la plateforme.
 
-Comment obtenir votre badge ? (~10 minutes)
+Comment obtenir votre badge ? (~5 minutes)
 
 Nous avons conçu un parcours court et pratique pour vous familiariser avec cet outil :
 
-- 4 capsules vidéo courtes : pour découvrir l'espace de suivi, comprendre son fonctionnement et apprendre à renseigner correctement vos bilans de séance.
+- 2 courts guides illustrés : pour découvrir l'espace de suivi, comprendre son fonctionnement et apprendre à renseigner correctement vos bilans de séance.
 - 1 simulation pratique : pour mettre vos acquis en application à partir d'une situation pédagogique concrète.
 - Votre badge officiel : dès la réussite de la simulation, vous obtenez le badge « Formé au suivi pédagogique ».
 
@@ -178,6 +180,8 @@ Franchissez cette dernière étape dès maintenant pour finaliser votre intégra
 
 Vous pouvez également accéder à tout moment à votre espace personnel :
 {dashboard_url}
+
+Nos Conditions Générales d'Utilisation ({cgu_url}) et notre Politique de Confidentialité ({privacy_url}) sont consultables à tout moment.
 
 Toute l'équipe vous souhaite une excellente intégration au sein de Prof Chez Vous et compte sur votre engagement pour offrir aux familles un suivi pédagogique de qualité.
 
@@ -982,6 +986,8 @@ def send_nouvelle_condition_visibilite_email(teacher_profile, date_limite):
         teacher_profile.user.first_name if teacher_profile.user else ""
     ) or "Professeur"
     formation_url = get_full_url(reverse("prof_formation_suivi"))
+    cgu_url = get_full_url(reverse("cgu"))
+    privacy_url = get_full_url(reverse("politique_confidentialite"))
 
     sujet = "[Important] Nouvelle condition de visibilité pour votre profil Prof Chez Vous"
     message = f"""Bonjour {name},
@@ -994,7 +1000,7 @@ Désormais, l'obtention du badge « Formé au suivi pédagogique » devient obli
 
 Cette mesure répond à un objectif précis : nous assurer que chaque professeur présenté sur Prof Chez Vous maîtrise l'utilisation de notre espace de suivi pédagogique et peut renseigner correctement les bilans de séance.
 
-Pour obtenir ce badge, il vous suffit de suivre les 4 courtes capsules vidéo mises à disposition (~10 minutes au total), puis de réussir une simulation pratique permettant de vérifier vos acquis.
+Pour obtenir ce badge, il vous suffit de consulter les 2 courts guides illustrés mis à disposition (~5 minutes de lecture au total), puis de réussir une simulation pratique permettant de vérifier vos acquis.
 
 Qu'est-ce que cela implique pour vous ?
 
@@ -1010,6 +1016,8 @@ Cette démarche participe à la construction d'une plateforme plus fiable, dans 
 
 👉 Accéder à ma formation et obtenir mon badge :
 {formation_url}
+
+À noter : nos Conditions Générales d'Utilisation ({cgu_url}) et notre Politique de Confidentialité ({privacy_url}) ont également été mises à jour pour refléter ces évolutions.
 
 Nous vous remercions pour votre engagement et votre contribution à l'évolution de Prof Chez Vous.
 
