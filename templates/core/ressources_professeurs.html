@@ -28,6 +28,37 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .step-badge-num {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-family: 'Outfit', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            border: 1.5px solid #bbf7d0;
+        }
+
+        .reassure-note {
+            margin-top: 1.25rem;
+            background: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            border-radius: var(--radius-md);
+            padding: 1rem 1.15rem;
+            font-size: 0.9rem;
+            color: #166534;
+            line-height: 1.5;
+        }
+
         body {
             font-family: 'Raleway', sans-serif;
             background-color: var(--bg-body);
@@ -435,12 +466,71 @@
             <a href="{% url 'signup' %}" class="btn-primary btn-inscription-meta" style="background-color: var(--primary); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);">
                 Créer mon profil gratuitement
             </a>
-            <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1.25rem;">
+            <p style="font-size: 0.95rem; color: var(--text-muted); margin-top: 1.25rem; margin-bottom: 0.9rem;">
                 Déjà inscrit ? <a href="{% url 'login' %}" style="color: var(--primary); text-decoration: underline; font-weight: 700;">Se connecter</a>
             </p>
+            <a href="#section-etudiant" style="display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; font-weight: 700; color: #0284c7; text-decoration: none; background: #ffffff; padding: 0.45rem 0.95rem; border-radius: 9999px; border: 1px solid #bae6fd; box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);">
+                Vous êtes étudiant ? ↓
+            </a>
         </header>
 
-        <!-- 2. SECTION AVANTAGES -->
+        <!-- 2. SECTION COMMENT DEVENIR VISIBLE -->
+        <section class="section" style="background: var(--bg-surface); border-bottom: 1px solid var(--border-color);">
+            <h2 class="section-title">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Comment devenir visible auprès des familles ?
+            </h2>
+
+            <div class="doc-list">
+                <div class="doc-card" style="background: #f8fafc;">
+                    <div class="doc-header">
+                        <div class="step-badge-num">1</div>
+                        <div class="doc-content">
+                            <h3>Créez votre profil</h3>
+                            <p>Renseignez vos matières, vos classes, votre zone géographique (ou cours en ligne), votre présentation et vos tarifs.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-card" style="background: #f8fafc;">
+                    <div class="doc-header">
+                        <div class="step-badge-num">2</div>
+                        <div class="doc-content">
+                            <h3>Envoyez vos justificatifs</h3>
+                            <p>Déposez votre pièce d’identité et vos diplômes ou attestations pour la vérification de votre dossier par notre équipe.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-card" style="background: #f8fafc;">
+                    <div class="doc-header">
+                        <div class="step-badge-num">3</div>
+                        <div class="doc-content">
+                            <h3>Décrochez le badge « Formé au suivi pédagogique »</h3>
+                            <p>Suivez la mini-formation express (~5 min : 2 guides illustrés + 1 simulation pratique), obligatoire avant la publication de votre profil.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="doc-card" style="background: #f8fafc;">
+                    <div class="doc-header">
+                        <div class="step-badge-num">4</div>
+                        <div class="doc-content">
+                            <h3>Apparaissez dans les recherches</h3>
+                            <p>Votre profil est publié auprès des familles et prêt à recevoir des demandes d’essai.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reassure-note">
+                💡 <strong>Pas de pression pour démarrer :</strong> l’inscription est gratuite, votre profil est modifiable à tout moment et vos documents peuvent être ajoutés plus tard.
+            </div>
+        </section>
+
+        <!-- 3. SECTION AVANTAGES -->
         <section class="section">
             <h2 class="section-title">
                 <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -510,7 +600,23 @@
             </div>
         </section>
 
-        <!-- 3. SECTION RESSOURCES -->
+        <!-- 4. SECTION EXPRESS ÉTUDIANTS -->
+        <section id="section-etudiant" class="section" style="background: #f0f9ff; border-top: 1px solid #bae6fd; border-bottom: 1px solid #bae6fd;">
+            <h2 class="section-title" style="color: #0369a1;">
+                <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="color: #0284c7;">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                </svg>
+                Vous êtes étudiant ?
+            </h2>
+            <div class="doc-card" style="border-color: #bae6fd;">
+                <p style="font-size: 0.95rem; color: #334155; line-height: 1.65;">
+                    Les étudiants peuvent également rejoindre Prof Chez Vous. Les modalités spécifiques de vérification pour les profils étudiants seront détaillées ici très prochainement.
+                </p>
+            </div>
+        </section>
+
+        <!-- 5. SECTION RESSOURCES -->
         <section class="section" style="background: #eff6ff; border-top: 1px solid #bfdbfe; border-bottom: 1px solid #bfdbfe;">
             <div style="text-align: center;">
                 <h2 class="section-title" style="justify-content: center; color: #1e3a8a;">
