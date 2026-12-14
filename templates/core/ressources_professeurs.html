@@ -459,8 +459,8 @@
             </script>
             <div style="text-align: left; max-width: 350px; margin: 0 auto 2rem; color: var(--text-main); font-weight: 600; font-size: 1.05rem;">
                 <div style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem;"><span style="color: white; background: var(--primary); border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;">✓</span> Inscription gratuite</div>
-                <div style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem;"><span style="color: white; background: var(--primary); border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;">✓</span> Profil modifiable à tout moment</div>
-                <div style="display: flex; align-items: center; gap: 0.75rem;"><span style="color: white; background: var(--primary); border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;">✓</span> Documents ajoutables plus tard</div>
+                <div style="margin-bottom: 0.75rem; display: flex; align-items: center; gap: 0.75rem;"><span style="color: white; background: var(--primary); border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;">✓</span> 0 % de commission sur vos cours</div>
+                <div style="display: flex; align-items: center; gap: 0.75rem;"><span style="color: white; background: var(--primary); border-radius: 50%; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0;">✓</span> Liberté tarifaire totale</div>
             </div>
 
             <a href="{% url 'signup' %}" class="btn-primary btn-inscription-meta" style="background-color: var(--primary); box-shadow: 0 4px 12px rgba(22, 163, 74, 0.3);">
@@ -609,10 +609,35 @@
                 </svg>
                 Vous êtes étudiant ?
             </h2>
-            <div class="doc-card" style="border-color: #bae6fd;">
-                <p style="font-size: 0.95rem; color: #334155; line-height: 1.65;">
-                    Les étudiants peuvent également rejoindre Prof Chez Vous. Les modalités spécifiques de vérification pour les profils étudiants seront détaillées ici très prochainement.
-                </p>
+            <p style="font-size: 0.95rem; color: #334155; line-height: 1.6; margin-bottom: 1.25rem;">
+                Les étudiants peuvent également rejoindre <strong>Prof Chez Vous</strong>, avec des modalités de vérification adaptées à leur parcours :
+            </p>
+
+            <div class="doc-list">
+                <div class="doc-card" style="border-color: #bae6fd;">
+                    <div class="doc-content">
+                        <h3 style="color: #0369a1; margin-bottom: 0.45rem;">Option 1 : Relevé de notes au BAC (recommandé)</h3>
+                        <p style="color: #334155; font-size: 0.92rem; line-height: 1.55;">
+                            Ce document nous permet d’évaluer votre maîtrise dans la ou les matières que vous proposez.<br>
+                            <strong>Condition :</strong> vous devez justifier d’une note d’au moins <strong>14/20 au BAC</strong> dans chaque matière que vous souhaitez enseigner sur Prof Chez Vous.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="doc-card" style="border-color: #bae6fd;">
+                    <div class="doc-content">
+                        <h3 style="color: #0369a1; margin-bottom: 0.45rem;">Option 2 : Relevés universitaires (1re, 2e ou 3e année)</h3>
+                        <p style="color: #334155; font-size: 0.92rem; line-height: 1.55;">
+                            Vous pouvez également justifier vos compétences grâce à vos relevés de notes de l’université (L1, L2 ou L3).<br>
+                            <strong>Condition :</strong> votre filière doit correspondre directement à la matière proposée (ex. : filière mathématiques pour enseigner les mathématiques, et ainsi de suite pour PCT, SVT, Anglais, etc.).
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div style="margin-top: 1.25rem; background: #ffffff; border: 1px solid #7dd3fc; border-left: 4px solid #0284c7; border-radius: var(--radius-md); padding: 1rem 1.15rem; font-size: 0.9rem; color: #0c4a6e; line-height: 1.55;">
+                <strong>Niveaux autorisés :</strong> avec un relevé de notes du BAC ou un relevé universitaire de <strong>L1, L2 ou L3</strong>, vous êtes autorisé à prendre en charge des élèves <strong>jusqu’en classe de Seconde</strong>.<br>
+                <strong>Dispense :</strong> une <strong>Licence</strong> ou une <strong>attestation de travail</strong> délivrée dans la matière vous dispense de cette limite.
             </div>
         </section>
 
