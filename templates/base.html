@@ -1410,21 +1410,22 @@
             
             <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: #475569;">
                 Déjà un compte ? 
-                <a id="authModalLoginLink" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" style="color: var(--primary, #16a34a); font-weight: 600; text-decoration: none;">Se connecter</a>
+                <a id="authModalLoginLink" href="{% url 'login' %}{% if '/login/' not in request.path and '/signup/' not in request.path %}?next={{ request.get_full_path|urlencode }}{% endif %}" style="color: var(--primary, #16a34a); font-weight: 600; text-decoration: none;">Se connecter</a>
             </p>
         </div>
     </div>
     
     <script>
         function showAuthModal(redirectUrl = null) {
-            const targetUrl = redirectUrl || (window.location.pathname + window.location.search);
+            let targetUrl = redirectUrl || (window.location.pathname + window.location.search);
+            const isAuthLoop = targetUrl.startsWith('/login') || targetUrl.startsWith('/signup') || targetUrl.includes('next=');
             const nextInput = document.getElementById('authModalNextInput');
             if (nextInput) {
-                nextInput.value = targetUrl;
+                nextInput.value = isAuthLoop ? '' : targetUrl;
             }
             const loginLink = document.getElementById('authModalLoginLink');
             if (loginLink) {
-                loginLink.href = "{% url 'login' %}?next=" + encodeURIComponent(targetUrl);
+                loginLink.href = isAuthLoop ? "{% url 'login' %}" : ("{% url 'login' %}?next=" + encodeURIComponent(targetUrl));
             }
 
             const modal = document.getElementById('authExhortationModal');

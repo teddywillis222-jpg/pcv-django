@@ -161,3 +161,72 @@ class MaintenanceMiddleware:
         if getattr(settings, 'MAINTENANCE_MODE', False):
             return HttpResponse(self.MAINTENANCE_HTML, status=503, content_type='text/html; charset=utf-8')
         return self.get_response(request)
+
+
+class BotAndNextTrapMiddleware:
+    """
+    Exécuté AVANT SessionMiddleware / AuthenticationMiddleware (0 requête SQL).
+    1. Coupe instantanément les URLs en boucle infinie `?next=/login/?next=/signup/...` (410 Gone).
+    2. Bloque temporairement les robots d'indexation / IA (notamment meta-externalagent)
+       pour stopper la consommation d'heures de calcul Neon.
+    """
+
+    # Passer à False dès le retour à la normale (début du mois prochain)
+    BLOCK_BOTS_TEMPORARILY = True
+
+    BLOCKED_USER_AGENTS = (
+        "meta-externalagent",
+        "meta-externalfetcher",
+        "gptbot",
+        "claudebot",
+        "perplexitybot",
+        "google-extended",
+        "bytespider",
+        "semrushbot",
+        "ahrefsbot",
+        "mj12bot",
+        "dotbot",
+        "bingbot",
+        "googlebot",
+        "yandexbot",
+        "baiduspider",
+        "duckduckbot",
+        "applebot",
+        "petalbot",
+        "amazonbot",
+    )
+
+    EXEMPT_PATHS = ("/healthz/", "/robots.txt")
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        path = request.path
+
+        if path in self.EXEMPT_PATHS:
+            return self.get_response(request)
+
+        # 1. Bloquer le piège récursif `?next=` (zéro requête DB)
+        query_string = request.META.get("QUERY_STRING", "")
+        if "next=" in query_string:
+            qs_lower = query_string.lower()
+            if (
+                len(query_string) > 300
+                or qs_lower.count("next=") >= 2
+                or "%3fnext%3d" in qs_lower
+                or "%253fnext" in qs_lower
+                or "next=/login" in qs_lower
+                or "next=/signup" in qs_lower
+                or "next=%2flogin" in qs_lower
+                or "next=%2fsignup" in qs_lower
+            ):
+                return HttpResponse("Gone", status=410, content_type="text/plain")
+
+        # 2. Bloquer temporairement les crawlers (laisse passer facebookexternalhit pour les aperçus WhatsApp/FB)
+        if self.BLOCK_BOTS_TEMPORARILY:
+            ua = request.META.get("HTTP_USER_AGENT", "").lower()
+            if ua and any(bot in ua for bot in self.BLOCKED_USER_AGENTS):
+                return HttpResponse("Temporarily blocked", status=403, content_type="text/plain")
+
+        return self.get_response(request)

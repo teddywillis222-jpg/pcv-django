@@ -135,6 +135,7 @@ ACCOUNT_SIGNUP_FORM_CLASS = 'core.allauth_forms.CustomSignupForm'
 SILENCED_SYSTEM_CHECKS = ['account.W001', 'account.W002']
 
 MIDDLEWARE = [
+    'core.middleware.BotAndNextTrapMiddleware',
     'core.middleware.MaintenanceMiddleware',
     'django.middleware.security.SecurityMiddleware',
 
