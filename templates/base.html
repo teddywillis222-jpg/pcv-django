@@ -1580,6 +1580,12 @@
     {% if user.is_authenticated %}
     <script>
         document.addEventListener('DOMContentLoaded', function() {
+            // PAUSE TEMPORAIRE NEON : aucune collaboration active actuellement (parcours badge prof uniquement)
+            const PCV_GLOBAL_PING_ENABLED = false;
+            if (!PCV_GLOBAL_PING_ENABLED) {
+                return;
+            }
+
             // Utilise l'heure du serveur pour éviter les boucles de rechargement dues au décalage d'horloge client/serveur
             let lastCheckTime = {% now "U" %}000;
             let lastPingTimestamp = Date.now();
@@ -1590,10 +1596,12 @@
                     return;
                 }
 
-                // Ne pas poller sur les pages statiques/publiques
+                // OPTIMISATION NEON : Liste blanche — poller uniquement sur les pages où une mise à jour en direct est utile
                 const path = window.location.pathname;
-                const staticPaths = ['/recherche/', '/nos-tarifs/', '/cgu/', '/politique-de-confidentialite/', '/a-propos/', '/faq/', '/devenir-enseignant/'];
-                if (staticPaths.some(p => path.startsWith(p))) {
+                const isDashboard = path.includes('dashboard');
+                const isMessagerieList = path === '/messagerie/' || path === '/messagerie';
+                const isSuivi = path.includes('/engagement/') && path.includes('/suivi/');
+                if (!isDashboard && !isMessagerieList && !isSuivi) {
                     return;
                 }
 
@@ -1635,12 +1643,12 @@
                     .catch(e => console.warn('Polling error:', e));
             }
             
-            // Polling toutes les 60 secondes (au lieu de 10s) pour préserver les heures de calcul Neon
-            setInterval(checkGlobalUpdates, 60000);
+            // Polling toutes les 6 minutes (au-delà du délai d'inactivité Neon de 5 min) pour permettre le scale-to-zero
+            setInterval(checkGlobalUpdates, 360000);
 
-            // Relancer une vérification immédiate lorsque l'utilisateur revient sur l'onglet après > 60s
+            // Relancer une vérification lorsque l'utilisateur revient sur l'onglet après > 2 min
             document.addEventListener('visibilitychange', function() {
-                if (!document.hidden && (Date.now() - lastPingTimestamp >= 60000)) {
+                if (!document.hidden && (Date.now() - lastPingTimestamp >= 120000)) {
                     checkGlobalUpdates();
                 }
             });

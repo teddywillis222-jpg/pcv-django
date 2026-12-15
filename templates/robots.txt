@@ -1,6 +1,11 @@
-# Prof Chez Vous - Robots.txt
-# Plateforme éducative d'intermédiation au Bénin
+# Prof Chez Vous - Robots.txt (MODE ÉCONOMIE NEON TEMPORAIRE)
+# Pensez à restaurer les règles ci-dessous dès le retour de la normale (début du mois prochain).
 
+User-agent: *
+Disallow: /
+
+{% comment %}
+=== RÈGLES NORMALES À RESTAURER ===
 User-agent: *
 Allow: /
 Disallow: /admin/
@@ -56,3 +61,4 @@ Disallow: /debug-admin-pcv/
 Disallow: /api/
 
 Sitemap: https://profchezvousapp.com/sitemap.xml
+{% endcomment %}
