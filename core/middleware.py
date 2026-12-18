@@ -223,9 +223,23 @@ class BotAndNextTrapMiddleware:
             ):
                 return HttpResponse("Gone", status=410, content_type="text/plain")
 
-        # 2. Bloquer temporairement les crawlers (laisse passer facebookexternalhit pour les aperçus WhatsApp/FB)
+        # 2. Bloquer temporairement les crawlers + réponse OG ultra-légère (0 requête SQL) pour facebookexternalhit
         if self.BLOCK_BOTS_TEMPORARILY:
             ua = request.META.get("HTTP_USER_AGENT", "").lower()
+            if "facebookexternalhit" in ua:
+                host = request.get_host()
+                scheme = request.scheme
+                og_html = (
+                    '<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">'
+                    '<title>Prof Chez Vous</title>'
+                    '<meta property="og:title" content="Prof Chez Vous">'
+                    '<meta property="og:description" content="Trouvez le professeur idéal pour vous accompagner.">'
+                    f'<meta property="og:image" content="{scheme}://{host}/static/core/images/logo_pr.jpg">'
+                    '<meta property="og:type" content="website">'
+                    f'<meta property="og:url" content="{scheme}://{host}{path}">'
+                    '</head><body>Prof Chez Vous</body></html>'
+                )
+                return HttpResponse(og_html, status=200, content_type="text/html; charset=utf-8")
             if ua and any(bot in ua for bot in self.BLOCKED_USER_AGENTS):
                 return HttpResponse("Temporarily blocked", status=403, content_type="text/plain")
 
