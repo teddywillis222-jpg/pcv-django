@@ -6,7 +6,7 @@ services:
     plan: free
     buildCommand: "./build.sh"
     startCommand: "./start.sh"
-    healthCheckPath: /
+    healthCheckPath: /healthz/
     
     # Variables d'environnement par défaut
     envVars:
